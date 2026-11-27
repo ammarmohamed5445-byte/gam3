@@ -882,7 +882,7 @@ async function syncStoreMetaToCloud(notifyUser = true) {
       toast('⚠️ تعذرت المزامنة مع السحابة (تحقق من حجم الصور والاتصال)');
     }
     return false;
-  }
+  }}
   async function pushProductToCloud(product, notifyUser = true) {
   if (!cloudReady || !cloudUser || !db || !product) return false;
   const bytes = estimatePayloadBytes(product);
@@ -908,7 +908,7 @@ async function deleteProductFromCloud(productId) {
     console.error('Failed to delete product:', err);
   }
 }
-}
+
 
 async function pushOrderToCloud(order) {
   if (!cloudReady || !cloudUser || !db) return;
