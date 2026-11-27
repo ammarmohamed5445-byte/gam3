@@ -2459,9 +2459,34 @@ function openAdminCollegeManagerModal(idx){
   window.__modalId=null;
   $('#modalBack').classList.remove('hidden');
 }
+ let tempGallery = [];
 
-let tempGallery=[];
- function openAdminProductModal(id){
+function compressImageFile(file, maxWidth = 420, quality = 0.55) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve('');
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+        canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = event.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function openAdminProductModal(id) {
   const isSuper = S.adminSession?.type === 'super';
   const lockedColId = !isSuper ? S.adminSession?.collegeId : null;
   const defaultCol = lockedColId || colleges[0]?.id || 'engineering';
@@ -2499,15 +2524,10 @@ let tempGallery=[];
             : `<select name="college" required>${colleges.map(c => `<option value="${esc(c.id)}" ${p.college === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`
           }
         </label>
-      </div>
-    </form>
-  `;
-}
-        </label>
         <label>القسم / التصنيف<input name="category" value="${esc(p.category)}" required placeholder="مثال: أدوات الرسم"></label>
         <label>الشارة (Tag)<input name="tag" value="${esc(p.tag)}" placeholder="مثال: اختيار جامعتي"></label>
         <label>السعر الحالي (${CONFIG.CURRENCY})<input type="number" name="price" value="${p.price}" required min="1"></label>
-        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice||0}" min="0"></label>
+        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice || 0}" min="0"></label>
         <label>الكمية المتوفرة بالمخزون<input type="number" name="stock" value="${p.stock}" required min="0"></label>
         <label>أيقونة بديلة (Emoji)<input name="emoji" value="${esc(p.emoji)}" required></label>
 
@@ -2518,10 +2538,10 @@ let tempGallery=[];
               📷 اختر صورة من الجهاز / الكاميرا
               <input type="file" id="uploadMainImgFile" accept="image/*" style="display:none">
             </label>
-            <input name="img" id="prodMainImgInput" value="${esc(p.img||'')}" placeholder="أو الصق رابط الصورة المباشر هنا..." style="flex:1;min-width:200px">
+            <input name="img" id="prodMainImgInput" value="${esc(p.img || '')}" placeholder="أو الصق رابط الصورة المباشر هنا..." style="flex:1;min-width:200px">
           </div>
           <div id="mainImgPreviewWrap" style="margin-top:8px">
-            ${p.img?`<img src="${esc(p.img)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`:''}
+            ${p.img ? `<img src="${esc(p.img)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">` : ''}
           </div>
         </div>
 
@@ -2537,7 +2557,42 @@ let tempGallery=[];
           </div>
           <div class="gallery-manager" id="adminGalPreview"></div>
         </div>
+      </div>
+    </form>
+  `;
 
+  const mainFileInput = $('#uploadMainImgFile');
+  if (mainFileInput) {
+    mainFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, 420, 0.55);
+      const mainInput = $('#prodMainImgInput');
+      const previewWrap = $('#mainImgPreviewWrap');
+      if (mainInput) mainInput.value = compressed;
+      if (previewWrap) {
+        previewWrap.innerHTML = `<img src="${esc(compressed)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`;
+      }
+      e.target.value = '';
+    });
+  }
+
+  const galFileInput = $('#uploadGalImgFiles');
+  if (galFileInput) {
+    galFileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const compressed = await compressImageFile(file, 360, 0.5);ٍ
+        if (compressed) tempGallery.push(compressed);
+      }
+      if (typeof renderAdminGalleryPreview === 'function') {
+        renderAdminGalleryPreview();
+      }
+      e.target.value = '';
+    });
+  }
+}
         <label class="full-field">وصف المنتج<textarea name="desc" rows="3" required>${esc(p.desc)}</textarea></label>
       </div>
       <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
