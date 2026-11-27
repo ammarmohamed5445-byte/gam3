@@ -709,13 +709,27 @@ const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
 
 /* بيانات مشروع Firebase الخاصة بك (تُستخدم كاحتياط عند عدم وجود متغيرات مدمجة) */
 const FALLBACK_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBzXh6PhLJPE0sVzf5049e10yuwGrzYwrc",
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBzXh6PhLJPEOsVzf5O49e10yuwGrzYwrc",
   authDomain: "gam3-6b5e0.firebaseapp.com",
   projectId: "gam3-6b5e0",
   storageBucket: "gam3-6b5e0.firebasestorage.app",
   messagingSenderId: "671986771084",
   appId: "1:671986771084:web:fab997efbda6473a6d47a9",
   measurementId: "G-1Z54K0V1X6"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 };
 
 async function initCloudSync() {
