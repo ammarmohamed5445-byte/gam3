@@ -1,0 +1,3091 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#131921" />
+<meta name="description" content="جامعتي: كل مستلزمات الطلاب حسب كليتك بتجربة تسوق احترافية." />
+<title>جامعتي | متجر مستلزمات الطلاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nav-dark:#131921;
+  --nav-sub:#232f3e;
+  --navy:#0f1111;
+  --blue:#007185;
+  --blue-hover:#c7511f;
+  --blue2:#e7f4f5;
+  --gold:#ffd814;
+  --gold-hover:#f7ca00;
+  --orange:#ffa41c;
+  --ink:#0f1111;
+  --muted:#565959;
+  --line:#d5d9d9;
+  --bg:#eaeded;
+  --card:#ffffff;
+  --green:#067d62;
+  --red:#cc0c39;
+  --shadow:0 2px 8px rgba(15,17,17,.08);
+  --shadow-lg:0 12px 32px rgba(15,17,17,.16);
+  --prod:#f7f8f8;
+  --note:#fef8f2;
+  --notei:#92400e;
+  --tagbg:#232f3e;
+  --tagfg:#ffffff;
+}
+[data-theme=dark]{
+  --nav-dark:#0b0f14;
+  --nav-sub:#161e29;
+  --navy:#f1f5f9;
+  --blue:#4fd1c5;
+  --blue-hover:#f6ad55;
+  --blue2:#1a2636;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --line:#2b3648;
+  --bg:#0f141c;
+  --card:#17202c;
+  --shadow:0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.6);
+  --prod:#1d2836;
+  --note:#2d2214;
+  --notei:#fcd34d;
+  --tagbg:#3182ce;
+  --tagfg:#ffffff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;transition:background .2s,color .2s;overflow-x:hidden;line-height:1.5}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+/* ================= GLOBAL HEADER ================= */
+.amz-header{position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.amz-top{background:var(--nav-dark);color:#fff;min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;padding:6px 8px;border:1px solid transparent;border-radius:4px;flex-shrink:0}
+.brand:hover{border-color:#fff}
+.brand-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#131921;border-radius:8px;display:grid;place-items:center;font-size:22px;font-weight:900;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand b{display:block;font-size:20px;line-height:1;letter-spacing:-.3px}
+.brand small{color:#febd69;font-size:10px;font-weight:700;display:block;margin-top:2px}
+
+.deliver-box{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid transparent;border-radius:4px;cursor:pointer;color:#fff;background:none;text-align:right;flex-shrink:0}
+.deliver-box:hover{border-color:#fff}
+.deliver-box span{font-size:18px}
+.deliver-box small{display:block;font-size:11px;color:#cccccc;line-height:1.1}
+.deliver-box b{display:block;font-size:12px;font-weight:800}
+
+/* Central Search Bar */
+.amz-search{flex:1;display:flex;height:42px;border-radius:8px;overflow:visible;position:relative;min-width:160px}
+.amz-search:focus-within{box-shadow:0 0 0 3px var(--orange)}
+.amz-search select{background:#e6e6e6;color:#0f1111;border:0;border-left:1px solid #cdcdcd;border-radius:0 8px 8px 0;padding:0 10px;font-size:12px;font-weight:700;cursor:pointer;max-width:125px;outline:0}
+.amz-search input{flex:1;border:0;padding:0 14px;font-size:14px;color:#0f1111;background:#fff;outline:0;min-width:0}
+.amz-search button.search-submit{background:#febd69;border:0;border-radius:8px 0 0 8px;width:46px;display:grid;place-items:center;font-size:18px;cursor:pointer;color:#131921;font-weight:900;transition:.15s}
+.amz-search button.search-submit:hover{background:#f3a847}
+
+.suggest{position:absolute;top:46px;right:0;left:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);z-index:40;padding:6px;max-height:320px;overflow:auto}
+.suggest button{display:flex;width:100%;text-align:right;gap:10px;align-items:center;background:none;border:0;color:var(--ink);padding:9px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+.suggest button:hover{background:var(--blue2)}.suggest small{color:var(--muted);margin-inline-start:auto}
+.suggest .lbl{font-size:11px;color:var(--muted);padding:4px 10px;font-weight:700}
+
+.nav-tools{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.nav-box{background:none;border:1px solid transparent;border-radius:4px;color:#fff;padding:6px 8px;cursor:pointer;text-align:right;display:flex;flex-direction:column;justify-content:center;position:relative;min-height:44px}
+.nav-box:hover{border-color:#fff}
+.nav-box small{font-size:10px;color:#e2e8f0;line-height:1.1}
+.nav-box b{font-size:12px;font-weight:800;line-height:1.2}
+.nav-box.admin-pill{background:rgba(254,189,105,.16);border-color:rgba(254,189,105,.4)}
+.nav-box.admin-pill b{color:#febd69}
+.nav-box.student-pill{background:rgba(79,209,197,.14);border-color:rgba(79,209,197,.35)}
+.nav-box.student-pill b{color:#81e6d9}
+
+.cart-box{display:flex;align-items:flex-end;gap:6px;background:none;border:1px solid transparent;border-radius:4px;color:#fff;padding:6px 9px;cursor:pointer;position:relative}
+.cart-box:hover{border-color:#fff}
+.cart-ico-wrap{position:relative;font-size:25px;line-height:1}
+.cart-badge{position:absolute;top:-6px;right:50%;transform:translateX(50%);background:#f08804;color:#131921;font-size:12px;font-weight:900;min-width:19px;height:19px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
+.wish-badge,.admin-order-badge{position:absolute;top:2px;left:4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
+
+/* Low Stock & Wallet Box */
+.low-stock-warn{color:#d97706;font-weight:800}
+[data-theme=dark] .low-stock-warn{color:#fbbf24}
+.wallet-box{background:var(--note);border:1px solid rgba(255,164,28,.45);border-radius:10px;padding:12px;margin:10px 0;font-size:12px;display:grid;gap:8px}
+
+/* Sub Navigation Bar */
+.amz-sub{background:var(--nav-sub);color:#fff;display:flex;align-items:center;gap:4px;padding:4px 18px;overflow-x:auto;scrollbar-width:none;font-size:13px}
+.amz-sub::-webkit-scrollbar{display:none}
+.sub-link{background:none;border:1px solid transparent;color:#fff;padding:4px 10px;border-radius:4px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.sub-link:hover{border-color:#fff}
+.sub-link.highlight{color:#febd69;font-weight:800}
+
+/* Main Container */
+.app-shell{max-width:1420px;margin:auto;padding:0 18px 95px}
+.view{display:none;animation:fade .22s ease}.view.active{display:block}
+@keyframes fade{from{opacity:.3}to{opacity:1}}
+.hidden{display:none!important}.muted{font-size:12px;color:var(--muted)}
+
+/* ================= STREAMLINED HERO ================= */
+.hero-wrap{position:relative;margin:0 -18px}
+.hero{min-height:250px;position:relative;overflow:hidden;background:#131921;color:#fff}
+.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:45px;background:linear-gradient(to bottom,transparent,var(--bg));z-index:3;pointer-events:none}
+.slide{position:absolute;inset:0;padding:26px 64px 48px;display:flex;align-items:center;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.slide.on{opacity:1;pointer-events:auto}
+.s1{background:linear-gradient(110deg,#0f2544,#1e4e8c)}
+.s2{background:linear-gradient(110deg,#0c3b2e,#146c53)}
+.s3{background:linear-gradient(110deg,#37184d,#693094)}
+.slide-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;z-index:0}
+.hero-copy{position:relative;z-index:2;max-width:560px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);padding:2px 10px;border-radius:6px;font-size:11px;font-weight:800;color:#febd69;margin-bottom:6px}
+.hero h1{font-size:clamp(22px,3.2vw,34px);line-height:1.2;margin:2px 0 8px;font-weight:900}
+.hero p{color:#f1f5f9;max-width:440px;margin:0 0 14px;font-size:13px}
+.hero-art{position:relative;width:200px;height:150px;display:grid;place-items:center;z-index:2}
+.art-circle{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe066,#f59f00);display:grid;place-items:center;font-size:62px;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.art-items{position:absolute;bottom:4px;right:0;background:var(--card);color:var(--ink);border-radius:10px;padding:5px 12px;font-size:16px;box-shadow:var(--shadow-lg);font-weight:800}
+.hero-arrow{position:absolute;top:80px;z-index:4;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.3);color:#fff;width:36px;height:52px;border-radius:8px;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.hero-arrow:hover{background:rgba(255,255,255,.28)}
+.hero-arrow.prev{right:14px}.hero-arrow.next{left:14px}
+
+/* ================= COMPACT COLLEGE PILL RIBBON ================= */
+.college-ribbon-wrap{margin:-18px 0 18px;position:relative;z-index:5}
+.college-ribbon{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.college-ribbon::-webkit-scrollbar{display:none}
+.college-pill{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:7px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:.18s;color:var(--ink);flex-shrink:0;box-shadow:var(--shadow)}
+.college-pill:hover{border-color:var(--blue);transform:translateY(-2px);background:var(--blue2)}
+.college-pill .c-ico{width:28px;height:28px;border-radius:50%;background:var(--prod);display:grid;place-items:center;font-size:16px;overflow:hidden;flex-shrink:0}
+.college-pill .c-ico img{width:100%;height:100%;object-fit:cover}
+.college-pill b{font-size:13px;font-weight:800}
+
+/* ================= INTERACTIVE DISCOVERY TABS & SHELF ================= */
+.amz-shelf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.shelf-head h2{margin:0;font-size:19px;font-weight:800}
+.shelf-head button.link-btn{color:var(--blue);background:none;border:0;font-size:13px;font-weight:700;cursor:pointer}
+.shelf-head button.link-btn:hover{color:var(--blue-hover);text-decoration:underline}
+
+.home-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.home-tab{border:1px solid var(--line);background:var(--prod);color:var(--ink);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.home-tab:hover{border-color:var(--blue)}
+.home-tab.active{background:var(--nav-dark);color:#fff;border-color:var(--nav-dark)}
+
+/* ================= COMPACT PROMO BAR ================= */
+.promo-mini-bar{background:linear-gradient(125deg,#131921,#232f3e);color:#fff;border-radius:12px;padding:14px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:var(--shadow)}
+.promo-mini-bar .p-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.promo-mini-bar .p-badge{background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px}
+.promo-mini-bar b{font-size:14px}
+.promo-mini-bar .code-tag{background:rgba(255,255,255,.12);border:1px dashed #febd69;color:#febd69;padding:4px 12px;border-radius:8px;font-weight:900;letter-spacing:1px;cursor:pointer}
+
+/* Auth Modal Tabs */
+.auth-tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.auth-tab{flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--prod);color:var(--ink);font-weight:800;font-size:13px;cursor:pointer}
+.auth-tab.active{background:var(--nav-dark);color:#fff;border-color:var(--nav-dark)}
+.auth-notice-box{background:var(--note);border:1px solid rgba(255,164,28,.45);color:var(--notei);padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700;margin-bottom:14px;text-align:center}
+
+/* Buttons */
+.primary-btn{border:1px solid #fcd200;border-radius:20px;background:var(--gold);color:#0f1111;padding:9px 20px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 5px rgba(213,217,217,.4);transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.primary-btn:hover{background:var(--gold-hover);border-color:#f2c200}.primary-btn:active{transform:scale(.98)}
+.primary-btn:disabled{opacity:.5;cursor:not-allowed}
+.buy-now-btn{border:1px solid #ff8f00;border-radius:20px;background:var(--orange);color:#0f1111;padding:9px 20px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.buy-now-btn:hover{background:#fa8900}
+.ghost-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ghost-btn:hover{background:var(--prod);border-color:#a2a6ac}
+.danger-btn{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.danger-btn:hover{background:#fee2e2}
+[data-theme=dark] .danger-btn{border-color:#7f1d1d;background:#450a0a;color:#fca5a5}
+.wa-btn{border:1px solid #16a34a;background:#dcfce7;color:#15803d;border-radius:8px;padding:6px 10px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.wa-btn:hover{background:#bbf7d0}
+
+/* Product Cards */
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.2s;position:relative;display:flex;flex-direction:column}
+.product-card:hover{box-shadow:0 6px 18px rgba(15,17,17,.12);border-color:#b8bfc7;transform:translateY(-2px)}
+.product-image{height:175px;background:var(--prod);display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;padding:12px}
+.product-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.product-card:hover .product-image img{transform:scale(1.04)}
+.product-emoji{font-size:66px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+
+/* Ribbon Badges */
+.amz-ribbon{position:absolute;top:0;right:0;background:var(--tagbg);color:var(--tagfg);padding:3px 10px 4px 12px;font-size:11px;font-weight:800;border-bottom-left-radius:8px;z-index:2}
+.amz-ribbon.deal{background:var(--red);color:#fff}
+.amz-ribbon.choice{background:#232f3e;color:#fff}
+.amz-ribbon.choice em{font-style:normal;color:#febd69}
+.amz-ribbon.out{background:#565959;color:#fff}
+
+.card-tools{position:absolute;top:8px;left:8px;display:grid;gap:5px;z-index:2}
+.tool-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:13px;display:grid;place-items:center;transition:.15s;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.tool-btn:hover{transform:scale(1.08);color:var(--ink)}.tool-btn.on{color:var(--red);border-color:var(--red)}.tool-btn.cmp.on{color:var(--blue);border-color:var(--blue)}
+
+.product-info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}
+.product-info h3{font-size:14px;font-weight:700;margin:0 0 4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.product-info h3:hover{color:var(--blue-hover)}
+.product-meta{font-size:11px;color:var(--muted)}
+.rating{color:#ffa41c;font-size:12px;margin-top:3px;display:flex;align-items:center;gap:4px}
+.rating span{color:var(--blue);font-size:11px;font-weight:600}
+
+.amz-price{color:var(--ink);margin-top:6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.amz-price .main{font-size:20px;font-weight:900;line-height:1}
+.amz-price .cur{font-size:12px;font-weight:700}
+.amz-price del{font-size:12px;color:var(--muted);font-weight:500}
+.prime-tag{font-size:11px;color:var(--green);font-weight:800;margin-top:3px;display:flex;align-items:center;gap:4px}
+
+.product-bottom{margin-top:auto;padding-top:10px}
+.add-btn{width:100%;border:1px solid #fcd200;background:var(--gold);color:#0f1111;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.add-btn:hover{background:var(--gold-hover)}.add-btn:active{transform:scale(.97)}.add-btn:disabled{background:#e7e9ec;border-color:#adb1b8;color:#6f7373;cursor:not-allowed}
+
+/* Bundles */
+.bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bundle{background:var(--prod);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative;display:flex;flex-direction:column}
+.bundle h3{margin:6px 0;font-size:16px;font-weight:800}.bundle .ico{font-size:28px}
+.bundle ul{list-style:none;padding:0;margin:8px 0 12px;font-size:12px;color:var(--muted);display:grid;gap:4px;flex:1}
+.bundle .save{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:800;font-size:11px;padding:2px 8px;border-radius:6px}
+
+/* Catalog Layout */
+.page-head{display:flex;align-items:center;gap:14px;margin:20px 0 18px}
+.back-btn{width:40px;height:40px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.back-btn:hover{background:var(--prod)}
+.catalog-layout{display:grid;grid-template-columns:245px 1fr;gap:18px;align-items:start}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:112px}
+.filters h4{margin:0 0 8px;font-size:14px;font-weight:800}.filters .grp{padding:12px 0;border-top:1px solid var(--line)}.filters .grp:first-child{border:0;padding-top:0}
+.filters input[type=range]{width:100%;accent-color:var(--blue)}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0;cursor:pointer}.chk input{accent-color:var(--blue);width:16px;height:16px}
+.results-bar{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+.zone-select,.form-grid select,.admin-input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:0 12px;font:inherit;font-size:13px;outline:0;height:40px}
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.filter-chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.filter-chip.active{background:var(--nav-sub);border-color:var(--nav-sub);color:#fff}
+.filter-toggle{display:none}
+
+/* Cart & Checkout */
+.cart-layout{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.cart-box-main{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.cart-row{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:start}
+.cart-row:last-child{border-bottom:0}
+.cart-thumb{height:105px;border-radius:8px;background:var(--prod);display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.cart-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cart-row h3{font-size:16px;font-weight:700;margin:0 0 4px}
+.qty-control{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:var(--prod)}
+.qty-control button{width:32px;height:30px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:16px;font-weight:800}
+.qty-control button:hover{background:var(--line)}
+.qty-control b{padding:0 12px;font-size:13px;background:var(--card);line-height:30px}
+.remove-btn{border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:700;margin-right:12px}
+.remove-btn:hover{text-decoration:underline;color:var(--red)}
+
+.summary-card,.form-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.summary-card h3,.form-card h3{margin:0 0 14px;font-size:18px;font-weight:800}
+.summary-line{display:flex;justify-content:space-between;color:var(--ink);font-size:13px;margin:10px 0}
+.summary-line.disc b{color:var(--green)}
+.summary-total{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;color:var(--red);font-weight:900;font-size:18px}
+.wide{width:100%;margin-top:12px}
+.coupon{display:flex;gap:6px;margin:12px 0}
+.coupon input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;text-transform:uppercase}
+.ship-bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.ship-bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+
+.checkout-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid label{display:grid;gap:5px;font-size:12px;font-weight:700}
+.form-grid input,.form-grid textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;outline:0;background:var(--card);color:var(--ink)}
+.form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,164,28,.2)}
+.full-field{grid-column:1/-1}
+.radio-card{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+.radio-card:has(input:checked){border-color:var(--orange);background:var(--note)}
+.radio-card input{accent-color:var(--blue);margin-top:4px}
+.radio-card b{display:block;font-size:13px}.radio-card small{display:block;font-size:11px;color:var(--muted)}
+
+/* Product Detail Modal */
+.backdrop{position:fixed;inset:0;background:rgba(15,17,17,.7);backdrop-filter:blur(3px);z-index:50;display:grid;place-items:center;padding:14px}
+.modal{background:var(--card);width:min(1020px,100%);max-height:92vh;overflow-y:auto;border-radius:12px;position:relative;padding:24px;box-shadow:var(--shadow-lg)}
+.modal-close{position:absolute;left:14px;top:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:34px;height:34px;border-radius:8px;font-size:20px;cursor:pointer;z-index:4;display:grid;place-items:center}
+.amz-pdp{display:grid;grid-template-columns:1.1fr 1.2fr 270px;gap:22px;align-items:start}
+.amz-pdp .product-image{height:300px;border-radius:8px;border:1px solid var(--line);cursor:default}
+.gallery{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gallery button{width:54px;height:54px;border-radius:6px;border:2px solid var(--line);background:var(--prod);cursor:pointer;font-size:20px;overflow:hidden;padding:0}
+.gallery button.on{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,164,28,.3)}.gallery img{width:100%;height:100%;object-fit:cover}
+.buy-box{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+.buy-box .stock-ok{color:var(--green);font-size:16px;font-weight:800;margin:8px 0}
+.buy-box .stock-no{color:var(--red);font-size:16px;font-weight:800;margin:8px 0}
+.mini-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.mini{background:var(--prod);border-radius:8px;padding:10px;text-align:center;cursor:pointer;border:1px solid var(--line);color:var(--ink);font-size:12px}
+.mini:hover{border-color:var(--blue)}
+.mini span{font-size:26px;display:block}.mini b{display:block;margin-top:4px}
+.sub-title{font-size:16px;font-weight:800;margin:22px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.rev{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+.star-input{display:flex;gap:4px;direction:ltr;justify-content:flex-end;margin:6px 0}
+.star-input button{border:0;background:none;font-size:24px;cursor:pointer;color:#cbd5e1;padding:0}.star-input button.on{color:#ffa41c}
+.review-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+
+/* Orders & Success */
+.success-card{max-width:520px;margin:50px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:40px 28px;text-align:center;box-shadow:var(--shadow)}
+.success-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#dcfce7;color:var(--green);font-size:42px;font-weight:900;margin:0 auto 16px}
+.order-number{display:inline-block;background:var(--blue2);color:var(--blue);padding:8px 16px;border-radius:8px;font-weight:800;margin:12px 0 20px}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.order-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.step{text-align:center;font-size:11px;color:var(--muted);position:relative}
+.step i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;margin:0 auto 5px;background:var(--line);font-style:normal;font-weight:800;position:relative;z-index:1}
+.step.done{color:var(--green);font-weight:800}.step.done i{background:var(--green);color:#fff}
+.step::before{content:'';position:absolute;top:13px;right:50%;width:100%;height:3px;background:var(--line)}
+.step:first-child::before{display:none}.step.done::before{background:var(--green)}
+.gw-link{color:var(--blue);font-size:13px;font-weight:700;background:none;border:0;padding:0;text-align:right;cursor:pointer}
+.gw-link:hover{color:var(--blue-hover);text-decoration:underline}
+
+/* ================= ADMIN PANEL STYLES ================= */
+.admin-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin:20px 0}
+.admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.admin-tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 15px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.admin-tab.active{background:var(--nav-dark);color:#fff;border-color:var(--nav-dark)}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px}
+.stat-ico{width:46px;height:46px;border-radius:10px;background:var(--blue2);display:grid;place-items:center;font-size:22px}
+.stat-box b{display:block;font-size:21px;font-weight:900;color:var(--ink);line-height:1.1}
+.stat-box small{font-size:12px;color:var(--muted)}
+.admin-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.admin-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;min-width:660px}
+.admin-table th{background:var(--prod);color:var(--ink);padding:12px 14px;font-weight:800;border-bottom:1px solid var(--line)}
+.admin-table td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.prod-cell{display:flex;align-items:center;gap:10px}
+.prod-mini-img{width:44px;height:44px;border-radius:6px;background:var(--prod);display:grid;place-items:center;font-size:20px;overflow:hidden;flex-shrink:0;border:1px solid var(--line)}
+.prod-mini-img img{width:100%;height:100%;object-fit:cover}
+.gallery-manager{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.gal-item{position:relative;width:72px;height:72px;border-radius:8px;border:1px solid var(--line);overflow:hidden;background:var(--prod)}
+.gal-item img{width:100%;height:100%;object-fit:cover}
+.gal-del{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:13px;cursor:pointer;display:grid;place-items:center}
+.slide-card-admin{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px;background:var(--prod)}
+
+/* Upload Dropzone */
+.upload-box{border:2px dashed var(--line);border-radius:10px;padding:12px;background:var(--prod);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.upload-btn{background:var(--nav-sub);color:#fff;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:0}
+.upload-btn:hover{opacity:.9}
+
+/* Announcement Bar & Status Badges */
+.announce-bar{background:linear-gradient(90deg,#0f2544,#1e4e8c);color:#fff;text-align:center;padding:6px 14px;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1)}
+.badge-pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800}
+.badge-pill.active{background:#dcfce7;color:#15803d}
+.badge-pill.hidden-st{background:#fee2e2;color:#b91c1c}
+.badge-pill.role-full{background:#e0e7ff;color:#1d4ed8}
+.badge-pill.role-orders{background:#fef3c7;color:#b45309}
+
+/* Drawer & Mobile Nav */
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(390px,92vw);background:var(--card);z-index:45;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.open{transform:none}
+.drawer header{background:var(--nav-dark);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;font-weight:800;font-size:16px}
+.drawer .body{flex:1;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
+.drawer footer{padding:16px;border-top:1px solid var(--line);background:var(--prod)}
+.drawer .cart-row{grid-template-columns:62px 1fr auto;padding:10px 0;gap:10px}.drawer .cart-thumb{height:62px;font-size:28px}
+.scrim{position:fixed;inset:0;background:rgba(15,17,17,.6);z-index:40}
+.cmp-bar{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--nav-dark);color:#fff;padding:10px 18px;border-radius:30px;display:flex;gap:12px;align-items:center;z-index:25;font-size:13px;box-shadow:var(--shadow-lg)}
+.cmp-bar button{border:0;border-radius:20px;padding:6px 14px;font-weight:800;cursor:pointer}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+table.cmp td,table.cmp th{border:1px solid var(--line);padding:10px;text-align:center}
+table.cmp th{background:var(--prod)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);background:#131921;color:#fff;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:95;white-space:nowrap;box-shadow:var(--shadow-lg);border:1px solid #febd69}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty-state,.empty-cart{text-align:center;padding:50px 20px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px}
+.empty-state span,.empty-cart span{font-size:46px;display:block;margin-bottom:8px}
+
+/* Bottom Footer & Mobile Nav */
+.amz-footer{background:var(--nav-sub);color:#ddd;margin-top:40px}
+.back-top{background:#37475a;color:#fff;text-align:center;padding:13px;font-size:13px;font-weight:700;cursor:pointer;border:0;width:100%;display:block}
+.back-top:hover{background:#485769}
+.footer-bottom{background:var(--nav-dark);text-align:center;padding:22px 16px;font-size:12px;color:#999}
+
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:28;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.nav-item{position:relative;border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:1px;padding:4px 8px;cursor:pointer}
+.nav-item span{font-size:20px;line-height:1.1}.nav-item small{font-size:10px;font-weight:700}
+.nav-item.active{color:var(--blue);font-weight:900}
+.nav-item i{position:absolute;top:-2px;right:2px;min-width:16px;height:16px;font-size:10px;background:var(--red);color:#fff;border-radius:20px;display:grid;place-items:center;font-style:normal;font-weight:800}
+
+/* Low Stock Alert Panel */
+.low-stock-alert-panel{background:var(--note);border:1px solid rgba(255,164,28,.5);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.low-stock-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.low-stock-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px}
+.saved-addr-banner{background:var(--blue2);color:var(--ink);border:1px solid rgba(0,113,133,.3);padding:10px 14px;border-radius:8px;font-size:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Responsive Media Queries */
+@media(max-width:1150px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .amz-pdp{grid-template-columns:1fr 1fr}
+  .buy-box{grid-column:1/-1}
+}
+@media(max-width:860px){
+  .deliver-box,.nav-box.hide-md{display:none}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cart-layout,.checkout-layout{grid-template-columns:1fr}.summary-card{order:-1}
+  .bundle-grid{grid-template-columns:1fr}
+  .catalog-layout{grid-template-columns:1fr}.filters{position:static;display:none}.filters.open{display:block}.filter-toggle{display:inline-flex}
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .amz-top{flex-wrap:wrap;padding:8px 12px;gap:6px}
+  .brand{order:1}.nav-tools{order:2;margin-inline-start:auto}
+  .amz-search{order:3;width:100%;flex:none}
+  .amz-search select{max-width:95px;font-size:11px;padding:0 6px}
+  .cart-box .cart-lbl,.nav-box small{display:none}
+  .app-shell{padding:0 12px 85px}
+  .hero-wrap{margin:0 -12px}
+  .slide{padding:22px 18px 40px}.hero h1{font-size:21px}.hero p{font-size:12px;max-width:240px}
+  .hero-art{position:absolute;left:-35px;bottom:20px;opacity:.3;transform:scale(.7)}
+  .hero-arrow{display:none}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-image{height:140px}.product-emoji{font-size:52px}
+  .amz-price .main{font-size:17px}
+  .amz-pdp{grid-template-columns:1fr}.amz-pdp .product-image{height:220px}
+  .cart-row{grid-template-columns:76px 1fr;gap:10px}.cart-row>div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+  .form-grid{grid-template-columns:1fr}.full-field{grid-column:auto}
+  .bottom-nav{display:flex}
+  .footer-bottom{padding-bottom:82px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL HEADER -->
+<header class="amz-header">
+  <div class="announce-bar hidden" id="announceBar"></div>
+  <div class="amz-top">
+    <a class="brand" href="#home" aria-label="جامعتي الرئيسية">
+      <span class="brand-mark" id="brandLogo">ج</span>
+      <span><b id="brandTitle">جامعتي</b><small id="brandSub">.eg مستلزمات الطلاب</small></span>
+    </a>
+
+    <button class="deliver-box" data-act="go" data-v="cart" title="تغيير منطقة التوصيل">
+      <span>📍</span>
+      <div><small>التوصيل إلى</small><b id="headerZone">داخل الجامعة</b></div>
+    </button>
+
+    <div class="amz-search" role="search">
+      <select id="headerCollegeSelect" aria-label="اختر الكلية">
+        <option value="all">كل الكليات</option>
+      </select>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="ابحث في جامعتي عن أدوات، كتب، إلكترونيات..." aria-label="بحث" />
+      <button class="search-submit" data-act="doSearch" aria-label="بحث">🔍</button>
+      <div class="suggest hidden" id="suggest"></div>
+    </div>
+
+    <div class="nav-tools">
+      <button class="nav-box student-pill" data-act="studentAuth" id="studentNavBtn" title="تسجيل الدخول / الحساب">
+        <small id="studentNavSub">بوابة الدخول</small>
+        <b id="studentNavTitle">👤 دخول / تسجيل</b>
+      </button>
+
+      <button class="nav-box admin-pill hidden" id="adminHeaderBtn" data-act="adminAccess" title="لوحة التحكم">
+        <span class="admin-order-badge hidden" id="adminNewOrdersDot">0</span>
+        <small id="adminNavSub">لوحة التحكم</small>
+        <b id="adminNavTitle">⚙️ الإدارة</b>
+      </button>
+
+      <button class="nav-box" data-act="theme" id="themeBtn" aria-label="تبديل المظهر">
+        <small>المظهر</small>
+        <b id="themeLbl">🌙 ليلي</b>
+      </button>
+
+      <button class="nav-box hide-md" data-act="go" data-v="orders">
+        <small>المرتجعات</small>
+        <b>و الطلبات</b>
+      </button>
+
+      <button class="nav-box" data-act="go" data-v="wishlist" aria-label="المفضلة">
+        <span class="wish-badge hidden" id="wishDot">0</span>
+        <small>قائمتي</small>
+        <b>♡ المفضلة</b>
+      </button>
+
+      <button class="cart-box" data-act="drawer" id="openCart" aria-label="فتح السلة">
+        <div class="cart-ico-wrap">🛒<span class="cart-badge" id="cartCount">0</span></div>
+        <b class="cart-lbl" style="font-size:13px">السلة</b>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sub-Navigation Ribbon -->
+  <nav class="amz-sub" aria-label="الأقسام السريعة" id="subNavBar">
+    <button class="sub-link" data-act="all">☰ الكل</button>
+    <button class="sub-link highlight" data-act="dealsOnly">🔥 عروض اليوم</button>
+    <button class="sub-link" data-act="scroll" data-t="bundleSection">🎁 باقات التوفير</button>
+    <div id="subColleges" style="display:flex;gap:4px"></div>
+  </nav>
+</header>
+
+<div class="app-shell">
+  <main>
+    <!-- ================= CLEAN & LIGHT HOME VIEW ================= -->
+    <section class="view active" id="homeView">
+      <div class="hero-wrap">
+        <section class="hero" id="hero" aria-roledescription="carousel">
+          <button class="hero-arrow prev" data-act="slideRel" data-d="-1" aria-label="السابق">❯</button>
+          <button class="hero-arrow next" data-act="slideRel" data-d="1" aria-label="التالي">❮</button>
+          <div id="slidesWrap"></div>
+        </section>
+      </div>
+
+      <!-- 1. Compact College Pill Ribbon -->
+      <section class="college-ribbon-wrap" id="collegeSection">
+        <div class="college-ribbon" id="collegeGrid"></div>
+      </section>
+
+      <!-- 2. Unified Smart Showcase with Filter Tabs -->
+      <section class="amz-shelf">
+        <div class="shelf-head">
+          <div class="home-tabs" role="tablist">
+            <button class="home-tab active" data-act="homeTab" data-tab="popular">🔥 الأكثر مبيعًا</button>
+            <button class="home-tab" data-act="homeTab" data-tab="deals">🏷️ عروض وتخفيضات</button>
+            <button class="home-tab" data-act="homeTab" data-tab="top">⭐ الأعلى تقييمًا</button>
+          </div>
+          <button class="link-btn" data-act="all">عرض كل المنتجات ←</button>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- 3. Compact Promo & Coupon Strip -->
+      <section class="promo-mini-bar" id="promoSplit"></section>
+
+      <!-- 4. Bundles Shelf -->
+      <section class="amz-shelf" id="bundleSection">
+        <div class="shelf-head">
+          <h2>باقات بداية الترم — وفّر حتى 15%</h2>
+          <span class="muted">مجمّعة بعناية حسب تخصصك</span>
+        </div>
+        <div class="bundle-grid" id="bundleGrid"></div>
+      </section>
+    </section>
+
+    <!-- CATALOG VIEW -->
+    <section class="view" id="catalogView">
+      <div class="page-head">
+        <button class="back-btn" data-act="go" data-v="home" aria-label="رجوع">→</button>
+        <div><h1 id="catalogTitle" style="margin:0;font-size:22px">نتائج البحث والمنتجات</h1></div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCount">0 منتج</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="ghost-btn filter-toggle" data-act="toggleFilters">⚙ الفلاتر</button>
+          <label class="muted" for="sortSelect">ترتيب حسب:</label>
+          <select id="sortSelect" class="zone-select" style="height:34px">
+            <option value="popular">الأكثر مبيعًا</option>
+            <option value="low">السعر: من الأقل للأعلى</option>
+            <option value="high">السعر: من الأعلى للأقل</option>
+            <option value="rating">تقييم الطلاب</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filters" id="filters">
+          <div class="grp"><h4>الكلية</h4><select id="collegeSelect" class="zone-select" style="width:100%" aria-label="الكلية"></select></div>
+          <div class="grp"><h4>أقصى سعر: <span id="priceVal" style="color:var(--blue)"></span></h4><input type="range" id="priceRange" min="0" max="1000" step="10" /></div>
+          <div class="grp"><h4>تقييم العملاء</h4><select id="ratingSelect" class="zone-select" style="width:100%"><option value="0">كل التقييمات</option><option value="4.5">★★★★☆ 4.5 فأكثر</option><option value="4.7">★★★★★ 4.7 فأكثر</option></select></div>
+          <div class="grp"><label class="chk"><input type="checkbox" id="inStock"> المتوفر في المخزون فقط</label><label class="chk"><input type="checkbox" id="onSale"> العروض والتخفيضات فقط</label></div>
+          <button class="ghost-btn" style="width:100%" data-act="clear">إعادة ضبط الفلاتر</button>
+        </aside>
+        <div>
+          <div class="filter-row" id="categoryFilters"></div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>لم نجد نتائج مطابقة</h3><p>جرّب تعديل كلمات البحث أو مسح الفلاتر.</p><button class="primary-btn" data-act="clear">عرض كل المنتجات</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISHLIST VIEW -->
+    <section class="view" id="wishlistView">
+      <div class="page-head"><button class="back-btn" data-act="go" data-v="home">→</button><h1 style="margin:0;font-size:22px">قائمة المفضلة</h1></div>
+      <div class="product-grid" id="wishGrid"></div>
+      <div class="empty-cart hidden" id="wishEmpty"><span>♡</span><h3>قائمة المفضلة فارغة</h3><p>احفظ المنتجات التي تعجبك للعودة إليها لاحقًا.</p><button class="primary-btn" data-act="go" data-v="catalog">تصفح المنتجات</button></div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section class="view" id="cartView">
+      <div class="page-head"><button class="back-btn" data-act="go" data-v="home">→</button><h1 style="margin:0;font-size:22px">عربة التسوق وطلباتك</h1></div>
+      <div class="cart-layout"><div class="cart-box-main" id="cartItems"></div><aside class="summary-card" id="cartSummary"></aside></div>
+      <div id="cartOrdersSection" style="margin-top:24px"></div>
+    </section>
+
+    <!-- CHECKOUT VIEW -->
+    <section class="view" id="checkoutView">
+      <div class="page-head"><button class="back-btn" data-act="go" data-v="cart">→</button><h1 style="margin:0;font-size:22px">إتمام الشراء</h1></div>
+      <div id="savedDeliveryBanner"></div>
+      <form class="checkout-layout" id="checkoutForm" novalidate>
+        <div class="form-card"><h3>1. عنوان التوصيل</h3><div class="form-grid">
+          <label>الاسم بالكامل<input name="name" required placeholder="اكتب اسمك" autocomplete="name" /></label>
+          <label>رقم الموبايل<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" /></label>
+          <label>الجامعة<input name="university" required placeholder="اسم الجامعة" /></label>
+          <label>الكلية<select name="college" id="checkoutCollege" required></select></label>
+          <label class="full-field">العنوان بالتفصيل<input name="address" required placeholder="مبنى الكلية / السكن الجامعي / الشارع" autocomplete="street-address" /></label>
+          <label class="full-field">تعليمات التوصيل (اختياري)<textarea name="notes" rows="2" placeholder="مثال: التسليم أمام بوابة هندسة"></textarea></label>
+          <label class="full-field">كود إحالة (اختياري)<input name="ref" placeholder="مثال: AMMAR2026" style="text-transform:uppercase" /></label>
+        </div></div>
+        <div class="form-card"><h3>2. منطقة التوصيل والدفع</h3>
+          <label class="muted" for="zoneCheckout">اختر منطقة الاستلام</label><select class="zone-select" style="width:100%;margin-top:4px" id="zoneCheckout" data-zone></select>
+          <h3 style="margin-top:16px">طريقة الدفع</h3>
+          <label class="radio-card"><input type="radio" name="pay" value="الدفع عند الاستلام" checked><span><b>💵 الدفع نقدًا عند الاستلام (COD)</b><small>ادفع عند استلام شحنتك</small></span></label>
+          <label class="radio-card"><input type="radio" name="pay" value="فودافون كاش"><span><b>📱 فودافون كاش</b><small>تحويل عبر المحفظة الإلكترونية</small></span></label>
+          <label class="radio-card"><input type="radio" name="pay" value="إنستا باي"><span><b>🏦 إنستا باي (InstaPay)</b><small>تحويل بنكي لحظي</small></span></label>
+          <div id="walletPaymentContainer"></div>
+          <div class="summary-line summary-total"><span>الإجمالي الكلي:</span><b id="checkoutTotal"></b></div>
+          <button class="primary-btn wide" type="submit">تأكيد الطلب الآن</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUCCESS VIEW -->
+    <section class="view" id="successView"><div class="success-card"><div class="success-icon">✓</div><h1 style="margin:0;color:var(--green)">تم تقديم طلبك بنجاح!</h1><p class="muted">شكرًا لتسوقك معنا. وصل طلبك للإدارة فورًا وسنقوم بتجهيزه في أسرع وقت.</p><div class="order-number" id="orderNumber"></div><div class="btn-row"><a class="primary-btn" id="waLink" target="_blank" rel="noopener" style="text-decoration:none">تأكيد عبر واتساب 💬</a><button class="ghost-btn" data-act="go" data-v="orders">تتبع الشحنة</button><button class="ghost-btn" data-act="go" data-v="home">متابعة التسوق</button></div></div></section>
+
+    <!-- ORDERS VIEW -->
+    <section class="view" id="ordersView">
+      <div class="page-head"><button class="back-btn" data-act="go" data-v="home">→</button><h1 style="margin:0;font-size:22px">طلباتك وتحديثاتها المباشرة</h1></div>
+      <div class="amz-shelf" style="margin-bottom:16px" id="ordersSearchBox"></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- ================= ADMIN DASHBOARD VIEW ================= -->
+    <section class="view" id="adminView">
+      <div class="admin-header">
+        <div class="page-head" style="margin:0">
+          <button class="back-btn" data-act="go" data-v="home" aria-label="رجوع للمتجر">→</button>
+          <div>
+            <small style="color:var(--blue);font-weight:800" id="adminPanelRoleBadge">مركز البائعين والإدارة المباشر</small>
+            <h1 style="margin:0;font-size:22px" id="adminPanelTitle">لوحة التحكم الشاملة</h1>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="ghost-btn" data-act="go" data-v="home">👁 معاينة المتجر</button>
+          <button class="ghost-btn" data-act="adminLogout">🔒 تسجيل خروج</button>
+          <button class="danger-btn" id="adminResetBtn" data-act="adminResetAll">↺ استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <div id="adminLowStockAlert"></div>
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="admin-tabs" role="tablist" id="adminTabsBar">
+        <button class="admin-tab active" data-act="adminTab" data-tab="orders">🧾 الطلبات الواردة <span id="tabOrdersCount" style="background:var(--red);color:#fff;padding:1px 7px;border-radius:12px;font-size:11px">0</span></button>
+        <button class="admin-tab" data-act="adminTab" data-tab="products">📦 المنتجات ورفع الصور</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="college_admins">🔑 حسابات مديري الكليات</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="bundles">🎁 الباقات المخفضة</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="affiliates">🤝 المسوّقون والإحالة</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="users">👥 الطلاب المسجلين</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="colleges">🎓 الكليات والأقسام</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="hero">🖼️ واجهة الموقع والبنرات</button>
+        <button class="admin-tab super-only" data-act="adminTab" data-tab="settings">⚙️ الإعدادات والنسخ الاحتياطي</button>
+      </div>
+
+      <div id="adminContent"></div>
+    </section>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="amz-footer">
+  <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">الرجوع إلى أعلى الصفحة ↑</button>
+  <div class="footer-bottom" id="footerText">© جامعتي — منصة مستلزمات الطلاب</div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="التنقل السريع">
+  <button class="nav-item active" data-act="go" data-v="home"><span>⌂</span><small>الرئيسية</small></button>
+  <button class="nav-item" data-act="go" data-v="catalog"><span>▦</span><small>الأقسام</small></button>
+  <button class="nav-item" data-act="studentAuth"><span>👤</span><small>حسابي</small></button>
+  <button class="nav-item" data-act="go" data-v="cart"><span>🛒</span><small>السلة</small><i id="navCartCount">0</i></button>
+  <button class="nav-item hidden" id="mobileAdminNavBtn" data-act="adminAccess"><span>⚙️</span><small>الإدارة</small></button>
+</nav>
+
+<div class="cmp-bar hidden" id="cmpBar"><span id="cmpText"></span><button style="background:var(--gold);color:#0f1111" data-act="cmpOpen">مقارنة المنتجات</button><button style="background:rgba(255,255,255,.2);color:#fff" data-act="cmpClear">مسح</button></div>
+<div class="scrim hidden" id="scrim" data-act="closeDrawer"></div>
+<aside class="drawer" id="drawer" aria-label="السلة" aria-hidden="true"><header><span>🛒 عربة التسوق</span><button class="ghost-btn" style="padding:4px 10px" data-act="closeDrawer">×</button></header><div class="body" id="drawerBody"></div><footer id="drawerFoot"></footer></aside>
+<div class="backdrop hidden" id="modalBack" role="dialog" aria-modal="true" aria-label="تفاصيل"><div class="modal"><button class="modal-close" data-act="closeModal" aria-label="إغلاق">×</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* ================= تهيئة المزامنة السحابية الحية ================= */
+let db = null, auth = null, cloudUser = null, cloudReady = false;
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
+
+/* بيانات مشروع Firebase الخاصة بك (تُستخدم كاحتياط عند عدم وجود متغيرات مدمجة) */
+const FALLBACK_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBzXh6PhLJPE0sVzf5049e10yuwGrzYwrc",
+  authDomain: "gam3-6b5e0.firebaseapp.com",
+  projectId: "gam3-6b5e0",
+  storageBucket: "gam3-6b5e0.firebasestorage.app",
+  messagingSenderId: "671986771084",
+  appId: "1:671986771084:web:fab997efbda6473a6d47a9",
+  measurementId: "G-1Z54K0V1X6"
+};
+
+async function initCloudSync() {
+  // 1. تحديد إعدادات Firebase: المتغيرات المدمجة أولاً ثم بيانات المشروع الاحتياطية
+  let firebaseConfig = FALLBACK_FIREBASE_CONFIG;
+  if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+    try {
+      firebaseConfig = JSON.parse(__firebase_config);
+      console.log('🔥 Cloud sync: using embedded Firebase config');
+    } catch (e) {
+      console.warn('Invalid __firebase_config, falling back to project config:', e);
+    }
+  } else {
+    console.log('🔥 Cloud sync: using project Firebase config (gam3-6b5e0)');
+  }
+
+  try {
+    // 2. تهيئة التطبيق (تجنب التهيئة المزدوجة)
+    let app;
+    try {
+      app = initializeApp(firebaseConfig);
+    } catch (e) {
+      const { getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+      app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    }
+    auth = getAuth(app);
+    db = getFirestore(app);
+
+    // 3. تسجيل الدخول المجهول (Anonymous Auth)
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      try {
+        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+        cloudUser = cred.user;
+        console.log('✅ Cloud sync: signed in with custom token');
+      } catch (e) {
+        console.warn('Custom token failed, falling back to anonymous:', e);
+        const cred = await signInAnonymously(auth);
+        cloudUser = cred.user;
+        console.log('✅ Cloud sync: signed in anonymously (fallback)');
+      }
+    } else {
+      const cred = await signInAnonymously(auth);
+      cloudUser = cred.user;
+      console.log('✅ Cloud sync: signed in anonymously');
+    }
+
+    cloudReady = true;
+
+    // 4. بدء الاستماع اللحظي للبيانات من Firestore
+    subscribeToCloudStore();
+
+    console.log('🚀 Cloud sync ready. Firestore live listeners active.');
+  } catch (err) {
+    console.error('❌ Cloud sync failed, running in local-only mode:', err);
+    cloudReady = false;
+  }
+}
+
+function subscribeToCloudStore() {
+  if (!cloudReady || !cloudUser || !db) return;
+
+  // 1. الاستماع لتحديثات إعدادات المتجر والمنتجات والصور والكليات والباقات وحسابات مديري الكليات
+  const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_meta', 'main');
+  onSnapshot(storeDocRef, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      if (data.config) CONFIG = { ...DEFAULT_CONFIG, ...data.config };
+      if (Array.isArray(data.slides) && data.slides.length) slides = data.slides;
+      if (Array.isArray(data.zones) && data.zones.length) zones = data.zones;
+      if (data.coupons) coupons = data.coupons;
+      if (Array.isArray(data.colleges) && data.colleges.length) colleges = data.colleges;
+      if (Array.isArray(data.products)) products = data.products;
+      if (Array.isArray(data.bundles)) bundles = data.bundles;
+      if (Array.isArray(data.collegeAdmins)) collegeAdmins = data.collegeAdmins;
+      refreshAllUI();
+    } else {
+      syncStoreMetaToCloud();
+    }
+  }, (err) => console.error('Store sync error:', err));
+
+  // 2. الاستماع اللحظي للطلبات الواردة من جميع الطلاب
+  const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+  let initialOrdersLoaded = false;
+  onSnapshot(ordersColRef, (snapshot) => {
+    const incoming = [];
+    snapshot.forEach(d => incoming.push(d.data()));
+    incoming.sort((a, b) => (b.date || 0) - (a.date || 0));
+
+    if (initialOrdersLoaded && incoming.length > S.orders.length && S.adminSession) {
+      const latestOrder = incoming[0];
+      const relevant = S.adminSession.type === 'super' || orderMatchesCollege(latestOrder, S.adminSession.collegeId);
+      if (relevant) {
+        playOrderAlertBeep();
+        toast('🔔 طلب جديد وصل الآن في لوحة التحكم!');
+      }
+    }
+    initialOrdersLoaded = true;
+    S.orders = incoming;
+    save('g3_orders', S.orders);
+    updateAdminOrderBadge();
+
+    if ($('#ordersView').classList.contains('active')) renderOrders();
+    if ($('#cartView').classList.contains('active')) renderCartOrders();
+    if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
+  }, (err) => console.error('Orders sync error:', err));
+
+  // 3. الاستماع اللحظي لحسابات الطلاب المسجلين
+  const usersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'users');
+  onSnapshot(usersColRef, (snapshot) => {
+    const incomingUsers = [];
+    snapshot.forEach(d => incomingUsers.push(d.data()));
+    incomingUsers.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    users = incomingUsers;
+    save('g4_users', users);
+    if ($('#adminView').classList.contains('active') && S.adminSession && S.adminTab === 'users') renderAdmin();
+  }, (err) => console.error('Users sync error:', err));
+}
+
+async function syncStoreMetaToCloud() {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_meta', 'main');
+    await setDoc(storeDocRef, {
+      config: CONFIG,
+      slides,
+      zones,
+      coupons,
+      colleges,
+      products,
+      bundles,
+      collegeAdmins,
+      updatedAt: Date.now()
+    });
+  } catch (err) {
+    console.error('Failed to sync store meta:', err);
+  }
+}
+
+async function pushOrderToCloud(order) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', order.id), order);
+  } catch (err) {
+    console.error('Failed to push order:', err);
+  }
+}
+
+async function updateOrderStepInCloud(orderId, step) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), { step });
+  } catch (err) {
+    console.error('Failed to update order step:', err);
+  }
+}
+
+async function deleteOrderFromCloud(orderId) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId));
+  } catch (err) {
+    console.error('Failed to delete order:', err);
+  }
+}
+
+async function pushUserToCloud(userObj) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userObj.phone), userObj);
+  } catch (err) {
+    console.error('Failed to push user:', err);
+  }
+}
+
+async function deleteUserFromCloud(phone) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', phone));
+  } catch (err) {
+    console.error('Failed to delete user:', err);
+  }
+}
+
+/* تنبيه صوتي عند وصول طلب جديد */
+function playOrderAlertBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.35);
+  } catch (e) {}
+}
+
+/* ضغط الصور المرفوعة من الجهاز تلقائيًا */
+function compressUploadedImage(file, maxWidth = 650, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ===== البيانات الافتراضية ===== */
+const DEFAULT_CONFIG={
+  SITE_NAME:'جامعتي',
+  SITE_SUB:'.eg مستلزمات الطلاب',
+  LOGO_CHAR:'ج',
+  LOGO_IMG:'',
+  ANNOUNCE_TEXT:'',
+  WHATSAPP:'201000000000',
+  FREE_SHIP:1000,
+  CURRENCY:'ج.م',
+  VODAFONE_CASH:'01000000000',
+  INSTAPAY_HANDLE:'gamiati@instapay',
+  ADMIN_PHONE:'01000000000',
+  ADMIN_USER:'admin',
+  ADMIN_PASS:'admin123',
+  FOOTER:'© 2026 جامعتي — جميع الحقوق محفوظة لمنصة مستلزمات الطلاب'
+};
+
+const DEFAULT_SLIDES=[
+  {id:'sl1',cls:'s1',eyebrow:'تجهيزات العام الدراسي الجديد',title:'ابدأ جامعتك وأنت مستعد بالكامل',desc:'أدوات الهندسة، مستلزمات الطب، وقطع الإلكترونيات بتوصيل سريع لباب كليتك.',btn:'تسوق حسب الكلية',action:'scroll',target:'collegeSection',emoji:'🎓',items:'📐 🩺 💻',img:''},
+  {id:'sl2',cls:'s2',eyebrow:'باقات التوفير الحصرية',title:'وفر حتى 15% على باقات الكليات',desc:'احصل على كل مستلزمات الترم الأول في باقة واحدة بخصم فوري.',btn:'اكتشف الباقات',action:'scroll',target:'bundleSection',emoji:'🎁',items:'خصم 15%',img:''},
+  {id:'sl3',cls:'s3',eyebrow:'توصيل مجاني',title:'شحن مجاني للطلبات فوق 1000 ج.م',desc:'استخدم كود الخصم JAM10 عند إتمام الشراء واحصل على 10% خصم إضافي.',btn:'تصفح العروض',action:'dealsOnly',target:'',emoji:'🚚',items:'كود JAM10',img:''}
+];
+
+const DEFAULT_ZONES=[
+  {id:'campus',name:'داخل الجامعة',fee:20},
+  {id:'dorm',name:'السكن الجامعي',fee:30},
+  {id:'out',name:'خارج الجامعة',fee:45},
+  {id:'pickup',name:'استلام من نقطة التجمع',fee:0}
+];
+
+const DEFAULT_COUPONS={
+  JAM10:{type:'pct',v:10,min:0,label:'خصم 10%'},
+  WELCOME50:{type:'flat',v:50,min:300,label:'خصم 50 ج.م (حد أدنى 300)'},
+  FREESHIP:{type:'ship',v:0,min:0,label:'توصيل مجاني'}
+};
+
+const DEFAULT_COLLEGES=[
+ {id:'engineering',name:'الهندسة',icon:'📐',img:'',desc:'أدوات الرسم والمشاريع'},
+ {id:'medicine',name:'الطب البشري',icon:'🩺',img:'',desc:'أدوات الكشف والمعامل'},
+ {id:'dentistry',name:'طب الأسنان',icon:'🦷',img:'',desc:'أدوات وخامات الأسنان'},
+ {id:'pharmacy',name:'الصيدلة',icon:'💊',img:'',desc:'مستلزمات المعامل'},
+ {id:'computers',name:'الحاسبات والمعلومات',icon:'💻',img:'',desc:'إلكترونيات ومشاريع'},
+ {id:'commerce',name:'التجارة',icon:'📊',img:'',desc:'كتب وأدوات مكتبية'},
+ {id:'law',name:'الحقوق',icon:'⚖️',img:'',desc:'مراجع وكتب قانونية'},
+ {id:'education',name:'التربية',icon:'📚',img:'',desc:'وسائل وأدوات تعليمية'}
+];
+
+const DEFAULT_PRODUCTS=[
+ {id:1,name:'طقم مساطر هندسية احترافي 4 قطع',college:'engineering',category:'أدوات الرسم الهندسي',price:85,oldPrice:100,rating:4.8,reviews:180,emoji:'📐',img:'',gallery:[],stock:40,tag:'الأكثر مبيعًا',desc:'طقم متكامل من المساطر الهندسية الشفافة المقاومة للكسر، مناسب للرسم الهندسي والمعماري.'},
+ {id:2,name:'طقم برجل هندسي معدني دقيق',college:'engineering',category:'أدوات الرسم الهندسي',price:120,oldPrice:0,rating:4.7,reviews:230,emoji:'🖊️',img:'',gallery:[],stock:25,tag:'اختيار جامعتي',desc:'طقم برجل وأدوات رسم دقيقة بعلبة حفظ متينة للاستخدام الدراسي والعملي.'},
+ {id:3,name:'آلة حاسبة علمية متقدمة 991',college:'engineering',category:'الأدوات الهندسية',price:450,oldPrice:520,rating:4.9,reviews:420,emoji:'🧮',img:'',gallery:[],stock:18,tag:'الأكثر مبيعًا',desc:'آلة حاسبة علمية تدعم المصفوفات والتكامل والمعادلات لطلاب الهندسة والعلوم.'},
+ {id:4,name:'لوحة رسم هندسي A3 بمشبك تثبيت',college:'engineering',category:'أدوات الرسم الهندسي',price:200,oldPrice:0,rating:4.8,reviews:120,emoji:'📋',img:'',gallery:[],stock:12,tag:'متوفر',desc:'لوحة رسم عملية تساعد على تثبيت الورق وتنظيم أعمال الرسم الهندسي بدقة.'},
+ {id:5,name:'Arduino Uno R3 Starter Kit المتكاملة',college:'engineering',category:'الإلكترونيات',price:590,oldPrice:650,rating:4.8,reviews:96,emoji:'🔌',img:'',gallery:[],stock:9,tag:'اختيار جامعتي',desc:'مجموعة بداية متكاملة للمشاريع الإلكترونية والروبوتات والتجارب المعملية.'},
+ {id:6,name:'Breadboard 830 نقطة مع أسلاك توصيل',college:'engineering',category:'الإلكترونيات',price:135,oldPrice:0,rating:4.6,reviews:74,emoji:'🧩',img:'',gallery:[],stock:30,tag:'متوفر',desc:'لوحة تجارب وأسلاك توصيل ملونة لتجميع الدوائر الإلكترونية دون لحام.'},
+ {id:7,name:'طقم أدوات قياس وفرنيه معدني',college:'engineering',category:'الأدوات الهندسية',price:320,oldPrice:0,rating:4.5,reviews:52,emoji:'📏',img:'',gallery:[],stock:0,tag:'متوفر',desc:'أدوات قياس أساسية عالية الدقة للاستخدام في الورش والمعامل الهندسية.'},
+ {id:8,name:'دفتر محاضرات سلك مقسم 200 ورقة',college:'engineering',category:'الأدوات المكتبية',price:45,oldPrice:0,rating:4.7,reviews:310,emoji:'📓',img:'',gallery:[],stock:100,tag:'متوفر',desc:'دفتر عملي بورق عالي الجودة لتدوين المحاضرات والملاحظات اليومية.'},
+ {id:9,name:'سماعة طبية مزدوجة الرأس',college:'medicine',category:'أدوات الكشف',price:380,oldPrice:430,rating:4.8,reviews:210,emoji:'🩺',img:'',gallery:[],stock:22,tag:'الأكثر مبيعًا',desc:'سماعة طبية بوضوح صوت عالٍ للتدريب الإكلينيكي والاستخدام الدراسي.'},
+ {id:10,name:'بالطو طبي أبيض قطن 100%',college:'medicine',category:'الملابس الطبية',price:260,oldPrice:0,rating:4.7,reviews:145,emoji:'🥼',img:'',gallery:[],stock:35,tag:'اختيار جامعتي',desc:'بالطو طبي بخامة مريحة وسهلة الكي مناسب للمعامل والمستشفيات الجامعية.'},
+ {id:11,name:'جهاز قياس ضغط الدم الزئبقي',college:'medicine',category:'أدوات الكشف',price:520,oldPrice:0,rating:4.6,reviews:88,emoji:'🩻',img:'',gallery:[],stock:14,tag:'متوفر',desc:'جهاز قياس ضغط دقيق للاستخدام التعليمي والتدريب العملي.'},
+ {id:12,name:'مجموعة أدوات تشخيص وفحص الأسنان',college:'dentistry',category:'أدوات الأسنان',price:680,oldPrice:0,rating:4.8,reviews:67,emoji:'🦷',img:'',gallery:[],stock:8,tag:'اختيار جامعتي',desc:'مجموعة أدوات استانلس ستيل تدريبية أساسية لطلاب طب الأسنان.'},
+ {id:13,name:'معطف معمل مقاوم للسوائل',college:'pharmacy',category:'مستلزمات المعامل',price:240,oldPrice:0,rating:4.7,reviews:102,emoji:'🥼',img:'',gallery:[],stock:28,tag:'متوفر',desc:'معطف معمل عملي يحمي الملابس أثناء التجارب الكيميائية.'},
+ {id:14,name:'Arduino Nano V3 مع كابل USB',college:'computers',category:'الإلكترونيات',price:210,oldPrice:240,rating:4.8,reviews:115,emoji:'💾',img:'',gallery:[],stock:33,tag:'الأكثر مبيعًا',desc:'لوحة تطوير مدمجة للمشاريع والتطبيقات الإلكترونية والأنظمة المدمجة.'},
+ {id:15,name:'آلة حاسبة مكتبية 12 خانة',college:'commerce',category:'الأدوات المكتبية',price:175,oldPrice:0,rating:4.6,reviews:190,emoji:'🧮',img:'',gallery:[],stock:45,tag:'متوفر',desc:'آلة حاسبة عملية بشاشة كبيرة لمواد المحاسبة والإحصاء.'},
+ {id:16,name:'مجموعة مراجع القانون المدني والتجاري',college:'law',category:'الكتب والمراجع',price:290,oldPrice:0,rating:4.5,reviews:48,emoji:'⚖️',img:'',gallery:[],stock:15,tag:'متوفر',desc:'مجموعة مراجع دراسية مساعدة لطلاب كلية الحقوق.'},
+ {id:17,name:'حقيبة وسائل تعليمية متكاملة',college:'education',category:'الوسائل التعليمية',price:160,oldPrice:0,rating:4.7,reviews:61,emoji:'🖍️',img:'',gallery:[],stock:20,tag:'متوفر',desc:'أدوات متنوعة لإعداد الوسائل والأنشطة التعليمية للتربية العملية.'},
+ {id:18,name:'طقم كشاكيل سلك (5 قطع)',college:'commerce',category:'الأدوات المكتبية',price:95,oldPrice:0,rating:4.6,reviews:140,emoji:'📒',img:'',gallery:[],stock:60,tag:'متوفر',desc:'خمسة كشاكيل بغلاف متين وورق مريح للكتابة.'},
+ {id:19,name:'فلاشة ميموري 64GB USB 3.0',college:'computers',category:'الإلكترونيات',price:180,oldPrice:210,rating:4.5,reviews:205,emoji:'💽',img:'',gallery:[],stock:50,tag:'متوفر',desc:'وحدة تخزين سريعة لحفظ المشاريع والملفات البرمجية.'},
+ {id:20,name:'نظارة حماية معملية شفافة',college:'pharmacy',category:'مستلزمات المعامل',price:70,oldPrice:0,rating:4.4,reviews:58,emoji:'🥽',img:'',gallery:[],stock:40,tag:'متوفر',desc:'نظارة واقية مريحة للاستخدام الآمن داخل المعامل.'},
+ {id:21,name:'نموذج تشريح للفك والأسنان',college:'dentistry',category:'أدوات الأسنان',price:540,oldPrice:0,rating:4.7,reviews:34,emoji:'🦷',img:'',gallery:[],stock:6,tag:'متوفر',desc:'نموذج تدريبي لفهم تشريح الفك والأسنان.'},
+ {id:22,name:'طقم أقلام تظليل وألوان 12 لون',college:'education',category:'الوسائل التعليمية',price:75,oldPrice:0,rating:4.8,reviews:170,emoji:'🖍️',img:'',gallery:[],stock:70,tag:'متوفر',desc:'مجموعة أقلام للتلوين والتظليل وإعداد الوسائل.'}
+];
+
+const DEFAULT_BUNDLES=[
+ {id:'b1',name:'باقة أولى هندسة المتكاملة',icon:'🎒',pct:12,items:[1,2,3,8]},
+ {id:'b2',name:'باقة التدريب الطبي',icon:'🩺',pct:10,items:[9,10,11]},
+ {id:'b3',name:'باقة مشاريع الحاسبات',icon:'💻',pct:15,items:[14,6,19]}
+];
+const steps=['تم استلام الطلب','قيد التجهيز بالمخزن','خرج للتوصيل','تم التسليم'];
+
+/* ===== أدوات ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(d)}catch(e){return structuredClone(d)}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+
+/* ===== البيانات الديناميكية ===== */
+let CONFIG=load('g4_config',DEFAULT_CONFIG);
+if(!CONFIG.ADMIN_PHONE) CONFIG.ADMIN_PHONE='01000000000';
+if(!CONFIG.ADMIN_USER) CONFIG.ADMIN_USER='admin';
+if(!CONFIG.ADMIN_PASS) CONFIG.ADMIN_PASS='admin123';
+let slides=load('g4_slides',DEFAULT_SLIDES);
+let zones=load('g4_zones',DEFAULT_ZONES);
+let coupons=load('g4_coupons',DEFAULT_COUPONS);
+let colleges=load('g4_colleges',DEFAULT_COLLEGES);
+let products=load('g4_products',DEFAULT_PRODUCTS);
+let bundles=load('g4_bundles',DEFAULT_BUNDLES);
+let collegeAdmins=load('g4_college_admins',[]);
+let users=load('g4_users',[]);
+
+const money=n=>`${Math.round(n).toLocaleString('en-US')} ${CONFIG.CURRENCY}`;
+const byId=id=>products.find(p=>p.id===id);
+const cName=id=>colleges.find(c=>c.id===id)?.name||'كلية أخرى';
+const visibleProducts=()=>products.filter(p=>!p.hidden);
+
+/* التحقق من ارتباط الطلب بكلية معينة */
+function orderMatchesCollege(order, collegeId) {
+  if (!collegeId) return true;
+  const colObj = colleges.find(c => c.id === collegeId);
+  const colTitle = colObj ? colObj.name : '';
+  const hasProdInCollege = (order.items || []).some(it => {
+    const prod = byId(it.id);
+    return prod && prod.college === collegeId;
+  });
+  return hasProdInCollege || (colTitle && order.college === colTitle);
+}
+
+function getScopedOrders() {
+  if (!S.adminSession) return [];
+  if (S.adminSession.type === 'super') return S.orders;
+  return S.orders.filter(o => orderMatchesCollege(o, S.adminSession.collegeId));
+}
+
+function refreshAllUI() {
+  applyBrandSettings();
+  renderHeroSlides();
+  renderColleges();
+  renderPromoSplit();
+  renderBundles();
+  renderFeatured();
+  renderFilters();
+  renderProducts();
+  updateAdminOrderBadge();
+}
+
+function saveStoreData(){
+  save('g4_config',CONFIG);
+  save('g4_slides',slides);
+  save('g4_zones',zones);
+  save('g4_coupons',coupons);
+  save('g4_colleges',colleges);
+  save('g4_products',products);
+  save('g4_bundles',bundles);
+  save('g4_college_admins',collegeAdmins);
+  save('g4_users',users);
+  refreshAllUI();
+  syncStoreMetaToCloud();
+}
+
+/* ===== الحالة ===== */
+const S={
+ cart:load('g3_cart',[]),wish:load('g3_wish',[]),orders:load('g3_orders',[]),
+ coupon:load('g3_coupon',null),zone:load('g3_zone','campus'),bundles:load('g3_bundles',[]),
+ reviews:load('g3_reviews',{}),history:load('g3_hist',[]),theme:load('g3_theme',null),
+ currentUser:load('g4_current_user',null),
+ adminSession:(()=>{try{const v=sessionStorage.getItem('g4_admin_session');return v?JSON.parse(v):null}catch(e){return null}})(),
+ pendingCheckout:false,
+ compare:[],
+ trackFilter:'',
+ homeTab:'popular',
+ adminTab:'orders',
+ adminSearch:'',
+ adminCollegeFilter:'all',
+ adminLowStockOnly:false,
+ adminOrderStatusFilter:'all',
+ adminOrderDateFilter:'',
+ revealedAdminPasswords:{},
+ guestTrack:{id:'',phone:''},
+ f:{college:'all',cat:'all',q:'',sort:'popular',max:0,rating:0,stock:false,sale:false}
+};
+const persist=()=>{save('g3_cart',S.cart);save('g3_wish',S.wish);save('g3_orders',S.orders);save('g3_coupon',S.coupon);save('g3_zone',S.zone);save('g3_bundles',S.bundles);save('g4_current_user',S.currentUser)};
+
+const isLoggedIn = () => Boolean(S.currentUser || S.adminSession);
+function requireLoginForCheckout() {
+  if (isLoggedIn()) return true;
+  S.pendingCheckout = true;
+  openStudentAuthModal('login', '🔒 يجب تسجيل الدخول أو إنشاء حساب أولاً لإتمام طلبك.');
+  return false;
+}
+
+function updateAdminOrderBadge(){
+  const dot=$('#adminNewOrdersDot');
+  const tabBadge=$('#tabOrdersCount');
+  if(!S.adminSession){
+    if(dot) dot.classList.add('hidden');
+    if(tabBadge) tabBadge.textContent='0';
+    return;
+  }
+  const scoped=getScopedOrders();
+  const pendingCount=scoped.filter(o=>o.step===0).length;
+  if(dot){
+    dot.textContent=pendingCount;
+    dot.classList.toggle('hidden',pendingCount===0);
+  }
+  if(tabBadge) tabBadge.textContent=scoped.length;
+}
+
+/* ===== المظهر والهوية ===== */
+function applyTheme(){
+  const t=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.dataset.theme=t;
+  $('#themeLbl').textContent=t==='dark'?'☀️ نهاري':'🌙 ليلي';
+}
+function applyBrandSettings(){
+  document.title=`${CONFIG.SITE_NAME} | متجر مستلزمات الطلاب`;
+  $('#brandTitle').textContent=CONFIG.SITE_NAME;
+  $('#brandSub').textContent=CONFIG.SITE_SUB;
+  $('#footerText').textContent=CONFIG.FOOTER;
+  const ann=$('#announceBar');
+  if(ann){
+    if(CONFIG.ANNOUNCE_TEXT && CONFIG.ANNOUNCE_TEXT.trim()){
+      ann.textContent=CONFIG.ANNOUNCE_TEXT.trim();
+      ann.classList.remove('hidden');
+    }else{
+      ann.classList.add('hidden');
+    }
+  }
+  const mark=$('#brandLogo');
+  if(CONFIG.LOGO_IMG) mark.innerHTML=`<img src="${esc(CONFIG.LOGO_IMG)}" alt="${esc(CONFIG.SITE_NAME)}" onerror="this.parentElement.textContent='${esc(CONFIG.LOGO_CHAR)}'">`;
+  else mark.textContent=CONFIG.LOGO_CHAR;
+  const z=zones.find(x=>x.id===S.zone)||zones[0];
+  if(z)$('#headerZone').textContent=z.name;
+  updateAuthHeaderUI();
+}
+
+function updateAuthHeaderUI(){
+  const adminBtn=$('#adminHeaderBtn');
+  const mobileAdminBtn=$('#mobileAdminNavBtn');
+  if(S.adminSession){
+    adminBtn?.classList.remove('hidden');
+    mobileAdminBtn?.classList.remove('hidden');
+    if(S.adminSession.type==='super'){
+      $('#adminNavSub').textContent='الإدارة العامة';
+      $('#adminNavTitle').textContent='⚙️ لوحة الإدارة';
+    }else{
+      $('#adminNavSub').textContent=`كلية ${cName(S.adminSession.collegeId)}`;
+      $('#adminNavTitle').textContent='🏛️ إدارة الكلية';
+    }
+    $('#studentNavSub').textContent='مسجل كـ';
+    $('#studentNavTitle').textContent=`👤 ${S.adminSession.name.split(' ')[0]}`;
+  }else{
+    adminBtn?.classList.add('hidden');
+    mobileAdminBtn?.classList.add('hidden');
+    if(S.currentUser){
+      $('#studentNavSub').textContent='مرحبًا بك';
+      $('#studentNavTitle').textContent=`👤 ${S.currentUser.name.split(' ')[0]}`;
+    }else{
+      $('#studentNavSub').textContent='بوابة الدخول';
+      $('#studentNavTitle').textContent='👤 دخول / تسجيل';
+    }
+  }
+}
+
+/* ===== بوابة الدخول الموحدة ===== */
+let studentAuthMode='login';
+let authNoticeMessage='';
+function openStudentAuthModal(mode='login', notice=null){
+  studentAuthMode=mode;
+  if(notice !== null) authNoticeMessage=notice;
+  if(S.adminSession){
+    go('admin');
+    return;
+  }
+  if(S.currentUser){
+    const myOrders=S.orders.filter(o=>o.phone===S.currentUser.phone);
+    $('#modalContent').innerHTML=`
+      <h2>👤 حساب الطالب</h2>
+      <div class="stat-box" style="margin-bottom:16px">
+        <div class="stat-ico">🎓</div>
+        <div>
+          <b>${esc(S.currentUser.name)}</b>
+          <small>📱 ${esc(S.currentUser.phone)} · عدد طلباتك: ${myOrders.length}</small>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start">
+        <button class="primary-btn" data-act="closeModalGoOrders">📦 عرض طلباتي</button>
+        <button class="danger-btn" data-act="studentLogout">🚪 تسجيل الخروج</button>
+      </div>`;
+    window.__modalId=null;
+    $('#modalBack').classList.remove('hidden');
+    return;
+  }
+
+  $('#modalContent').innerHTML=`
+    <div style="max-width:420px;margin:auto">
+      <h2 style="margin-top:0;text-align:center">بوابة الدخول والتسجيل</h2>
+      ${authNoticeMessage?`<div class="auth-notice-box">${esc(authNoticeMessage)}</div>`:''}
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab ${studentAuthMode==='login'?'active':''}" data-act="switchStudentAuth" data-mode="login">تسجيل الدخول</button>
+        <button type="button" class="auth-tab ${studentAuthMode==='register'?'active':''}" data-act="switchStudentAuth" data-mode="register">إنشاء حساب جديد</button>
+      </div>
+      ${studentAuthMode==='login'?`
+        <form id="unifiedLoginForm" class="form-grid" style="grid-template-columns:1fr">
+          <label>رقم الهاتف<input name="phone" required placeholder="أدخل رقم الهاتف"></label>
+          <label>كلمة السر<input type="password" name="password" required placeholder="••••••••"></label>
+          <button type="submit" class="primary-btn wide">دخول</button>
+        </form>
+      `:`
+        <form id="studentRegisterForm" class="form-grid" style="grid-template-columns:1fr">
+          <label>الاسم بالكامل<input name="name" required placeholder="اكتب اسمك الثلاثي"></label>
+          <label>رقم الهاتف<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
+          <label>كلمة السر<input type="password" name="password" required minlength="4" placeholder="اختر كلمة سر (4 أحرف على الأقل)"></label>
+          <button type="submit" class="primary-btn wide">إنشاء حساب</button>
+        </form>
+      `}
+    </div>`;
+  window.__modalId=null;
+  $('#modalBack').classList.remove('hidden');
+}
+
+function openAdminLoginModal(){
+  if(S.adminSession){
+    go('admin');
+    return;
+  }
+  openStudentAuthModal('login', '');
+}
+
+/* ===== عرض المنتجات ===== */
+function visual(p,big){
+ const out=p.stock<=0,sale=p.oldPrice&&p.oldPrice>p.price;
+ let ribbon='';
+ if(out) ribbon='<span class="amz-ribbon out">نفد المخزون</span>';
+ else if(sale) ribbon=`<span class="amz-ribbon deal">خصم ${Math.round((1-p.price/p.oldPrice)*100)}%</span>`;
+ else if(p.tag&&p.tag.includes('اختيار')) ribbon='<span class="amz-ribbon choice">اختيار <em>جامعتي</em></span>';
+ else if(p.tag) ribbon=`<span class="amz-ribbon">${esc(p.tag)}</span>`;
+
+ const img=p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:'';
+ return `<div class="product-image" ${big?'':`data-act="open" data-id="${p.id}" role="button" tabindex="0"`}>${ribbon}<span class="product-emoji">${esc(p.emoji||'📦')}</span>${img}</div>`;
+}
+
+function card(p){
+ const w=S.wish.includes(p.id),c=S.compare.includes(p.id),out=p.stock<=0;
+ return `<article class="product-card">
+  ${visual(p)}
+  <div class="card-tools">
+    <button class="tool-btn ${w?'on':''}" data-act="wish" data-id="${p.id}" title="أضف للمفضلة">${w?'♥':'♡'}</button>
+    <button class="tool-btn cmp ${c?'on':''}" data-act="cmp" data-id="${p.id}" title="مقارنة">⇄</button>
+  </div>
+  <div class="product-info">
+    <div class="product-meta">${esc(cName(p.college))}</div>
+    <h3 data-act="open" data-id="${p.id}">${esc(p.name)}</h3>
+    <div class="rating">${stars(p.rating)} <span>(${p.reviews})</span></div>
+    <div class="amz-price">
+      <span class="main">${Math.round(p.price).toLocaleString('en-US')}</span>
+      <span class="cur">${CONFIG.CURRENCY}</span>
+      ${p.oldPrice>p.price?`<del>${money(p.oldPrice)}</del>`:''}
+    </div>
+    <div class="prime-tag">✓ توصيل سريع للجامعة</div>
+    <div class="product-bottom">
+      <button class="add-btn" data-act="add" data-id="${p.id}" ${out?'disabled':''}>${out?'غير متوفر حاليًا':'أضف إلى العربة'}</button>
+    </div>
+  </div>
+ </article>`;
+}
+
+/* ===== الكليات المضغوطة ===== */
+function renderColleges(){
+  $('#collegeGrid').innerHTML=colleges.map(c=>`
+    <button class="college-pill" data-act="college" data-id="${esc(c.id)}">
+      <span class="c-ico">${c.img?`<img src="${esc(c.img)}" alt="" onerror="this.remove()">`:esc(c.icon)}</span>
+      <b>${esc(c.name)}</b>
+    </button>`).join('');
+
+  $('#subColleges').innerHTML=colleges.map(c=>`<button class="sub-link" data-act="college" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+  $('#headerCollegeSelect').innerHTML='<option value="all">كل الكليات</option>'+colleges.map(c=>`<option value="${esc(c.id)}" ${S.f.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+}
+
+/* ===== القسم الموحد التفاعلي بالرئيسية ===== */
+function renderFeatured(){
+  $$('.home-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===S.homeTab));
+  let list=[...visibleProducts()];
+  if(S.homeTab==='deals') list=list.filter(p=>p.oldPrice>p.price);
+  else if(S.homeTab==='top') list.sort((a,b)=>b.rating-a.rating);
+  else list.sort((a,b)=>b.reviews-a.reviews);
+  $('#featuredGrid').innerHTML=list.slice(0,4).map(card).join('');
+}
+
+/* ===== شريط العرض وكود الخصم ===== */
+function renderPromoSplit(){
+  const firstCouponKey=Object.keys(coupons)[0]||'JAM10';
+  const firstCoupon=coupons[firstCouponKey]||{label:'خصم 10% على طلبك'};
+
+  $('#promoSplit').innerHTML=`
+    <div class="p-info">
+      <span class="p-badge">⚡ عرض الطلاب</span>
+      <b>احصل على ${esc(firstCoupon.label)} عند استخدام الكود:</b>
+      <span class="code-tag" data-act="copyCode" data-code="${esc(firstCouponKey)}" title="اضغط للنسخ">${esc(firstCouponKey)} 📋</span>
+    </div>
+    <button class="primary-btn" data-act="dealsOnly">تصفح العروض ←</button>
+  `;
+}
+
+function copyTextFallback(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{
+    document.execCommand('copy');
+    toast(`✓ تم نسخ: ${text}`);
+  }catch(e){
+    toast(`${text}`);
+  }
+  document.body.removeChild(ta);
+}
+
+function renderBundles(){
+ $('#bundleGrid').innerHTML=bundles.map(b=>{
+  const items=b.items.map(byId).filter(Boolean);
+  if(!items.length) return '';
+  const sum=items.reduce((s,p)=>s+p.price,0),after=sum*(1-b.pct/100);
+  return `<div class="bundle"><span class="save">وفر ${b.pct}%</span><div class="ico">${b.icon}</div><h3>${esc(b.name)}</h3><ul>${items.map(p=>`<li>✓ ${esc(p.name)}</li>`).join('')}</ul>
+  <div class="amz-price" style="margin-bottom:10px"><span class="main">${Math.round(after)}</span><span class="cur">${CONFIG.CURRENCY}</span><del>${money(sum)}</del></div>
+  <button class="primary-btn wide" data-act="bundle" data-id="${b.id}">أضف الباقة للعربة</button></div>`}).join('');
+}
+
+/* ===== الكتالوج ===== */
+function filtered(){
+ const f=S.f,q=norm(f.q);
+ let l=visibleProducts().filter(p=>(f.college==='all'||p.college===f.college)&&(f.cat==='all'||p.category===f.cat)&&p.price<=f.max&&p.rating>=f.rating&&(!f.stock||p.stock>0)&&(!f.sale||p.oldPrice>p.price)&&(!q||norm(`${p.name} ${p.category} ${cName(p.college)} ${p.desc}`).includes(q)));
+ if(f.sort==='low')l.sort((a,b)=>a.price-b.price);else if(f.sort==='high')l.sort((a,b)=>b.price-a.price);else if(f.sort==='rating')l.sort((a,b)=>b.rating-a.rating);else l.sort((a,b)=>b.reviews-a.reviews);
+ return l;
+}
+function renderFilters(){
+ const base=visibleProducts().filter(p=>S.f.college==='all'||p.college===S.f.college);
+ const cats=[...new Set(base.map(p=>p.category))];
+ $('#categoryFilters').innerHTML=[['all','كل الأقسام'],...cats.map(c=>[c,c])].map(([v,n])=>`<button class="filter-chip ${S.f.cat===v?'active':''}" data-act="cat" data-v="${esc(v)}">${esc(n)}</button>`).join('');
+ $('#collegeSelect').innerHTML='<option value="all">كل الكليات</option>'+colleges.map(c=>`<option value="${esc(c.id)}" ${S.f.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+ $('#headerCollegeSelect').value=S.f.college;
+ const max=Math.max(1000,...visibleProducts().map(p=>p.price));$('#priceRange').max=Math.ceil(max/10)*10;
+ if(!S.f.max||S.f.max>$('#priceRange').max)S.f.max=Math.ceil(max/10)*10;$('#priceRange').value=S.f.max;$('#priceVal').textContent=money(S.f.max);
+}
+function renderProducts(){
+ const l=filtered();$('#productGrid').innerHTML=l.map(card).join('');
+ $('#resultsCount').innerHTML=`عرض <b>${l.length}</b> نتيجة ${S.f.college!=='all'?`في قسم <b>${esc(cName(S.f.college))}</b>`:''}`;
+ $('#emptyState').classList.toggle('hidden',l.length>0);
+ $('#catalogTitle').textContent=S.f.sale?'عروض وتخفيضات اليوم':(S.f.college==='all'?'كل المنتجات':`مستلزمات كلية ${cName(S.f.college)}`);
+}
+function resetFilters(){S.f={college:'all',cat:'all',q:'',sort:'popular',max:0,rating:0,stock:false,sale:false};$('#searchInput').value='';$('#sortSelect').value='popular';$('#ratingSelect').value='0';$('#inStock').checked=false;$('#onSale').checked=false;renderFilters();renderProducts()}
+
+function showSuggest(){
+ const q=norm($('#searchInput').value),box=$('#suggest');let h='';
+ if(!q){if(S.history.length)h='<div class="lbl">عمليات بحث سابقة</div>'+S.history.slice(0,5).map(t=>`<button data-act="sugg" data-v="${esc(t)}">🕘 ${esc(t)}</button>`).join('')}
+ else{const m=visibleProducts().filter(p=>norm(p.name).includes(q)).slice(0,6);h=m.map(p=>`<button data-act="open" data-id="${p.id}"><span>${p.emoji}</span>${esc(p.name)}<small>${money(p.price)}</small></button>`).join('')}
+ box.innerHTML=h;box.classList.toggle('hidden',!h);
+}
+function remember(t){t=t.trim();if(t.length<2)return;S.history=[t,...S.history.filter(x=>x!==t)].slice(0,8);save('g3_hist',S.history)}
+
+/* ===== السلة ===== */
+const cartCount=()=>S.cart.reduce((s,x)=>s+x.qty,0);
+function updateCounts(){
+ const n=cartCount();$('#cartCount').textContent=n;const nb=$('#navCartCount');nb.textContent=n;nb.style.display=n?'grid':'none';
+ const w=$('#wishDot');w.textContent=S.wish.length;w.classList.toggle('hidden',!S.wish.length);
+ const c=$('#cmpBar');c.classList.toggle('hidden',!S.compare.length);$('#cmpText').textContent=`${S.compare.length} منتج للمقارنة`;
+}
+function addToCart(id,buyNow=false){
+ const p=byId(id);if(!p||p.stock<=0)return;
+ let it=S.cart.find(x=>x.id===id);
+ if(it){if(it.qty>=p.stock){toast('وصلت للحد الأقصى المتاح بالمخزون');return}it.qty++}else S.cart.push({id,qty:1});
+ persist();updateCounts();refreshCartUI();
+ if(buyNow){
+  closeModal();
+  if(requireLoginForCheckout()) go('checkout');
+ }
+ else toast('✓ تمت الإضافة إلى عربة التسوق');
+}
+function changeQty(id,d){
+ const it=S.cart.find(x=>x.id===id),p=byId(id);if(!it)return;
+ if(d>0&&it.qty>=p.stock){toast('وصلت للحد الأقصى المتاح');return}
+ it.qty+=d;if(it.qty<=0)S.cart=S.cart.filter(x=>x.id!==id);persist();updateCounts();refreshCartUI();
+}
+function removeItem(id){S.cart=S.cart.filter(x=>x.id!==id);persist();updateCounts();refreshCartUI()}
+function totals(){
+ S.cart=S.cart.filter(x=>byId(x.id));
+ const subtotal=S.cart.reduce((s,x)=>s+byId(x.id).price*x.qty,0);
+ let bundleDisc=0;
+ S.bundles.forEach(bid=>{const b=bundles.find(x=>x.id===bid);if(b&&b.items.every(i=>byId(i)&&S.cart.some(c=>c.id===i)))bundleDisc+=b.items.reduce((s,i)=>s+byId(i).price,0)*b.pct/100});
+ let couponDisc=0,freeShip=false;const cp=S.coupon&&coupons[S.coupon];
+ if(cp&&subtotal>=cp.min){if(cp.type==='pct')couponDisc=(subtotal-bundleDisc)*cp.v/100;else if(cp.type==='flat')couponDisc=Math.min(cp.v,subtotal);else freeShip=true}
+ const afterDisc=subtotal-bundleDisc-couponDisc,z=zones.find(z=>z.id===S.zone)||zones[0]||{name:'توصيل',fee:0};
+ const free=freeShip||afterDisc>=CONFIG.FREE_SHIP;
+ const delivery=S.cart.length?(free?0:z.fee):0;
+ return{subtotal,bundleDisc,couponDisc,delivery,free,afterDisc,total:Math.max(0,afterDisc+delivery),zone:z};
+}
+function cartRow(x,mini){
+ const p=byId(x.id);if(!p)return '';
+ return `<article class="cart-row"><div class="cart-thumb">${p.emoji}${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div><h3>${esc(p.name)}</h3><small style="color:var(--green);font-weight:700">متوفر في المخزون</small>
+ <div style="display:flex;align-items:center;flex-wrap:wrap"><div class="qty-control"><button data-act="qty" data-id="${p.id}" data-d="-1">−</button><b>${x.qty}</b><button data-act="qty" data-id="${p.id}" data-d="1">＋</button></div><button class="remove-btn" data-act="remove" data-id="${p.id}">حذف</button></div></div>
+ <div style="text-align:left"><b style="font-size:16px">${money(p.price*x.qty)}</b></div></article>`;
+}
+const zoneOptions=()=>zones.map(z=>`<option value="${esc(z.id)}" ${S.zone===z.id?'selected':''}>${esc(z.name)}${z.fee?` — ${z.fee} ${CONFIG.CURRENCY}`:' — مجاني'}</option>`).join('');
+function shipBar(t){
+ const pct=Math.min(100,t.afterDisc/CONFIG.FREE_SHIP*100),left=CONFIG.FREE_SHIP-t.afterDisc;
+ return `<div class="ship-bar"><i style="width:${pct}%"></i></div><small class="muted">${t.free?'🎉 طلبك مؤهل للشحن المجاني!':`أضف منتجات بقيمة ${money(left)} للحصول على شحن مجاني`}</small>`;
+}
+function summaryHTML(t){
+ const cp=S.coupon&&coupons[S.coupon];
+ return `<h3>ملخص الطلب</h3>
+ ${shipBar(t)}
+ <div class="summary-line" style="margin-top:14px"><span>المجموع الفرعي (${cartCount()} منتج):</span><b>${money(t.subtotal)}</b></div>
+ ${t.bundleDisc?`<div class="summary-line disc"><span>خصم الباقات:</span><b>− ${money(t.bundleDisc)}</b></div>`:''}
+ ${t.couponDisc?`<div class="summary-line disc"><span>كوبون ${esc(S.coupon)}:</span><b>− ${money(t.couponDisc)}</b></div>`:''}
+ <label class="muted" for="zoneCart">منطقة التوصيل</label><select id="zoneCart" class="zone-select" style="width:100%" data-zone>${zoneOptions()}</select>
+ <div class="summary-line"><span>الشحن والتوصيل:</span><b>${t.delivery?money(t.delivery):'مجاني'}</b></div>
+ <div class="coupon"><input id="couponInput" placeholder="أدخل كود الخصم"><button class="ghost-btn" data-act="coupon">تطبيق</button></div>
+ ${S.coupon&&cp?`<div class="summary-line disc"><span>✓ ${esc(cp.label)}</span><button class="remove-btn" data-act="rmCoupon">إزالة</button></div>`:''}
+ <div class="summary-line summary-total"><span>الإجمالي:</span><b>${money(t.total)}</b></div>
+ <button class="primary-btn wide" data-act="checkout">${isLoggedIn()?'تابع لإتمام الشراء':'🔒 سجل الدخول لإتمام الشراء'}</button>`;
+}
+function renderCart(){
+ const wrap=$('#cartItems');
+ if(!S.cart.length){wrap.innerHTML='<div class="empty-cart"><span>🛒</span><h3>عربة التسوق فارغة</h3><p>اكتشف آلاف المستلزمات الجامعية بأسعار مميزة.</p><button class="primary-btn" data-act="go" data-v="catalog">تسوق الآن</button></div>';$('#cartSummary').innerHTML='';$('#cartSummary').classList.add('hidden');}
+ else{
+  $('#cartSummary').classList.remove('hidden');
+  wrap.innerHTML='<h2 style="margin:0 0 10px;font-size:20px;border-bottom:1px solid var(--line);padding-bottom:10px">عربة التسوق</h2>'+S.cart.map(x=>cartRow(x,false)).join('');
+  $('#cartSummary').innerHTML=summaryHTML(totals());
+ }
+ renderCartOrders();
+}
+
+function renderCartOrders(){
+ const sec=$('#cartOrdersSection');
+ if(!sec)return;
+ const myOrders=S.currentUser?S.orders.filter(o=>o.phone===S.currentUser.phone):S.orders.slice(0,5);
+ if(!myOrders.length){
+  sec.innerHTML='';
+  return;
+ }
+ sec.innerHTML=`
+  <div class="amz-shelf">
+    <div class="shelf-head">
+      <h2>📦 سجل طلباتك السابقة (${myOrders.length})</h2>
+      <button class="link-btn" data-act="go" data-v="orders">فتح صفحة تتبع الطلبات ←</button>
+    </div>
+    ${myOrders.map(o=>`
+      <div class="order-card" style="margin-bottom:10px">
+        <div class="order-top">
+          <div><b>رقم الطلب: ${esc(o.id)}</b> · <span class="muted">${new Date(o.date).toLocaleString('ar-EG')}</span></div>
+          <b style="color:var(--green)">${steps[o.step]||'قيد المراجعة'} · ${money(o.total)}</b>
+        </div>
+        <div style="font-size:13px">${o.items.map(i=>`${esc(i.name)} × ${i.qty}`).join(' · ')}</div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function renderDrawer(){
+ const b=$('#drawerBody'),f=$('#drawerFoot');
+ if(!S.cart.length){b.innerHTML='<div class="empty-cart"><span>🛒</span><p>العربة فارغة</p></div>';f.innerHTML='';return}
+ b.innerHTML=S.cart.map(x=>cartRow(x,true)).join('');
+ const t=totals();
+ f.innerHTML=`${shipBar(t)}<div class="summary-line summary-total"><span>المجموع:</span><b>${money(t.total)}</b></div><div class="btn-row" style="margin-top:10px"><button class="ghost-btn" style="flex:1" data-act="go" data-v="cart">عرض العربة</button><button class="primary-btn" style="flex:1" data-act="checkout">${isLoggedIn()?'إتمام الشراء':'🔒 سجل الدخول للطلب'}</button></div>`;
+}
+function refreshCartUI(){renderCart();renderDrawer();if(location.hash==='#checkout')renderCheckoutTotal();updateCounts()}
+function applyCoupon(){
+ const code=($('#couponInput').value||'').trim().toUpperCase();if(!code)return;
+ const cp=coupons[code];if(!cp){toast('كود الخصم غير صالح');return}
+ const t=totals();if(t.subtotal<cp.min){toast(`الحد الأدنى لهذا الكود ${money(cp.min)}`);return}
+ S.coupon=code;persist();refreshCartUI();toast('تم تطبيق الخصم ✓');
+}
+
+/* ===== التنقل ===== */
+const views=['home','catalog','wishlist','cart','checkout','success','orders','admin'];
+function showView(name){
+ if(!views.includes(name))name='home';
+ if(name==='checkout'&&!isLoggedIn()){
+  requireLoginForCheckout();
+  if(location.hash==='#checkout') history.replaceState(null,'','#cart');
+  return;
+ }
+ if(name==='admin'&&!S.adminSession){
+  openStudentAuthModal('login', '');
+  if(location.hash==='#admin') history.replaceState(null,'','#home');
+  return;
+ }
+ $$('.view').forEach(v=>v.classList.remove('active'));$(`#${name}View`).classList.add('active');
+ $$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.v===name||(name==='checkout'&&b.dataset.v==='cart')));
+ if(name==='cart')renderCart();
+ if(name==='wishlist')renderWish();
+ if(name==='orders')renderOrders();
+ if(name==='checkout')prepCheckout();
+ if(name==='catalog'){renderFilters();renderProducts()}
+ if(name==='admin')renderAdmin();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(name){if(location.hash==='#'+name)showView(name);else location.hash=name}
+addEventListener('hashchange',()=>{closeDrawer();closeModal();showView(location.hash.slice(1)||'home')});
+
+/* ===== المفضلة / المقارنة ===== */
+function toggleWish(id){const i=S.wish.indexOf(id);if(i>-1){S.wish.splice(i,1);toast('تمت الإزالة من المفضلة')}else{S.wish.push(id);toast('تمت الإضافة للمفضلة ♥')}persist();updateCounts();rerenderLists()}
+function toggleCmp(id){const i=S.compare.indexOf(id);if(i>-1)S.compare.splice(i,1);else{if(S.compare.length>=3){toast('الحد الأقصى للمقارنة 3 منتجات');return}S.compare.push(id)}updateCounts();rerenderLists()}
+function rerenderLists(){renderFeatured();if($('#catalogView').classList.contains('active'))renderProducts();if($('#wishlistView').classList.contains('active'))renderWish();if(!$('#modalBack').classList.contains('hidden')&&window.__modalId)openProduct(window.__modalId,true)}
+function renderWish(){
+ const l=S.wish.map(byId).filter(Boolean);$('#wishGrid').innerHTML=l.map(card).join('');$('#wishEmpty').classList.toggle('hidden',l.length>0);
+}
+function openCompare(){
+ if(S.compare.length<2){toast('اختر منتجين على الأقل للمقارنة');return}
+ const l=S.compare.map(byId).filter(Boolean);
+ const rows=[['السعر',p=>money(p.price)],['الكلية',p=>cName(p.college)],['القسم',p=>p.category],['التقييم',p=>`★ ${p.rating} (${p.reviews})`],['التوفر',p=>p.stock>0?'متوفر':'نفد'],['الوصف',p=>p.desc]];
+ $('#modalContent').innerHTML=`<h2>مقارنة المنتجات</h2><table class="cmp"><tr><th></th>${l.map(p=>`<th>${p.emoji}<br>${esc(p.name)}</th>`).join('')}</tr>${rows.map(([n,f])=>`<tr><th>${n}</th>${l.map(p=>`<td>${esc(f(p))}</td>`).join('')}</tr>`).join('')}<tr><th></th>${l.map(p=>`<td><button class="add-btn" data-act="add" data-id="${p.id}" ${p.stock<=0?'disabled':''}>أضف للعربة</button></td>`).join('')}</tr></table>`;
+ window.__modalId=null;$('#modalBack').classList.remove('hidden');
+}
+
+/* ===== Product Detail Modal ===== */
+let reviewStars=5;
+function openProduct(id,keep){
+ const p=byId(id);if(!p)return;window.__modalId=id;if(!keep)reviewStars=5;
+ const w=S.wish.includes(id),rel=visibleProducts().filter(x=>x.id!==id&&x.college===p.college).slice(0,3);
+ const rv=S.reviews[id]||[];
+ const g=[p.img,...(p.gallery||[])].filter(Boolean);
+ const mini=l=>l.length?`<div class="mini-list">${l.map(x=>`<button class="mini" data-act="open" data-id="${x.id}"><span>${x.emoji}</span><b>${esc(x.name)}</b>${money(x.price)}</button>`).join('')}</div>`:'<p class="muted">لا توجد منتجات مشابهة.</p>';
+
+ $('#modalContent').innerHTML=`
+ <div class="amz-pdp">
+   <div>
+     ${visual(p,true)}
+     ${g.length>1?`<div class="gallery">${g.map((u,i)=>`<button class="${i?'':'on'}" data-act="gal" data-u="${esc(u)}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}
+   </div>
+
+   <div>
+     <small style="color:var(--blue);font-weight:700">القسم: ${esc(cName(p.college))} › ${esc(p.category)}</small>
+     <h2 style="font-size:21px;margin:4px 0;line-height:1.35">${esc(p.name)}</h2>
+     <div class="rating">${stars(p.rating)} <span>${p.rating} (${p.reviews} تقييم)</span></div>
+     <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+     <div class="amz-price">
+       ${p.oldPrice>p.price?`<span style="color:var(--red);font-size:18px;font-weight:800">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>`:''}
+       <span class="main" style="font-size:26px">${Math.round(p.price)}</span>
+       <span class="cur">${CONFIG.CURRENCY}</span>
+       ${p.oldPrice>p.price?`<del>السعر السابق: ${money(p.oldPrice)}</del>`:''}
+     </div>
+     <h4 style="margin:14px 0 6px;font-size:14px">عن هذه السلعة:</h4>
+     <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.7">${esc(p.desc)}</p>
+   </div>
+
+   <div class="buy-box">
+     <div class="amz-price"><span class="main">${Math.round(p.price)}</span><span class="cur">${CONFIG.CURRENCY}</span></div>
+     <div class="prime-tag">✓ توصيل سريع لباب الجامعة أو السكن</div>
+     ${p.stock>0?`<div class="stock-ok">متوفر في المخزون (${p.stock} قطعة)</div>`:`<div class="stock-no">غير متوفر حاليًا</div>`}
+     <button class="primary-btn wide" data-act="add" data-id="${p.id}" ${p.stock<=0?'disabled':''}>أضف إلى العربة</button>
+     <button class="buy-now-btn wide" data-act="buyNow" data-id="${p.id}" ${p.stock<=0?'disabled':''}>اشتري الآن</button>
+     <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+     <button class="ghost-btn wide" style="margin-top:0" data-act="wish" data-id="${p.id}">${w?'♥ في قائمة المفضلة':'♡ أضف إلى قائمة المفضلة'}</button>
+   </div>
+ </div>
+
+ <h3 class="sub-title">منتجات ذات صلة من نفس الكلية</h3>${mini(rel)}
+ <h3 class="sub-title">مراجعات وتقييمات الطلاب (${rv.length})</h3>
+ ${rv.map(r=>`<div class="rev"><b>${esc(r.name)}</b> <span style="color:#ffa41c">${stars(r.stars)}</span><div>${esc(r.text)}</div></div>`).join('')||'<p class="muted">لا توجد مراجعات مكتوبة بعد. شاركنا رأيك!</p>'}
+ <form class="review-form" id="reviewForm" data-id="${id}"><div class="star-input">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-n="${n}" class="${n<=reviewStars?'on':''}">★</button>`).join('')}</div>
+ <textarea name="text" rows="2" required maxlength="300" placeholder="اكتب مراجعتك حول جودة المنتج..."></textarea><div class="btn-row" style="margin-top:8px;justify-content:flex-start"><input name="name" placeholder="اسمك" maxlength="30" class="admin-input" style="height:36px"><button class="ghost-btn" type="submit">إرسال المراجعة</button></div></form>`;
+ $('#modalBack').classList.remove('hidden');$('.modal').scrollTop=0;
+}
+function closeModal(){$('#modalBack').classList.add('hidden');window.__modalId=null;authNoticeMessage='';}
+function openDrawer(){renderDrawer();$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.remove('hidden')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.add('hidden')}
+
+/* ===== الدفع وحفظ بيانات التوصيل تلقائيًا ===== */
+function updateWalletPaymentBox(){
+ const box=$('#walletPaymentContainer');
+ if(!box)return;
+ const val=document.querySelector('input[name="pay"]:checked')?.value||'';
+ if(val==='فودافون كاش'){
+  box.innerHTML=`<div class="wallet-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span>رقم التحويل (فودافون كاش): <b>${esc(CONFIG.VODAFONE_CASH||'01000000000')}</b></span>
+      <button type="button" class="ghost-btn" style="padding:3px 10px;font-size:11px" data-act="copyCode" data-code="${esc(CONFIG.VODAFONE_CASH||'01000000000')}">نسخ الرقم</button>
+    </div>
+    <input name="walletRef" placeholder="اكتب رقم المحفظة المحوّل منها لتأكيد الدفع (اختياري)" class="admin-input" style="height:36px">
+  </div>`;
+ }else if(val==='إنستا باي'){
+  box.innerHTML=`<div class="wallet-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span>حساب إنستا باي: <b>${esc(CONFIG.INSTAPAY_HANDLE||'gamiati@instapay')}</b></span>
+      <button type="button" class="ghost-btn" style="padding:3px 10px;font-size:11px" data-act="copyCode" data-code="${esc(CONFIG.INSTAPAY_HANDLE||'gamiati@instapay')}">نسخ الحساب</button>
+    </div>
+    <input name="walletRef" placeholder="اكتب اسم حسابك أو رقم التحويل (اختياري)" class="admin-input" style="height:36px">
+  </div>`;
+ }else{
+  box.innerHTML='';
+ }
+}
+
+function fillCheckoutFromProfile(profile){
+ const f=$('#checkoutForm');
+ if(!f || !profile) return;
+ if(f.name) f.name.value = profile.name || '';
+ if(f.phone) f.phone.value = profile.phone || '';
+ if(f.university && profile.university) f.university.value = profile.university;
+ if(f.college && profile.college) f.college.value = profile.college;
+ if(f.address && profile.address) f.address.value = profile.address;
+ if(profile.zone && zones.some(z=>z.id===profile.zone)){
+  S.zone = profile.zone;
+  persist();
+  $('#zoneCheckout').value = S.zone;
+  applyBrandSettings();
+  renderCheckoutTotal();
+ }
+}
+
+function prepCheckout(){
+ if(!requireLoginForCheckout()) return;
+ if(!S.cart.length){toast('العربة فارغة');location.hash='cart';return}
+ $('#checkoutCollege').innerHTML='<option value="">اختر الكلية</option>'+colleges.map(c=>`<option>${esc(c.name)}</option>`).join('');
+ $('#zoneCheckout').innerHTML=zoneOptions();
+
+ const banner=$('#savedDeliveryBanner');
+ if(S.currentUser){
+  const fullProfile = users.find(u => u.phone === S.currentUser.phone) || S.currentUser;
+  const hasSavedDelivery = Boolean(fullProfile.university || fullProfile.college || fullProfile.address);
+  if(hasSavedDelivery){
+   fillCheckoutFromProfile(fullProfile);
+   banner.innerHTML=`
+    <div class="saved-addr-banner">
+      <span>⚡ <b>تم ملء بيانات التوصيل المحفوظة تلقائيًا</b> (${esc(fullProfile.university||'')} - ${esc(fullProfile.college||'')})</span>
+      <button type="button" class="ghost-btn" style="padding:4px 10px;font-size:11px" data-act="reapplySavedDelivery">↺ إعادة الملء</button>
+    </div>`;
+  } else {
+   fillCheckoutFromProfile(fullProfile);
+   banner.innerHTML=`<div class="saved-addr-banner"><span>💡 سيتم حفظ (الجامعة، الكلية، والعنوان) في حسابك تلقائيًا بعد هذا الطلب لتسهيل طلباتك القادمة.</span></div>`;
+  }
+ } else if(S.adminSession){
+  banner.innerHTML='';
+  const f=$('#checkoutForm');
+  if(f.name && !f.name.value) f.name.value=S.adminSession.name||'';
+  if(f.phone && !f.phone.value) f.phone.value=S.adminSession.phone||'';
+ }
+
+ updateWalletPaymentBox();
+ renderCheckoutTotal();
+}
+function renderCheckoutTotal(){$('#checkoutTotal').textContent=money(totals().total)}
+const phoneOk=v=>/^(?:\+?20|0)?1[0125]\d{8}$/.test(v.replace(/[\s-]/g,''));
+
+async function submitOrder(e){
+ e.preventDefault();
+ if(!requireLoginForCheckout()) return;
+ const f=e.target,d=Object.fromEntries(new FormData(f));
+ if(!S.cart.length)return;
+ if(!d.name.trim()||!d.university.trim()||!d.address.trim()||!d.college){toast('يرجى استكمال كافة بيانات التوصيل');return}
+ if(!phoneOk(d.phone)){toast('يرجى إدخال رقم موبايل صحيح');f.phone.focus();return}
+ const t=totals();
+ const payLabel=d.walletRef&&d.walletRef.trim()?`${d.pay} (${d.walletRef.trim()})`:d.pay;
+ const cleanPhone=d.phone.replace(/\s/g,'');
+ const order={id:'AMZ-'+Math.floor(100000+Math.random()*899999),date:Date.now(),step:0,name:d.name.trim(),phone:cleanPhone,university:d.university.trim(),college:d.college,address:d.address.trim(),notes:d.notes||'',ref:(d.ref||'').trim().toUpperCase(),pay:payLabel,zone:t.zone.name,total:t.total,items:S.cart.map(x=>({id:x.id,name:byId(x.id).name,qty:x.qty,price:byId(x.id).price}))};
+
+ // خصم الكمية من المخزون تلقائيًا
+ S.cart.forEach(item=>{
+   const prod=byId(item.id);
+   if(prod) prod.stock=Math.max(0,prod.stock-item.qty);
+ });
+
+ // حفظ بيانات التوصيل المعتادة تلقائيًا في حساب الطالب
+ if(S.currentUser){
+   const uIdx = users.findIndex(u => u.phone === S.currentUser.phone);
+   const deliveryMeta = {
+     university: order.university,
+     college: order.college,
+     address: order.address,
+     zone: S.zone
+   };
+   S.currentUser = { ...S.currentUser, ...deliveryMeta };
+   if(uIdx > -1){
+     users[uIdx] = { ...users[uIdx], ...deliveryMeta };
+     await pushUserToCloud(users[uIdx]);
+   }
+ }
+
+ saveStoreData();
+
+ S.orders.unshift(order);S.cart=[];S.coupon=null;S.bundles=[];persist();updateCounts();renderDrawer();f.reset();
+ await pushOrderToCloud(order);
+
+ const msg=`مرحبًا ${CONFIG.SITE_NAME}، أود تأكيد طلبي رقم ${order.id}\nالاسم: ${order.name}\nالإجمالي: ${money(order.total)}\nالدفع: ${order.pay}`;
+ $('#orderNumber').textContent='رقم الشحنة: '+order.id;$('#waLink').href=`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+ go('success');
+}
+
+/* ===== صفحة طلباتي ===== */
+function renderOrders(){
+ const searchBox=$('#ordersSearchBox');
+ const box=$('#ordersList');
+ if(!searchBox || !box) return;
+
+ if(S.currentUser){
+  searchBox.innerHTML=`
+    <div class="shelf-head" style="margin-bottom:0">
+      <div>
+        <h3 style="margin:0;font-size:16px">📦 سجل طلباتك المسجلة برقم (${esc(S.currentUser.phone)})</h3>
+        <small class="muted">يمكنك إلغاء أي طلب قبل انتقاله لمرحلة التجهيز، أو إعادة طلب أي فاتورة سابقة بضغطة واحدة.</small>
+      </div>
+      <button class="ghost-btn" data-act="studentAuth">✏️ تعديل بياناتي وعنواني</button>
+    </div>`;
+
+  const list = S.orders.filter(o => o.phone === S.currentUser.phone);
+  if(!list.length){
+   box.innerHTML='<div class="empty-cart"><span>📦</span><h3>لا توجد طلبات في حسابك حتى الآن</h3><p>ابدأ تسوق مستلزمات كليتك الآن!</p><button class="primary-btn" data-act="go" data-v="catalog">ابدأ التسوق الآن</button></div>';
+   return;
+  }
+  box.innerHTML = list.map(o => renderSingleOrderCard(o)).join('');
+ } else {
+  searchBox.innerHTML=`
+    <div class="shelf-head" style="margin-bottom:8px">
+      <div>
+        <h3 style="margin:0;font-size:16px">🔒 تتبع شحنتك بأمان وخصوصية</h3>
+        <small class="muted">أدخل رقم الطلب ورقم الموبايل المسجل في الطلب معًا لعرض التفاصيل، أو سجّل الدخول لعرض كل طلباتك تلقائيًا.</small>
+      </div>
+      <button class="ghost-btn" data-act="studentAuth">👤 تسجيل الدخول لعرض طلباتي</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input class="admin-input" id="guestTrackOrderId" value="${esc(S.guestTrack.id)}" placeholder="رقم الطلب (مثال: AMZ-123456)" style="flex:1;min-width:190px;text-transform:uppercase">
+      <input class="admin-input" id="guestTrackPhone" value="${esc(S.guestTrack.phone)}" inputmode="tel" placeholder="رقم الموبايل المسجل بالطلب (01xxxxxxxxx)" style="flex:1;min-width:210px">
+      <button class="primary-btn" data-act="guestTrackSearch">🔍 تتبع الطلب</button>
+      ${S.guestTrack.id||S.guestTrack.phone?`<button class="ghost-btn" data-act="guestTrackClear">مسح</button>`:''}
+    </div>`;
+
+  if(!S.guestTrack.id || !S.guestTrack.phone){
+   box.innerHTML='<div class="empty-cart"><span>🔐</span><h3>البيانات محمية للخصوصية</h3><p>يرجى إدخال <b>رقم الطلب</b> و<b>رقم الموبايل</b> معًا أعلاه، أو تسجيل الدخول لحسابك.</p></div>';
+   return;
+  }
+  const qId = norm(S.guestTrack.id);
+  const qPhone = S.guestTrack.phone.replace(/[\s-]/g,'');
+  const matched = S.orders.filter(o => norm(o.id) === qId && (o.phone||'').replace(/[\s-]/g,'') === qPhone);
+  if(!matched.length){
+   box.innerHTML='<div class="empty-cart"><span>🔎</span><h3>لم نجد طلبًا يطابق رقم الطلب ورقم الموبايل المدخلين</h3><p>تأكد من كتابة رقم الطلب ورقم الموبايل بشكل صحيح.</p></div>';
+   return;
+  }
+  box.innerHTML = matched.map(o => renderSingleOrderCard(o)).join('');
+ }
+}
+
+function renderSingleOrderCard(o){
+ const canCancel = o.step === 0;
+ return `
+  <div class="order-card">
+    <div class="order-top">
+      <div>
+        <b>رقم الطلب: ${esc(o.id)}</b> · <span class="muted">${new Date(o.date).toLocaleString('ar-EG')}</span>
+        ${canCancel?'<span class="badge-pill active" style="margin-right:6px">قابل للإلغاء</span>':''}
+      </div>
+      <b style="color:var(--red)">الإجمالي: ${money(o.total)}</b>
+    </div>
+    <div class="stepper">${steps.map((s,i)=>`<div class="step ${i<=o.step?'done':''}"><i>${i<=o.step?'✓':i+1}</i>${s}</div>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div style="font-size:13px">
+        ${o.items.map(i=>`${esc(i.name)} × <b>${i.qty}</b>`).join(' · ')}
+        <br><span class="muted">📍 ${esc(o.zone)} — ${esc(o.address)} · 💳 ${esc(o.pay)}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary-btn" style="padding:6px 14px;font-size:12px" data-act="reorder" data-id="${esc(o.id)}">🔄 إعادة الطلب</button>
+        ${canCancel?`<button class="danger-btn" data-act="cancelStudentOrder" data-id="${esc(o.id)}">✕ إلغاء الطلب</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* إعادة طلب سابق */
+function reorderPastOrder(orderId){
+ const o=S.orders.find(x=>x.id===orderId);
+ if(!o){toast('الطلب غير موجود');return}
+ let added=0,skipped=0;
+ o.items.forEach(it=>{
+   const p=byId(it.id);
+   if(!p){skipped++;return}
+   if(p.stock<=0){skipped++;return}
+   const existing=S.cart.find(c=>c.id===it.id);
+   if(existing)existing.qty=Math.min(existing.qty+it.qty,p.stock);
+   else S.cart.push({id:it.id,qty:Math.min(it.qty,p.stock)});
+   added++;
+ });
+ persist();updateCounts();refreshCartUI();
+ if(added){toast(`✓ تمت إضافة ${added} منتج للعربة${skipped?` (${skipped} غير متوفر)`:''}`);openDrawer()}
+ else toast('لم نتمكن من إضافة المنتجات - قد تكون نفدت من المخزون');
+}
+
+/* إلغاء طلب من قبل الطالب */
+async function cancelStudentOrder(orderId){
+ const o=S.orders.find(x=>x.id===orderId);
+ if(!o){toast('الطلب غير موجود');return}
+ if(o.step!==0){toast('لا يمكن إلغاء الطلب بعد بدء التجهيز');return}
+ if(!confirm('هل أنت متأكد من إلغاء هذا الطلب؟')) return;
+ S.orders=S.orders.filter(x=>x.id!==orderId);
+ persist();
+ await deleteOrderFromCloud(orderId);
+ renderOrders();updateAdminOrderBadge();
+ toast('✓ تم إلغاء الطلب');
+}
+
+/* ================= طباعة الفاتورة ================= */
+function printOrderInvoice(orderId){
+ const o = S.orders.find(x => x.id === orderId);
+ if(!o){toast('الطلب غير موجود');return}
+ const win = window.open('', '_blank', 'width=760,height=860');
+ if(!win){toast('يرجى السماح بالنوافذ المنبثقة لطباعة الفاتورة');return}
+ const itemsRows = (o.items||[]).map((it,idx)=>`
+   <tr>
+     <td>${idx+1}</td>
+     <td>${esc(it.name)}</td>
+     <td>${it.qty}</td>
+     <td>${money(it.price)}</td>
+     <td><b>${money(it.price * it.qty)}</b></td>
+   </tr>
+ `).join('');
+
+ win.document.write(`<!doctype html>
+ <html lang="ar" dir="rtl">
+ <head>
+   <meta charset="UTF-8">
+   <title>بوليصة شحن وفاتورة - ${esc(o.id)}</title>
+   <style>
+     body{font-family:'Tahoma','Arial',sans-serif;padding:24px;color:#111;max-width:700px;margin:auto}
+     .header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #131921;padding-bottom:14px;margin-bottom:18px}
+     .brand{font-size:24px;font-weight:900}
+     .badge{background:#131921;color:#fff;padding:6px 14px;border-radius:6px;font-weight:bold;font-size:14px}
+     .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+     .box{border:1px solid #ccc;border-radius:8px;padding:12px;font-size:13px;line-height:1.7}
+     .box h4{margin:0 0 6px;border-bottom:1px solid #eee;padding-bottom:4px;font-size:14px}
+     table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13px}
+     th,td{border:1px solid #ccc;padding:9px 10px;text-align:right}
+     th{background:#f3f4f6}
+     .total-box{text-align:left;font-size:18px;font-weight:900;border-top:2px solid #111;padding-top:10px}
+     .footer{margin-top:28px;text-align:center;font-size:12px;color:#555;border-top:1px dashed #ccc;padding-top:12px}
+     @media print{.no-print{display:none}}
+   </style>
+ </head>
+ <body>
+   <div class="header">
+     <div>
+       <div class="brand">${esc(CONFIG.SITE_NAME)}</div>
+       <small>${esc(CONFIG.SITE_SUB)}</small>
+     </div>
+     <div style="text-align:left">
+       <div class="badge">بوليصة شحن #${esc(o.id)}</div>
+       <div style="font-size:12px;margin-top:4px">${new Date(o.date).toLocaleString('ar-EG')}</div>
+     </div>
+   </div>
+
+   <div class="grid">
+     <div class="box">
+       <h4>بيانات الطالب المستلم</h4>
+       <div><b>الاسم:</b> ${esc(o.name)}</div>
+       <div><b>الموبايل:</b> ${esc(o.phone)}</div>
+       <div><b>الجامعة / الكلية:</b> ${esc(o.university)} - ${esc(o.college)}</div>
+     </div>
+     <div class="box">
+       <h4>عنوان التوصيل والدفع</h4>
+       <div><b>المنطقة:</b> ${esc(o.zone)}</div>
+       <div><b>العنوان:</b> ${esc(o.address)}</div>
+       <div><b>طريقة الدفع:</b> ${esc(o.pay)}</div>
+       ${o.notes?`<div><b>ملاحظات:</b> ${esc(o.notes)}</div>`:''}
+     </div>
+   </div>
+
+   <table>
+     <thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead>
+     <tbody>${itemsRows}</tbody>
+   </table>
+
+   <div class="total-box">المبلغ الإجمالي المستحق: ${money(o.total)}</div>
+
+   <div class="footer">
+     شكرًا لتسوقك من ${esc(CONFIG.SITE_NAME)} · لخدمة العملاء واتساب: ${esc(CONFIG.WHATSAPP)}
+     <div class="no-print" style="margin-top:14px">
+       <button onclick="window.print()" style="padding:10px 24px;font-size:14px;font-weight:bold;cursor:pointer;background:#ffd814;border:1px solid #f2c200;border-radius:8px">🖨️ طباعة / حفظ كـ PDF</button>
+     </div>
+   </div>
+ </body>
+ </html>`);
+ win.document.close();
+}
+
+/* ================= لوحة الإدارة ================= */
+function maskPass(p){return p?String(p).replace(/./g,'•'):'';}
+
+function renderAdmin(){
+  if(!S.adminSession) return;
+  updateAdminOrderBadge();
+  const isSuper = S.adminSession.type === 'super';
+  const sessionColId = S.adminSession.collegeId || 'all';
+  const sessionPerm = isSuper ? 'full' : (S.adminSession.perm || 'orders_only');
+
+  if (isSuper) {
+    $('#adminPanelRoleBadge').textContent = 'مركز البائعين والإدارة العامة المباشر';
+    $('#adminPanelTitle').textContent = 'لوحة التحكم الشاملة';
+    $('#adminResetBtn')?.classList.remove('hidden');
+  } else {
+    const permText = sessionPerm === 'full' ? 'استقبال الطلبات وإدارة المنتجات' : 'استقبال ومتابعة الطلبات فقط';
+    $('#adminPanelRoleBadge').textContent = `بوابة إدارة الكلية · الصلاحية: ${permText}`;
+    $('#adminPanelTitle').textContent = `لوحة تحكم كلية ${cName(sessionColId)} (${S.adminSession.name})`;
+    $('#adminResetBtn')?.classList.add('hidden');
+  }
+
+  $$('.admin-tab.super-only').forEach(btn => btn.classList.toggle('hidden', !isSuper));
+  if (!isSuper) {
+    if (S.adminTab !== 'orders' && S.adminTab !== 'products') S.adminTab = 'orders';
+    S.adminCollegeFilter = sessionColId;
+  }
+
+  const scopedOrders = getScopedOrders();
+  const scopedProducts = isSuper ? products : products.filter(p => p.college === sessionColId);
+  const totalRev = scopedOrders.reduce((s,o)=>s+o.total,0);
+  const newOrders = scopedOrders.filter(o=>o.step===0).length;
+  const lowStockItems = scopedProducts.filter(p=>p.stock<5);
+
+  $('#adminStats').innerHTML=`
+    <div class="stat-box"><div class="stat-ico">🧾</div><div><b>${scopedOrders.length} <small style="color:var(--green);font-size:12px">(${newOrders} جديد)</small></b><small>${isSuper?'إجمالي الطلبات الواردة':'طلبات الكلية الواردة'}</small></div></div>
+    <div class="stat-box"><div class="stat-ico">💰</div><div><b>${money(totalRev)}</b><small>${isSuper?'إجمالي المبيعات':'مبيعات الكلية'}</small></div></div>
+    <div class="stat-box"><div class="stat-ico">📦</div><div><b>${scopedProducts.length} <small class="low-stock-warn" style="font-size:11px">(${lowStockItems.length} نواقص)</small></b><small>${isSuper?'إجمالي المنتجات':'منتجات الكلية'}</small></div></div>
+    ${isSuper
+      ? `<div class="stat-box"><div class="stat-ico">👥</div><div><b>${users.length}</b><small>الطلاب المسجلين</small></div></div>`
+      : `<div class="stat-box"><div class="stat-ico">🔑</div><div><b style="font-size:15px">${sessionPerm==='full'?'إدارة كاملة':'طلبات فقط'}</b><small>صلاحية الحساب</small></div></div>`
+    }
+  `;
+
+  const lowAlertBox = $('#adminLowStockAlert');
+  if(lowAlertBox){
+    if(lowStockItems.length){
+      const canEditProducts = isSuper || sessionPerm === 'full';
+      lowAlertBox.innerHTML=`
+        <div class="low-stock-alert-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <b style="color:var(--notei);font-size:14px">⚠️ تنبيهات المخزون المنخفض (${lowStockItems.length} منتج أقل من 5 قطع)</b>
+              <small class="muted" style="display:block">يرجى إعادة تعبئة هذه المنتجات لتجنب نفادها أمام الطلاب:</small>
+            </div>
+            <button class="ghost-btn" style="padding:5px 12px;font-size:12px" data-act="adminJumpLowStock">📦 عرض كل النواقص في المنتجات</button>
+          </div>
+          <div class="low-stock-chips">
+            ${lowStockItems.slice(0,8).map(p=>`
+              <div class="low-stock-chip">
+                <span>${esc(p.emoji)} <b>${esc(p.name)}</b></span>
+                <span style="color:${p.stock<=0?'var(--red)':'#d97706'};font-weight:900">(${p.stock} قطعة)</span>
+                ${canEditProducts?`<button class="ghost-btn" style="padding:2px 8px;font-size:11px" data-act="adminProductModal" data-id="${p.id}">+ تعبئة</button>`:''}
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    } else {
+      lowAlertBox.innerHTML='';
+    }
+  }
+
+  $$('.admin-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===S.adminTab));
+  const box=$('#adminContent');
+
+  if(S.adminTab==='orders'){
+    const filteredOrders = scopedOrders.filter(o => {
+      const statusOk = S.adminOrderStatusFilter === 'all' || String(o.step) === String(S.adminOrderStatusFilter);
+      let dateOk = true;
+      if(S.adminOrderDateFilter){
+        const dStr = new Date(o.date).toISOString().slice(0,10);
+        dateOk = dStr === S.adminOrderDateFilter;
+      }
+      return statusOk && dateOk;
+    });
+
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div>
+            <h3 style="margin:0">🧾 إدارة الطلبات الواردة مباشرة (${filteredOrders.length} من ${scopedOrders.length})</h3>
+            <small class="muted">${isSuper?'تصل جميع طلبات الطلاب هنا لحظيًا':'تصل هنا طلبات طلاب كلية '+esc(cName(sessionColId))+' لحظيًا'}</small>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="date" class="admin-input" id="adminOrderDateInput" value="${esc(S.adminOrderDateFilter)}" title="تصفية بالتاريخ" style="height:36px">
+            ${S.adminOrderDateFilter?`<button class="ghost-btn" style="padding:5px 10px;font-size:12px" data-act="adminClearOrderDate">مسح التاريخ</button>`:''}
+            ${scopedOrders.length?`<button class="ghost-btn" data-act="adminExportOrders">📥 تصدير Excel (CSV)</button>`:''}
+          </div>
+        </div>
+
+        <div class="filter-row" style="margin-bottom:14px">
+          <button class="filter-chip ${S.adminOrderStatusFilter==='all'?'active':''}" data-act="adminOrderStatus" data-st="all">الكل (${scopedOrders.length})</button>
+          <button class="filter-chip ${S.adminOrderStatusFilter==='0'?'active':''}" data-act="adminOrderStatus" data-st="0">🆕 طلبات جديدة (${scopedOrders.filter(o=>o.step===0).length})</button>
+          <button class="filter-chip ${S.adminOrderStatusFilter==='1'?'active':''}" data-act="adminOrderStatus" data-st="1">📦 قيد التجهيز (${scopedOrders.filter(o=>o.step===1).length})</button>
+          <button class="filter-chip ${S.adminOrderStatusFilter==='2'?'active':''}" data-act="adminOrderStatus" data-st="2">🚚 خرج للتوصيل (${scopedOrders.filter(o=>o.step===2).length})</button>
+          <button class="filter-chip ${S.adminOrderStatusFilter==='3'?'active':''}" data-act="adminOrderStatus" data-st="3">✅ تم التسليم (${scopedOrders.filter(o=>o.step===3).length})</button>
+        </div>
+
+        ${!filteredOrders.length?'<div class="empty-state"><span>🧾</span><h3>لا توجد طلبات مطابقة للتصفية الحالية</h3><p>جرّب تغيير فلتر الحالة أو التاريخ لعرض الطلبات.</p></div>':`
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>رقم الطلب</th><th>بيانات الطالب</th><th>الكلية والعنوان</th><th>المنتجات المطلوبة</th><th>الإجمالي والدفع</th><th>حالة الشحنة</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${filteredOrders.map(o=>{
+                const cleanPhone=(o.phone||'').replace(/^0/,'20');
+                const waText=encodeURIComponent(`مرحبًا ${o.name}، بخصوص طلبك رقم ${o.id} من متجر ${CONFIG.SITE_NAME}. حالته الحالية: ${steps[o.step]}`);
+                return `
+                <tr style="${o.step===0?'background:var(--note)':''}">
+                  <td><b>${esc(o.id)}</b>${o.step===0?'<br><span style="background:var(--red);color:#fff;font-size:10px;padding:1px 6px;border-radius:4px">جديد</span>':''}<br><small class="muted">${new Date(o.date).toLocaleString('ar-EG')}</small></td>
+                  <td><b>${esc(o.name)}</b><br><small class="muted">${esc(o.phone)}</small></td>
+                  <td><b>${esc(o.university)} - ${esc(o.college)}</b><br><small class="muted">${esc(o.zone)}: ${esc(o.address)}</small>${o.notes?`<br><small style="color:var(--blue)">ملاحظة: ${esc(o.notes)}</small>`:''}</td>
+                  <td><small>${o.items.map(i=>`• ${esc(i.name)} × <b>${i.qty}</b>`).join('<br>')}</small></td>
+                  <td><b>${money(o.total)}</b><br><small class="muted">${esc(o.pay)}</small>${o.ref?`<br><small style="color:var(--green)">كود إحالة: ${esc(o.ref)}</small>`:''}</td>
+                  <td>
+                    <select class="admin-input" data-admin-order-step="${esc(o.id)}" style="height:36px">
+                      ${steps.map((st,i)=>`<option value="${i}" ${o.step===i?'selected':''}>${st}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <button class="ghost-btn" style="padding:6px 10px;font-size:12px" data-act="adminPrintOrder" data-id="${esc(o.id)}" title="طباعة بوليصة شحن / فاتورة مصغرة">🖨️ طباعة الفاتورة</button>
+                      <a class="wa-btn" href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener">💬 واتساب</a>
+                      ${isSuper?`<button class="danger-btn" data-act="adminDelOrder" data-id="${esc(o.id)}">حذف</button>`:''}
+                    </div>
+                  </td>
+                </tr>`;}).join('')}
+            </tbody>
+          </table>
+        </div>`}
+      </div>`;
+
+    $('#adminOrderDateInput')?.addEventListener('change', e => {
+      S.adminOrderDateFilter = e.target.value;
+      renderAdmin();
+    });
+  }
+
+  else if(S.adminTab==='products'){
+    const canEditProducts = isSuper || sessionPerm === 'full';
+    const q=norm(S.adminSearch);
+    const activeCol = isSuper ? S.adminCollegeFilter : sessionColId;
+    const list=products.filter(p=>(activeCol==='all'||p.college===activeCol)&&(!S.adminLowStockOnly||p.stock<5)&&(!q||norm(`${p.name} ${p.category}`).includes(q)));
+    box.innerHTML=`
+      <div class="admin-panel">
+        ${!canEditProducts?`
+          <div style="background:var(--note);border:1px solid rgba(245,158,11,.4);padding:12px 16px;border-radius:8px;margin-bottom:14px;font-size:13px;font-weight:700">
+            🔒 صلاحية حسابك مخصصة لـ <b>استقبال ومتابعة الطلبات فقط</b>. للتحكم في إضافة أو تعديل المنتجات، تواصل مع الإدارة العامة.
+          </div>
+        `:''}
+        <div class="admin-bar">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;align-items:center">
+            <input class="admin-input" id="adminProdSearch" placeholder="بحث في المنتجات..." value="${esc(S.adminSearch)}" style="min-width:200px">
+            ${isSuper?`
+              <select class="admin-input" id="adminProdColFilter">
+                <option value="all">كل الكليات</option>
+                ${colleges.map(c=>`<option value="${esc(c.id)}" ${S.adminCollegeFilter===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+              </select>
+            `:`<span class="badge-pill role-full">كلية ${esc(cName(sessionColId))}</span>`}
+            <label class="chk" style="margin:0;background:var(--prod);padding:7px 12px;border-radius:8px;border:1px solid var(--line)">
+              <input type="checkbox" id="adminLowStockChk" ${S.adminLowStockOnly?'checked':''}>
+              <span>⚠️ النواقص والمنتهي فقط</span>
+            </label>
+          </div>
+          ${canEditProducts?`<button class="primary-btn" data-act="adminProductModal" data-id="0">＋ إضافة منتج ورفع صوره</button>`:''}
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>المنتج والصورة</th><th>الكلية والقسم</th><th>السعر</th><th>المخزون</th><th>الحالة بالمتجر</th>${canEditProducts?'<th>إجراءات</th>':''}</tr></thead>
+            <tbody>
+              ${list.map(p=>`
+                <tr style="${p.hidden?'opacity:.65':''}">
+                  <td><div class="prod-cell"><div class="prod-mini-img">${p.img?`<img src="${esc(p.img)}" alt="" onerror="this.remove()">`:esc(p.emoji)}</div><div><b>${esc(p.name)}</b><br><small class="muted">${esc(p.tag||'بدون شارة')} · ${(p.img?1:0)+(p.gallery?.length||0)} صورة</small></div></div></td>
+                  <td><b>${esc(cName(p.college))}</b><br><small class="muted">${esc(p.category)}</small></td>
+                  <td><b>${money(p.price)}</b>${p.oldPrice?`<br><del class="muted">${money(p.oldPrice)}</del>`:''}</td>
+                  <td>
+                    <span style="color:${p.stock<=0?'var(--red)':(p.stock<5?'#d97706':'var(--green)')};font-weight:800">${p.stock} قطعة</span>
+                    ${p.stock>0&&p.stock<5?'<br><small class="low-stock-warn">⚠️ مخزون منخفض</small>':''}
+                  </td>
+                  <td>
+                    ${p.hidden
+                      ?'<span class="badge-pill hidden-st">مخفي مؤقتًا</span>'
+                      :'<span class="badge-pill active">ظاهر للطلاب</span>'}
+                  </td>
+                  ${canEditProducts?`
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <button class="ghost-btn" data-act="adminToggleProductVis" data-id="${p.id}" title="إظهار أو إخفاء المنتج عن الطلاب">${p.hidden?'👁 إظهار':'🙈 إخفاء'}</button>
+                      <button class="ghost-btn" data-act="adminProductModal" data-id="${p.id}">✏️ تعديل</button>
+                      <button class="danger-btn" data-act="adminDelProduct" data-id="${p.id}">🗑 حذف</button>
+                    </div>
+                  </td>`:''}
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    $('#adminProdSearch').addEventListener('input',e=>{S.adminSearch=e.target.value;renderAdmin()});
+    if($('#adminProdColFilter')) $('#adminProdColFilter').addEventListener('change',e=>{S.adminCollegeFilter=e.target.value;renderAdmin()});
+    $('#adminLowStockChk').addEventListener('change',e=>{S.adminLowStockOnly=e.target.checked;renderAdmin()});
+  }
+
+  else if(S.adminTab==='college_admins' && isSuper){
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div>
+            <h3 style="margin:0">🔑 إدارة حسابات وصلاحيات مديري الكليات (${collegeAdmins.length})</h3>
+            <small class="muted">أنشئ حسابًا أو أكثر لكل كلية برقم هاتف وكلمة سر مشفرة العرض وحدد صلاحية كل شخص</small>
+          </div>
+          <button class="primary-btn" data-act="adminCollegeManagerModal" data-idx="-1">＋ إضافة حساب مدير كلية</button>
+        </div>
+        ${!collegeAdmins.length?'<div class="empty-state"><span>🔑</span><h3>لا يوجد مديري كليات مضافين بعد</h3><p>اضغط على "إضافة حساب مدير كلية" لتعيين رقم هاتف وكلمة سر لكل كلية.</p></div>':`
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>اسم المسؤول</th><th>رقم الهاتف (للدخول)</th><th>كلمة السر</th><th>الكلية المرتبطة</th><th>الصلاحية الممنوحة</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${collegeAdmins.map((ca,idx)=>{
+                const isRevealed = Boolean(S.revealedAdminPasswords[idx]);
+                return `
+                <tr>
+                  <td><b>${esc(ca.name)}</b></td>
+                  <td><b>${esc(ca.phone)}</b></td>
+                  <td>
+                    <div style="display:inline-flex;align-items:center;gap:6px">
+                      <code style="letter-spacing:${isRevealed?'normal':'2px'};font-weight:700">${isRevealed?esc(ca.password):maskPass(ca.password)}</code>
+                      <button type="button" class="ghost-btn" style="padding:3px 8px;font-size:11px" data-act="toggleRevealMgrPass" data-idx="${idx}">${isRevealed?'🙈 إخفاء':'👁 إظهار'}</button>
+                    </div>
+                  </td>
+                  <td><b>🎓 ${esc(cName(ca.collegeId))}</b></td>
+                  <td>
+                    ${ca.perm==='full'
+                      ?'<span class="badge-pill role-full">استقبال الطلبات + إضافة وتعديل المنتجات</span>'
+                      :'<span class="badge-pill role-orders">استقبال ومتابعة الطلبات فقط</span>'}
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:6px">
+                      <button class="ghost-btn" data-act="adminCollegeManagerModal" data-idx="${idx}">✏️ تعديل</button>
+                      <button class="danger-btn" data-act="adminDelCollegeManager" data-idx="${idx}">🗑 حذف</button>
+                    </div>
+                  </td>
+                </tr>`;}).join('')}
+            </tbody>
+          </table>
+        </div>`}
+      </div>`;
+  }
+
+  else if(S.adminTab==='bundles' && isSuper){
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div><h3 style="margin:0">🎁 إدارة الباقات المخفضة (${bundles.length})</h3><small class="muted">إنشاء أو تعديل باقات الكليات ونسب الخصم</small></div>
+          <button class="primary-btn" data-act="adminBundleModal" data-idx="-1">＋ إضافة باقة جديدة</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>الباقة</th><th>نسبة الخصم</th><th>المنتجات المشمولة</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${bundles.map((b,idx)=>`
+                <tr>
+                  <td><b>${esc(b.icon)} ${esc(b.name)}</b></td>
+                  <td><b style="color:var(--red)">${b.pct}%</b></td>
+                  <td><small>${b.items.map(id=>esc(byId(id)?.name||`منتج #${id}`)).join('، ')}</small></td>
+                  <td>
+                    <div style="display:flex;gap:6px">
+                      <button class="ghost-btn" data-act="adminBundleModal" data-idx="${idx}">✏️ تعديل</button>
+                      <button class="danger-btn" data-act="adminDelBundle" data-idx="${idx}">🗑 حذف</button>
+                    </div>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  else if(S.adminTab==='affiliates' && isSuper){
+    const map={};
+    S.orders.forEach(o=>{
+      if(!o.ref)return;
+      if(!map[o.ref]) map[o.ref]={code:o.ref,count:0,revenue:0};
+      map[o.ref].count+=1;
+      map[o.ref].revenue+=(o.total||0);
+    });
+    const list=Object.values(map).sort((a,b)=>b.revenue-a.revenue);
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div><h3 style="margin:0">🤝 إحصائيات المسوّقين وأكواد الإحالة (${list.length})</h3><small class="muted">تُحسب تلقائيًا من الطلبات التي استخدمت كود إحالة عند الشراء</small></div>
+        </div>
+        ${!list.length?'<div class="empty-state"><span>🤝</span><h3>لا توجد طلبات بأكواد إحالة بعد</h3></div>':`
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>كود الإحالة</th><th>عدد الطلبات</th><th>إجمالي المبيعات</th></tr></thead>
+            <tbody>
+              ${list.map(row=>`
+                <tr>
+                  <td><b>${esc(row.code)}</b></td>
+                  <td><b>${row.count}</b> طلب</td>
+                  <td><b style="color:var(--green)">${money(row.revenue)}</b></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`}
+      </div>`;
+  }
+
+  else if(S.adminTab==='users' && isSuper){
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div><h3 style="margin:0">بيانات الطلاب المسجلين (${users.length})</h3><small class="muted">جميع حسابات الطلاب وبيانات التوصيل المحفوظة</small></div>
+        </div>
+        ${!users.length?'<div class="empty-state"><span>👥</span><h3>لا يوجد طلاب مسجلين بعد</h3></div>':`
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>اسم الطالب</th><th>رقم الموبايل</th><th>الجامعة والكلية المحفوظة</th><th>تاريخ التسجيل</th><th>عدد الطلبات</th><th>إجراء</th></tr></thead>
+            <tbody>
+              ${users.map((u,idx)=>{
+                const uOrders=S.orders.filter(o=>o.phone===u.phone).length;
+                return `<tr>
+                  <td><b>${esc(u.name)}</b></td>
+                  <td><b>${esc(u.phone)}</b></td>
+                  <td><small>${u.university||u.college?`${esc(u.university||'')} - ${esc(u.college||'')}`:'<span class="muted">لم يُسجل عنوان بعد</span>'}</small></td>
+                  <td><small class="muted">${new Date(u.createdAt).toLocaleString('ar-EG')}</small></td>
+                  <td><b>${uOrders}</b> طلب</td>
+                  <td><button class="danger-btn" data-act="adminDelUser" data-idx="${idx}" data-phone="${esc(u.phone)}">حذف الحساب</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`}
+      </div>`;
+  }
+
+  else if(S.adminTab==='colleges' && isSuper){
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div><h3 style="margin:0">إدارة الكليات والأقسام</h3><small class="muted">أضف كليات جديدة أو عدّل الصور والأيقونات الخاصة بها</small></div>
+          <button class="primary-btn" data-act="adminCollegeModal" data-id="">＋ إضافة كلية جديدة</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>الأيقونة / الصورة</th><th>اسم الكلية</th><th>الوصف</th><th>عدد المنتجات</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${colleges.map(c=>{
+                const cnt=products.filter(p=>p.college===c.id).length;
+                return `<tr>
+                  <td><div class="prod-mini-img">${c.img?`<img src="${esc(c.img)}" alt="" onerror="this.remove()">`:esc(c.icon)}</div></td>
+                  <td><b>${esc(c.name)}</b><br><small class="muted">ID: ${esc(c.id)}</small></td>
+                  <td>${esc(c.desc)}</td>
+                  <td><b>${cnt}</b> منتج</td>
+                  <td>
+                    <div style="display:flex;gap:6px">
+                      <button class="ghost-btn" data-act="adminCollegeModal" data-id="${esc(c.id)}">✏️ تعديل</button>
+                      <button class="danger-btn" data-act="adminDelCollege" data-id="${esc(c.id)}">🗑 حذف</button>
+                    </div>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  else if(S.adminTab==='hero' && isSuper){
+    box.innerHTML=`
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div><h3 style="margin:0">التحكم في واجهة الموقع والبنرات (Slider)</h3><small class="muted">تعديل نصوص وصور وألوان البنرات الرئيسية</small></div>
+          <button class="primary-btn" data-act="adminAddSlide">＋ إضافة بنر جديد</button>
+        </div>
+        ${slides.map((sl,idx)=>`
+          <form class="slide-card-admin admin-slide-form" data-idx="${idx}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <b>البنر رقم #${idx+1}</b>
+              ${slides.length>1?`<button type="button" class="danger-btn" data-act="adminDelSlide" data-idx="${idx}">حذف البنر</button>`:''}
+            </div>
+            <div class="form-grid">
+              <label>النص العلوي الصغير<input name="eyebrow" value="${esc(sl.eyebrow)}" required></label>
+              <label>العنوان الرئيسي<input name="title" value="${esc(sl.title)}" required></label>
+              <label class="full-field">الوصف<input name="desc" value="${esc(sl.desc)}" required></label>
+              <label>نص الزر<input name="btn" value="${esc(sl.btn)}" required></label>
+              <label>لون الخلفية<select name="cls">
+                <option value="s1" ${sl.cls==='s1'?'selected':''}>أزرق داكن (افتراضي)</option>
+                <option value="s2" ${sl.cls==='s2'?'selected':''}>أخضر زمردي</option>
+                <option value="s3" ${sl.cls==='s3'?'selected':''}>بنفسجي ملكي</option>
+              </select></label>
+              <label>الأيقونة الرئيسية<input name="emoji" value="${esc(sl.emoji)}"></label>
+              <label>شارة إضافية<input name="items" value="${esc(sl.items)}"></label>
+              <label class="full-field">رابط صورة خلفية للبنر (اختياري)<input name="img" value="${esc(sl.img||'')}" placeholder="https://example.com/banner.jpg"></label>
+            </div>
+            <button type="submit" class="primary-btn" style="margin-top:12px">💾 حفظ تعديلات البنر</button>
+          </form>
+        `).join('')}
+      </div>`;
+  }
+
+  else if(S.adminTab==='settings' && isSuper){
+    box.innerHTML=`
+      <div class="admin-panel">
+        <form id="adminSecurityForm" style="background:var(--note);padding:16px;border-radius:10px;border:1px solid rgba(245,158,11,.35);margin-bottom:24px">
+          <h3 style="margin-top:0">🔐 إعدادات الدخول وكلمة مرور الإدارة العامة</h3>
+          <div class="form-grid">
+            <label>رقم هاتف دخول الإدارة العامة<input name="ADMIN_PHONE" value="${esc(CONFIG.ADMIN_PHONE||'01000000000')}" required placeholder="01xxxxxxxxx"></label>
+            <label>كلمة المرور للإدارة العامة<input type="password" name="ADMIN_PASS" value="${esc(CONFIG.ADMIN_PASS)}" required minlength="4"></label>
+          </div>
+          <button type="submit" class="primary-btn" style="margin-top:12px">🔑 تحديث بيانات دخول الإدارة العامة</button>
+        </form>
+
+        <form id="adminSettingsForm">
+          <h3 style="margin-top:0">إعدادات الهوية والشريط الإعلاني والدفع</h3>
+          <div class="form-grid">
+            <label>اسم المتجر<input name="SITE_NAME" value="${esc(CONFIG.SITE_NAME)}" required></label>
+            <label>الشعار النصي الفرعي<input name="SITE_SUB" value="${esc(CONFIG.SITE_SUB)}" required></label>
+            <label class="full-field">📢 نص الشريط الإعلاني العلوي (اتركه فارغًا لإخفائه)<input name="ANNOUNCE_TEXT" value="${esc(CONFIG.ANNOUNCE_TEXT||'')}" placeholder="مثال: 🚚 توصيل مجاني اليوم لكل كليات الجامعة"></label>
+            <label>حرف الشعار<input name="LOGO_CHAR" value="${esc(CONFIG.LOGO_CHAR)}" maxlength="2"></label>
+            <label>رابط صورة الشعار / اللوجو (اختياري)<input name="LOGO_IMG" value="${esc(CONFIG.LOGO_IMG||'')}" placeholder="https://..."></label>
+            <label>رقم واتساب استقبال الطلبات<input name="WHATSAPP" value="${esc(CONFIG.WHATSAPP)}" required></label>
+            <label>العملة<input name="CURRENCY" value="${esc(CONFIG.CURRENCY)}" required></label>
+            <label>رقم فودافون كاش للتحويل<input name="VODAFONE_CASH" value="${esc(CONFIG.VODAFONE_CASH||'')}" placeholder="010xxxxxxxx"></label>
+            <label>حساب إنستا باي (InstaPay)<input name="INSTAPAY_HANDLE" value="${esc(CONFIG.INSTAPAY_HANDLE||'')}" placeholder="name@instapay"></label>
+            <label>الحد الأدنى للشحن المجاني<input type="number" name="FREE_SHIP" value="${CONFIG.FREE_SHIP}" required></label>
+            <label>نص الفوتر السفلي<input name="FOOTER" value="${esc(CONFIG.FOOTER)}" required></label>
+          </div>
+          <button type="submit" class="primary-btn" style="margin-top:16px">💾 حفظ الإعدادات العامة</button>
+        </form>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+
+        <h3>💾 النسخ الاحتياطي واستعادة بيانات المتجر (JSON)</h3>
+        <p class="muted" style="margin-top:4px">احفظ نسخة كاملة من منتجاتك وصورك وكلياتك وإعداداتك على جهازك، أو استعدها في أي وقت.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="primary-btn" data-act="adminExportBackup">📥 تحميل نسخة احتياطية كاملة (JSON)</button>
+          <label class="ghost-btn" style="cursor:pointer">
+            📤 استعادة نسخة احتياطية من ملف
+            <input type="file" id="importBackupFile" accept=".json,application/json" style="display:none">
+          </label>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+
+        <h3>مناطق وأسعار التوصيل</h3>
+        <div class="form-grid" style="margin-bottom:14px">
+          ${zones.map((z,i)=>`
+            <div style="display:flex;gap:8px;align-items:center">
+              <input class="admin-input" style="flex:1" value="${esc(z.name)}" data-zone-name="${i}" placeholder="اسم المنطقة">
+              <input class="admin-input" style="width:95px" type="number" value="${z.fee}" data-zone-fee="${i}" placeholder="السعر">
+            </div>
+          `).join('')}
+        </div>
+        <button class="ghost-btn" data-act="adminSaveZones">💾 تحديث أسعار التوصيل</button>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+
+        <h3>كوبونات الخصم</h3>
+        <div style="display:grid;gap:8px;margin-bottom:14px">
+          ${Object.entries(coupons).map(([code,c])=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:8px">
+              <div><b>${esc(code)}</b> — <span class="muted">${esc(c.label)}</span></div>
+              <button class="danger-btn" data-act="adminDelCoupon" data-code="${esc(code)}">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+        <form id="adminCouponForm" style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="admin-input" name="code" placeholder="الكود (مثال: SALE20)" required style="text-transform:uppercase">
+          <select class="admin-input" name="type">
+            <option value="pct">نسبة مئوية %</option>
+            <option value="flat">مبلغ ثابت</option>
+            <option value="ship">توصيل مجاني</option>
+          </select>
+          <input class="admin-input" name="v" type="number" placeholder="القيمة" value="10" required style="width:110px">
+          <input class="admin-input" name="min" type="number" placeholder="الحد الأدنى" value="0" style="width:130px">
+          <button type="submit" class="primary-btn">＋ إضافة كوبون</button>
+        </form>
+      </div>`;
+
+    $('#importBackupFile')?.addEventListener('change', (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.config) CONFIG = { ...DEFAULT_CONFIG, ...data.config };
+          if (Array.isArray(data.slides)) slides = data.slides;
+          if (Array.isArray(data.zones)) zones = data.zones;
+          if (data.coupons) coupons = data.coupons;
+          if (Array.isArray(data.colleges)) colleges = data.colleges;
+          if (Array.isArray(data.products)) products = data.products;
+          if (Array.isArray(data.bundles)) bundles = data.bundles;
+          if (Array.isArray(data.collegeAdmins)) collegeAdmins = data.collegeAdmins;
+          saveStoreData();
+          renderAdmin();
+          toast('✓ تمت استعادة النسخة الاحتياطية بنجاح');
+        } catch (err) {
+          toast('⚠️ ملف النسخة الاحتياطية غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+}
+
+/* ===== نوافذ الإدارة ===== */
+function openAdminCollegeManagerModal(idx){
+  const ca=idx>=0?collegeAdmins[idx]:{name:'',phone:'',password:'',collegeId:colleges[0]?.id||'engineering',perm:'full'};
+  $('#modalContent').innerHTML=`
+    <h2>${idx>=0?'تعديل حساب مدير الكلية':'إضافة حساب مدير كلية جديد'}</h2>
+    <form id="adminCollegeManagerForm" data-idx="${idx}">
+      <div class="form-grid">
+        <label>اسم الشخص المسؤول<input name="name" value="${esc(ca.name)}" required placeholder="مثال: م. أحمد محمود"></label>
+        <label>الكلية المرتبطة<select name="collegeId" required>
+          ${colleges.map(c=>`<option value="${esc(c.id)}" ${ca.collegeId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+        </select></label>
+        <label>رقم الهاتف (يُستخدم لتسجيل الدخول)<input name="phone" value="${esc(ca.phone)}" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
+        <label>كلمة السر<input type="password" name="password" value="${esc(ca.password)}" required minlength="4" placeholder="اختر كلمة سر"></label>
+        <label class="full-field">صلاحيات الحساب داخل صفحة الكلية<select name="perm" required>
+          <option value="full" ${ca.perm==='full'?'selected':''}>استقبال الطلبات + التحكم الكامل (إضافة وتعديل وحذف المنتجات والصور والأسعار)</option>
+          <option value="orders_only" ${ca.perm==='orders_only'?'selected':''}>استقبال ومتابعة طلبات الكلية فقط (بدون تعديل المنتجات)</option>
+        </select></label>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">💾 حفظ الحساب</button>
+      </div>
+    </form>`;
+  window.__modalId=null;
+  $('#modalBack').classList.remove('hidden');
+}
+
+let tempGallery=[];
+function openAdminProductModal(id){
+  const isSuper = S.adminSession?.type === 'super';
+  const lockedColId = !isSuper ? S.adminSession?.collegeId : null;
+  const defaultCol = lockedColId || colleges[0]?.id || 'engineering';
+  const p=id?byId(id):{id:0,name:'',college:defaultCol,category:'',price:100,oldPrice:0,rating:4.8,reviews:10,emoji:'📦',img:'',gallery:[],stock:20,tag:'اختيار جامعتي',desc:'',hidden:false};
+  tempGallery=[...(p.gallery||[])];
+  $('#modalContent').innerHTML=`
+    <h2>${id?'تعديل المنتج':'إضافة منتج جديد ورفع صوره'}</h2>
+    <form id="adminProductForm" data-id="${p.id}">
+      <div class="form-grid">
+        <label>اسم المنتج<input name="name" value="${esc(p.name)}" required placeholder="مثال: طقم أدوات هندسية"></label>
+        <label>الكلية
+          ${lockedColId
+            ? `<input type="hidden" name="college" value="${esc(lockedColId)}"><input value="${esc(cName(lockedColId))}" disabled>`
+            : `<select name="college" required>${colleges.map(c=>`<option value="${esc(c.id)}" ${p.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`
+          }
+        </label>
+        <label>القسم / التصنيف<input name="category" value="${esc(p.category)}" required placeholder="مثال: أدوات الرسم"></label>
+        <label>الشارة (Tag)<input name="tag" value="${esc(p.tag)}" placeholder="مثال: اختيار جامعتي"></label>
+        <label>السعر الحالي (${CONFIG.CURRENCY})<input type="number" name="price" value="${p.price}" required min="1"></label>
+        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice||0}" min="0"></label>
+        <label>الكمية المتوفرة بالمخزون<input type="number" name="stock" value="${p.stock}" required min="0"></label>
+        <label>أيقونة بديلة (Emoji)<input name="emoji" value="${esc(p.emoji)}" required></label>
+
+        <div class="full-field">
+          <label>الصورة الرئيسية للمنتج (ارفع صورة من جهازك أو ضع رابطًا)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              📷 اختر صورة من الجهاز / الكاميرا
+              <input type="file" id="uploadMainImgFile" accept="image/*" style="display:none">
+            </label>
+            <input name="img" id="prodMainImgInput" value="${esc(p.img||'')}" placeholder="أو الصق رابط الصورة المباشر هنا..." style="flex:1;min-width:200px">
+          </div>
+          <div id="mainImgPreviewWrap" style="margin-top:8px">
+            ${p.img?`<img src="${esc(p.img)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`:''}
+          </div>
+        </div>
+
+        <div class="full-field">
+          <label>صور إضافية للمعرض (Gallery)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              🖼️ رفع صور إضافية من الجهاز
+              <input type="file" id="uploadGalImgFiles" accept="image/*" multiple style="display:none">
+            </label>
+            <input id="newGalUrl" placeholder="أو ضع رابط صورة إضافية..." style="flex:1;min-width:160px">
+            <button type="button" class="ghost-btn" data-act="adminAddGalImg">＋ إضافة الرابط</button>
+          </div>
+          <div class="gallery-manager" id="adminGalPreview"></div>
+        </div>
+
+        <label class="full-field">وصف المنتج<textarea name="desc" rows="3" required>${esc(p.desc)}</textarea></label>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">💾 حفظ ونشر المنتج</button>
+      </div>
+    </form>`;
+  renderAdminGalPreview();
+  window.__modalId=null;
+  $('#modalBack').classList.remove('hidden');
+
+  $('#uploadMainImgFile').addEventListener('change', async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    toast('⏳ جاري ضغط وتجهيز الصورة...');
+    try {
+      const dataUrl = await compressUploadedImage(file, 650, 0.78);
+      $('#prodMainImgInput').value = dataUrl;
+      $('#mainImgPreviewWrap').innerHTML = `<img src="${dataUrl}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`;
+      toast('✓ تم رفع الصورة الرئيسية بنجاح');
+    } catch (err) {
+      toast('حدث خطأ أثناء معالجة الصورة');
+    }
+  });
+
+  $('#uploadGalImgFiles').addEventListener('change', async (ev) => {
+    const files = [...(ev.target.files || [])];
+    if (!files.length) return;
+    toast('⏳ جاري رفع الصور للمعرض...');
+    for (const file of files.slice(0, 4)) {
+      try {
+        const dataUrl = await compressUploadedImage(file, 600, 0.75);
+        tempGallery.push(dataUrl);
+      } catch (e) {}
+    }
+    renderAdminGalPreview();
+    toast('✓ تمت إضافة الصور للمعرض');
+  });
+}
+
+function renderAdminGalPreview(){
+  const wrap=$('#adminGalPreview');
+  if(!wrap)return;
+  wrap.innerHTML=tempGallery.map((url,idx)=>`
+    <div class="gal-item">
+      <img src="${esc(url)}" alt="">
+      <button type="button" class="gal-del" data-act="adminDelGalImg" data-idx="${idx}" title="حذف الصورة">×</button>
+    </div>
+  `).join('')||'<small class="muted">لا توجد صور إضافية في المعرض.</small>';
+}
+
+function openAdminCollegeModal(id){
+  const c=id?colleges.find(x=>x.id===id):{id:'',name:'',icon:'🎓',img:'',desc:''};
+  $('#modalContent').innerHTML=`
+    <h2>${id?'تعديل بيانات الكلية':'إضافة كلية / قسم جديد'}</h2>
+    <form id="adminCollegeForm" data-orig-id="${esc(c.id)}">
+      <div class="form-grid">
+        <label>اسم الكلية<input name="name" value="${esc(c.name)}" required placeholder="مثال: كلية الفنون التطبيقية"></label>
+        <label>المعرّف بالإنجليزية (ID)<input name="id" value="${esc(c.id)}" ${id?'readonly':''} required placeholder="مثال: applied_arts"></label>
+        <label>أيقونة الكلية (Emoji)<input name="icon" value="${esc(c.icon)}" required></label>
+        <div class="full-field">
+          <label>صورة الكلية (ارفع من جهازك أو ضع رابطًا)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              📷 اختر صورة للكلية
+              <input type="file" id="uploadColImgFile" accept="image/*" style="display:none">
+            </label>
+            <input name="img" id="colImgInput" value="${esc(c.img||'')}" placeholder="https://..." style="flex:1">
+          </div>
+        </div>
+        <label class="full-field">وصف مختصر<input name="desc" value="${esc(c.desc)}" required placeholder="مثال: أدوات الرسم والتصميم"></label>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">💾 حفظ الكلية</button>
+      </div>
+    </form>`;
+  window.__modalId=null;
+  $('#modalBack').classList.remove('hidden');
+
+  $('#uploadColImgFile').addEventListener('change', async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressUploadedImage(file, 200, 0.8);
+    $('#colImgInput').value = dataUrl;
+    toast('✓ تم تجهيز صورة الكلية');
+  });
+}
+
+function openAdminBundleModal(idx){
+  const b=idx>=0?bundles[idx]:{name:'',icon:'🎁',pct:10,items:[]};
+  $('#modalContent').innerHTML=`
+    <h2>${idx>=0?'تعديل الباقة':'إضافة باقة جديدة'}</h2>
+    <form id="adminBundleForm" data-idx="${idx}">
+      <div class="form-grid">
+        <label>اسم الباقة<input name="name" value="${esc(b.name)}" required placeholder="مثال: باقة أولى طب"></label>
+        <label>أيقونة الباقة<input name="icon" value="${esc(b.icon)}" required></label>
+        <label class="full-field">نسبة الخصم (%)<input type="number" name="pct" value="${b.pct}" min="1" max="70" required></label>
+        <div class="full-field">
+          <label>اختر المنتجات المشمولة في الباقة</label>
+          <div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--prod)">
+            ${products.map(p=>`
+              <label class="chk">
+                <input type="checkbox" name="bundleItem" value="${p.id}" ${b.items.includes(p.id)?'checked':''}>
+                <span>${esc(p.name)} (${money(p.price)})</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">💾 حفظ الباقة</button>
+      </div>
+    </form>`;
+  window.__modalId=null;
+  $('#modalBack').classList.remove('hidden');
+}
+
+/* ===== السلايدر الرئيسي ===== */
+let slideIdx=0,slideTimer;
+function renderHeroSlides(){
+  $('#slidesWrap').innerHTML=slides.map((sl,i)=>`
+    <div class="slide ${esc(sl.cls)} ${i===0?'on':''}">
+      ${sl.img?`<img class="slide-bg-img" src="${esc(sl.img)}" alt="" onerror="this.remove()">`:''}
+      <div class="hero-copy">
+        <span class="eyebrow">${esc(sl.eyebrow)}</span>
+        <h1>${esc(sl.title)}</h1>
+        <p>${esc(sl.desc)}</p>
+        <button class="primary-btn" data-act="${esc(sl.action)}" data-t="${esc(sl.target)}" data-v="${esc(sl.target)}">${esc(sl.btn)}</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle">${esc(sl.emoji)}</div>
+        <div class="art-items">${esc(sl.items)}</div>
+      </div>
+    </div>
+  `).join('');
+  slideIdx=0;
+}
+function setSlide(i){const s=$$('.slide');if(!s.length)return;slideIdx=(i+s.length)%s.length;s.forEach((el,k)=>el.classList.toggle('on',k===slideIdx))}
+function initHero(){
+ renderHeroSlides();
+ const run=()=>{clearInterval(slideTimer);slideTimer=setInterval(()=>setSlide(slideIdx+1),5500)};run();
+ $('#hero').addEventListener('mouseenter',()=>clearInterval(slideTimer));$('#hero').addEventListener('mouseleave',run);
+ let sx=0;$('#hero').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+ $('#hero').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)setSlide(slideIdx+(dx<0?1:-1))});
+}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2500)}
+
+/* ===== معالج الأحداث ===== */
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]');
+ if(!el){if(!e.target.closest('.amz-search'))$('#suggest').classList.add('hidden');if(e.target.id==='modalBack'){S.pendingCheckout=false;closeModal();}return}
+ const a=el.dataset.act,id=+el.dataset.id;
+ switch(a){
+  case 'go':closeDrawer();go(el.dataset.v);break;
+  case 'theme':S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save('g3_theme',S.theme);applyTheme();break;
+  case 'scroll':document.getElementById(el.dataset.t)?.scrollIntoView({behavior:'smooth'});break;
+  case 'slideRel':setSlide(slideIdx+(+el.dataset.d));break;
+  case 'homeTab':S.homeTab=el.dataset.tab;renderFeatured();break;
+  case 'copyCode':copyTextFallback(el.dataset.code);break;
+  case 'studentAuth':S.pendingCheckout=false;openStudentAuthModal('login', '');break;
+  case 'switchStudentAuth':openStudentAuthModal(el.dataset.mode);break;
+  case 'studentLogout':S.currentUser=null;S.pendingCheckout=false;persist();updateAuthHeaderUI();refreshCartUI();closeModal();if($('#ordersView').classList.contains('active'))renderOrders();toast('تم تسجيل الخروج من حساب الطالب');break;
+  case 'closeModalGoOrders':closeModal();go('orders');break;
+  case 'reapplySavedDelivery':{
+    if(S.currentUser){
+      const fullProfile = users.find(u => u.phone === S.currentUser.phone) || S.currentUser;
+      fillCheckoutFromProfile(fullProfile);
+      toast('✓ تم ملء بيانات التوصيل المحفوظة');
+    }
+    break;
+  }
+  case 'reorder':reorderPastOrder(el.dataset.id);break;
+  case 'cancelStudentOrder':await cancelStudentOrder(el.dataset.id);break;
+  case 'guestTrackSearch':{
+    S.guestTrack.id = ($('#guestTrackOrderId')?.value||'').trim();
+    S.guestTrack.phone = ($('#guestTrackPhone')?.value||'').trim();
+    renderOrders();
+    break;
+  }
+  case 'guestTrackClear':{
+    S.guestTrack = {id:'',phone:''};
+    renderOrders();
+    break;
+  }
+  case 'adminAccess':openAdminLoginModal();break;
+  case 'adminLogout':S.adminSession=null;sessionStorage.removeItem('g4_admin_session');updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();go('home');toast('تم تسجيل الخروج 🔒');break;
+  case 'all':resetFilters();go('catalog');break;
+  case 'dealsOnly':resetFilters();S.f.sale=true;$('#onSale').checked=true;renderFilters();go('catalog');renderProducts();break;
+  case 'doSearch':S.f.q=$('#searchInput').value;S.f.college=$('#headerCollegeSelect').value;remember(S.f.q);$('#suggest').classList.add('hidden');renderFilters();go('catalog');renderProducts();break;
+  case 'college':resetFilters();S.f.college=el.dataset.id;renderFilters();go('catalog');renderProducts();break;
+  case 'cat':S.f.cat=el.dataset.v;renderFilters();renderProducts();break;
+  case 'clear':resetFilters();break;
+  case 'toggleFilters':$('#filters').classList.toggle('open');break;
+  case 'sugg':$('#searchInput').value=el.dataset.v;S.f.q=el.dataset.v;$('#suggest').classList.add('hidden');go('catalog');renderProducts();break;
+  case 'open':$('#suggest').classList.add('hidden');openProduct(id);break;
+  case 'closeModal':S.pendingCheckout=false;closeModal();break;
+  case 'add':addToCart(id,false);break;
+  case 'buyNow':addToCart(id,true);break;
+  case 'wish':toggleWish(id);break;
+  case 'cmp':toggleCmp(id);break;
+  case 'cmpOpen':openCompare();break;
+  case 'cmpClear':S.compare=[];updateCounts();rerenderLists();break;
+  case 'qty':changeQty(id,+el.dataset.d);break;
+  case 'remove':removeItem(id);break;
+  case 'coupon':applyCoupon();break;
+  case 'rmCoupon':S.coupon=null;persist();refreshCartUI();break;
+  case 'drawer':openDrawer();break;
+  case 'closeDrawer':closeDrawer();break;
+  case 'checkout':closeDrawer();if(!S.cart.length)toast('العربة فارغة');else if(requireLoginForCheckout())go('checkout');break;
+  case 'bundle':{const b=bundles.find(x=>x.id===el.dataset.id);b.items.forEach(i=>{if(byId(i)&&byId(i).stock>0&&!S.cart.some(c=>c.id===i))S.cart.push({id:i,qty:1})});if(!S.bundles.includes(b.id))S.bundles.push(b.id);persist();refreshCartUI();toast(`تمت إضافة ${b.name} مع الخصم`);openDrawer();break}
+  case 'gal':$('.amz-pdp .product-image img')?.setAttribute('src',el.dataset.u);$$('.gallery button').forEach(b=>b.classList.toggle('on',b===el));break;
+  case 'star':reviewStars=+el.dataset.n;$$('.star-input button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=reviewStars));break;
+
+  /* أحداث لوحة الإدارة */
+  case 'adminTab':S.adminTab=el.dataset.tab;renderAdmin();break;
+  case 'adminJumpLowStock':S.adminTab='products';S.adminLowStockOnly=true;renderAdmin();break;
+  case 'adminOrderStatus':S.adminOrderStatusFilter=el.dataset.st;renderAdmin();break;
+  case 'adminClearOrderDate':S.adminOrderDateFilter='';renderAdmin();break;
+  case 'adminPrintOrder':printOrderInvoice(el.dataset.id);break;
+  case 'toggleRevealMgrPass':{
+    const mIdx = +el.dataset.idx;
+    S.revealedAdminPasswords[mIdx] = !S.revealedAdminPasswords[mIdx];
+    renderAdmin();
+    break;
+  }
+  case 'adminProductModal':openAdminProductModal(+el.dataset.id);break;
+  case 'adminToggleProductVis':{
+    const prod=byId(id);
+    if(prod){prod.hidden=!prod.hidden;saveStoreData();renderAdmin();toast(prod.hidden?'تم إخفاء المنتج مؤقتًا عن المتجر':'تم إظهار المنتج في المتجر ✓')}
+    break;
+  }
+  case 'adminCollegeManagerModal':openAdminCollegeManagerModal(+el.dataset.idx);break;
+  case 'adminDelCollegeManager':
+    collegeAdmins.splice(+el.dataset.idx,1);
+    S.revealedAdminPasswords={};
+    saveStoreData();renderAdmin();toast('تم حذف حساب مدير الكلية');break;
+  case 'adminExportBackup':{
+    const backup={version:'4.0',date:new Date().toISOString(),config:CONFIG,slides,zones,coupons,colleges,products,bundles,collegeAdmins};
+    const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const aLink=document.createElement('a');
+    aLink.href=url;aLink.download=`gamiati_backup_${Date.now()}.json`;aLink.click();
+    URL.revokeObjectURL(url);
+    toast('✓ تم تحميل النسخة الاحتياطية بنجاح');
+    break;
+  }
+  case 'adminBundleModal':openAdminBundleModal(+el.dataset.idx);break;
+  case 'adminDelBundle':bundles.splice(+el.dataset.idx,1);saveStoreData();renderAdmin();toast('تم حذف الباقة');break;
+  case 'adminAddGalImg':{
+    const inp=$('#newGalUrl'),u=inp.value.trim();
+    if(!u){toast('أدخل رابط الصورة أولًا');return}
+    tempGallery.push(u);inp.value='';renderAdminGalPreview();break;
+  }
+  case 'adminDelGalImg':tempGallery.splice(+el.dataset.idx,1);renderAdminGalPreview();break;
+  case 'adminDelProduct':
+    products=products.filter(x=>x.id!==id);
+    saveStoreData();renderAdmin();toast('تم حذف المنتج');break;
+  case 'adminCollegeModal':openAdminCollegeModal(el.dataset.id);break;
+  case 'adminDelCollege':
+    if(colleges.length<=1){toast('يجب بقاء كلية واحدة على الأقل');return}
+    colleges=colleges.filter(c=>c.id!==el.dataset.id);
+    saveStoreData();renderAdmin();toast('تم حذف الكلية');break;
+  case 'adminAddSlide':
+    slides.push({id:'sl'+Date.now(),cls:'s1',eyebrow:'عرض جديد',title:'عنوان البنر الجديد',desc:'وصف العرض هنا',btn:'تسوق الآن ←',action:'go',target:'catalog',emoji:'✨',items:'🎓 📚',img:''});
+    saveStoreData();renderAdmin();toast('تمت إضافة بنر جديد');break;
+  case 'adminDelSlide':
+    slides.splice(+el.dataset.idx,1);
+    saveStoreData();renderAdmin();toast('تم حذف البنر');break;
+  case 'adminDelOrder':{
+    const oid=el.dataset.id;
+    S.orders=S.orders.filter(o=>o.id!==oid);
+    persist();
+    await deleteOrderFromCloud(oid);
+    renderAdmin();toast('تم حذف الطلب');break;
+  }
+  case 'adminExportOrders':{
+    const headers=['رقم الطلب','التاريخ','اسم الطالب','الموبايل','الجامعة','الكلية','المنطقة','العنوان','المنتجات','الإجمالي','طريقة الدفع','كود الإحالة','الحالة'];
+    const rows=S.orders.map(o=>[
+      o.id,
+      new Date(o.date).toLocaleString('ar-EG'),
+      o.name,
+      o.phone,
+      o.university,
+      o.college,
+      o.zone,
+      o.address,
+      o.items.map(i=>`${i.name} (${i.qty})`).join(' | '),
+      o.total,
+      o.pay,
+      o.ref||'',
+      steps[o.step]||''
+    ]);
+    const csv='\uFEFF'+[headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const aLink=document.createElement('a');
+    aLink.href=url;aLink.download=`orders_${Date.now()}.csv`;aLink.click();
+    URL.revokeObjectURL(url);
+    toast('✓ تم تصدير ملف الطلبات بنجاح');
+    break;
+  }
+  case 'adminDelUser':{
+    const phone=el.dataset.phone;
+    users.splice(+el.dataset.idx,1);
+    saveStoreData();
+    if(phone) await deleteUserFromCloud(phone);
+    renderAdmin();toast('تم حذف حساب الطالب');break;
+  }
+  case 'adminSaveZones':
+    zones=zones.map((z,i)=>({
+      ...z,
+      name:document.querySelector(`[data-zone-name="${i}"]`).value.trim()||z.name,
+      fee:+document.querySelector(`[data-zone-fee="${i}"]`).value||0
+    }));
+    saveStoreData();toast('تم حفظ أسعار التوصيل ✓');break;
+  case 'adminDelCoupon':
+    delete coupons[el.dataset.code];
+    saveStoreData();renderAdmin();toast('تم حذف الكوبون');break;
+  case 'adminResetAll':
+    CONFIG=structuredClone(DEFAULT_CONFIG);
+    slides=structuredClone(DEFAULT_SLIDES);
+    zones=structuredClone(DEFAULT_ZONES);
+    coupons=structuredClone(DEFAULT_COUPONS);
+    colleges=structuredClone(DEFAULT_COLLEGES);
+    products=structuredClone(DEFAULT_PRODUCTS);
+    bundles=structuredClone(DEFAULT_BUNDLES);
+    saveStoreData();renderAdmin();toast('تمت استعادة الإعدادات الافتراضية');break;
+ }
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){S.pendingCheckout=false;closeModal();closeDrawer();$('#suggest').classList.add('hidden')}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}
+});
+
+document.addEventListener('submit',async e=>{
+ if(e.target.id==='checkoutForm')await submitOrder(e);
+ if(e.target.id==='studentRegisterForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const phone=d.phone.replace(/\s/g,'');
+  if(!phoneOk(phone)){toast('يرجى إدخال رقم موبايل مصري صحيح');return}
+  if(phone===CONFIG.ADMIN_PHONE || collegeAdmins.some(ca=>ca.phone===phone)){toast('هذا الرقم غير متاح للتسجيل');return}
+  if(users.some(u=>u.phone===phone)){toast('رقم الموبايل مسجل بالفعل، قم بتسجيل الدخول');return}
+  const newUser={name:d.name.trim(),phone,password:d.password,createdAt:Date.now()};
+  users.unshift(newUser);
+  S.currentUser={name:newUser.name,phone:newUser.phone};
+  saveStoreData();persist();
+  await pushUserToCloud(newUser);
+  updateAuthHeaderUI();refreshCartUI();
+  const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+  S.pendingCheckout=false;
+  closeModal();
+  toast(`مرحبًا بك يا ${newUser.name}! تم إنشاء حسابك بنجاح ✓`);
+  if(shouldGoCheckout) go('checkout');
+ }
+ if(e.target.id==='studentProfileUpdateForm'){
+  e.preventDefault();
+  if(!S.currentUser) return;
+  const d=Object.fromEntries(new FormData(e.target));
+  const uIdx=users.findIndex(u=>u.phone===S.currentUser.phone);
+  const updatedFields={
+    name:d.name.trim()||S.currentUser.name,
+    university:d.university.trim(),
+    college:d.college,
+    address:d.address.trim(),
+    zone:d.zone||S.zone
+  };
+  S.currentUser={...S.currentUser,...updatedFields};
+  if(uIdx>-1){
+    users[uIdx]={...users[uIdx],...updatedFields};
+    if(d.newPassword && d.newPassword.trim().length>=4){
+      users[uIdx].password=d.newPassword.trim();
+    }
+    await pushUserToCloud(users[uIdx]);
+  }
+  S.zone=updatedFields.zone;
+  saveStoreData();persist();updateAuthHeaderUI();
+  closeModal();
+  toast('✓ تم تحديث بياناتك وعنوان التوصيل بنجاح');
+ }
+ if(e.target.id==='studentResetPassForm'){
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const phone=d.phone.trim().replace(/\s/g,'');
+  const uIdx=users.findIndex(u=>u.phone===phone);
+  if(uIdx===-1){toast('رقم الموبايل غير مسجل لدينا');return}
+  if(norm(users[uIdx].name)!==norm(d.name)){toast('الاسم المدخل لا يطابق الاسم المسجل بهذا الرقم');return}
+  users[uIdx].password=d.newPassword.trim();
+  saveStoreData();
+  await pushUserToCloud(users[uIdx]);
+  toast('✓ تم تعيين كلمة السر الجديدة! يمكنك تسجيل الدخول الآن');
+  openStudentAuthModal('login', '✓ تم تحديث كلمة السر بنجاح. أدخل بياناتك للدخول.');
+ }
+ if(e.target.id==='unifiedLoginForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const phone=d.phone.trim().replace(/\s/g,'');
+  const pass=d.password;
+
+  // 1. التحقق من دخول الإدارة العامة
+  if((phone===CONFIG.ADMIN_PHONE || phone===CONFIG.ADMIN_USER) && pass===CONFIG.ADMIN_PASS){
+   S.adminSession={type:'super',name:'الإدارة العامة',phone};
+   sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
+   S.adminTab='orders';
+   const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+   S.pendingCheckout=false;
+   updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();closeModal();
+   go(shouldGoCheckout?'checkout':'admin');
+   toast('تم تسجيل دخول الإدارة العامة بنجاح ✓');
+   return;
+  }
+
+  // 2. التحقق من دخول أحد مديري الكليات
+  const colMgr=collegeAdmins.find(ca=>ca.phone.replace(/\s/g,'')===phone && ca.password===pass);
+  if(colMgr){
+   S.adminSession={type:'college',name:colMgr.name,phone:colMgr.phone,collegeId:colMgr.collegeId,perm:colMgr.perm};
+   sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
+   S.adminTab='orders';
+   const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+   S.pendingCheckout=false;
+   updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();closeModal();
+   go(shouldGoCheckout?'checkout':'admin');
+   toast(`مرحبًا ${colMgr.name} — لوحة إدارة كلية ${cName(colMgr.collegeId)} ✓`);
+   return;
+  }
+
+  // 3. التحقق من دخول حساب الطالب
+  const found=users.find(u=>u.phone===phone && u.password===pass);
+  if(!found){toast('رقم الهاتف أو كلمة السر غير صحيحة');return}
+  S.currentUser={
+    name:found.name,
+    phone:found.phone,
+    university:found.university||'',
+    college:found.college||'',
+    address:found.address||'',
+    zone:found.zone||S.zone
+  };
+  const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+  S.pendingCheckout=false;
+  persist();updateAuthHeaderUI();refreshCartUI();closeModal();
+  if($('#ordersView').classList.contains('active')) renderOrders();
+  toast(`أهلًا بعودتك، ${found.name} ✓`);
+  if(shouldGoCheckout) go('checkout');
+ }
+ if(e.target.id==='adminCollegeManagerForm'){
+  e.preventDefault();const f=e.target,idx=+f.dataset.idx,d=Object.fromEntries(new FormData(f));
+  const phone=d.phone.trim().replace(/\s/g,'');
+  if(!phone){toast('يرجى إدخال رقم هاتف صحيح');return}
+  const duplicateIdx=collegeAdmins.findIndex((ca,i)=>i!==idx && ca.phone.replace(/\s/g,'')===phone);
+  if(duplicateIdx>-1 || phone===CONFIG.ADMIN_PHONE){toast('هذا الرقم مستخدم بالفعل في حساب إدارة آخر');return}
+  const entry={name:d.name.trim(),phone,password:d.password.trim(),collegeId:d.collegeId,perm:d.perm};
+  if(idx>=0) collegeAdmins[idx]=entry;
+  else collegeAdmins.unshift(entry);
+  saveStoreData();closeModal();renderAdmin();
+  toast('تم حفظ حساب مدير الكلية بنجاح ✓');
+ }
+ if(e.target.id==='adminSecurityForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  CONFIG.ADMIN_PHONE=d.ADMIN_PHONE.trim().replace(/\s/g,'')||'01000000000';
+  CONFIG.ADMIN_PASS=d.ADMIN_PASS.trim()||'admin123';
+  saveStoreData();toast('تم تحديث رقم وكلمة مرور الإدارة العامة بنجاح ✓');
+ }
+ if(e.target.id==='reviewForm'){
+  e.preventDefault();const f=e.target,id=+f.dataset.id,d=Object.fromEntries(new FormData(f));
+  if(!d.text.trim())return;
+  (S.reviews[id]=S.reviews[id]||[]).unshift({name:(d.name||'طالب').trim()||'طالب',text:d.text.trim(),stars:reviewStars});save('g3_reviews',S.reviews);openProduct(id,true);toast('شكرًا على تقييمك');
+ }
+ if(e.target.id==='adminProductForm'){
+  e.preventDefault();const f=e.target,id=+f.dataset.id,d=Object.fromEntries(new FormData(f));
+  const existing=id?byId(id):null;
+  const targetCollege = S.adminSession?.type==='college' ? S.adminSession.collegeId : d.college;
+  const item={
+    id:id||(Math.max(0,...products.map(x=>x.id))+1),
+    name:d.name.trim(),
+    college:targetCollege,
+    category:d.category.trim(),
+    tag:d.tag.trim(),
+    price:+d.price,
+    oldPrice:+d.oldPrice||0,
+    stock:+d.stock,
+    emoji:d.emoji.trim()||'📦',
+    img:d.img.trim(),
+    gallery:[...tempGallery],
+    desc:d.desc.trim(),
+    hidden:existing?!!existing.hidden:false,
+    rating:existing?(existing.rating||4.8):4.8,
+    reviews:existing?(existing.reviews||1):1
+  };
+  if(id){const idx=products.findIndex(x=>x.id===id);if(idx>-1)products[idx]=item}
+  else products.unshift(item);
+  saveStoreData();closeModal();renderAdmin();toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
+ }
+ if(e.target.id==='adminCollegeForm'){
+  e.preventDefault();const f=e.target,orig=f.dataset.origId,d=Object.fromEntries(new FormData(f));
+  const cleanId=d.id.trim().toLowerCase().replace(/\s+/g,'_');
+  const col={id:cleanId,name:d.name.trim(),icon:d.icon.trim()||'🎓',img:d.img.trim(),desc:d.desc.trim()};
+  if(orig){const idx=colleges.findIndex(x=>x.id===orig);if(idx>-1)colleges[idx]=col}
+  else{
+    if(colleges.some(x=>x.id===cleanId)){toast('هذا المعرّف موجود مسبقًا');return}
+    colleges.push(col);
+  }
+  saveStoreData();closeModal();renderAdmin();toast('تم حفظ الكلية بنجاح ✓');
+ }
+ if(e.target.id==='adminBundleForm'){
+  e.preventDefault();const f=e.target,idx=+f.dataset.idx,d=Object.fromEntries(new FormData(f));
+  const checkedIds=[...f.querySelectorAll('input[name="bundleItem"]:checked')].map(x=>+x.value);
+  if(checkedIds.length<2){toast('اختر منتجين على الأقل للباقة');return}
+  const nb={id:idx>=0?bundles[idx].id:('b'+Date.now()),name:d.name.trim(),icon:d.icon.trim()||'🎁',pct:+d.pct||10,items:checkedIds};
+  if(idx>=0)bundles[idx]=nb;else bundles.push(nb);
+  saveStoreData();closeModal();renderAdmin();toast('تم حفظ الباقة بنجاح ✓');
+ }
+ if(e.target.classList.contains('admin-slide-form')){
+  e.preventDefault();const idx=+e.target.dataset.idx,d=Object.fromEntries(new FormData(e.target));
+  slides[idx]={...slides[idx],eyebrow:d.eyebrow,title:d.title,desc:d.desc,btn:d.btn,cls:d.cls,emoji:d.emoji,items:d.items,img:d.img.trim()};
+  saveStoreData();toast('تم تحديث البنر ✓');
+ }
+ if(e.target.id==='adminSettingsForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  CONFIG={...CONFIG,SITE_NAME:d.SITE_NAME.trim(),SITE_SUB:d.SITE_SUB.trim(),ANNOUNCE_TEXT:(d.ANNOUNCE_TEXT||'').trim(),LOGO_CHAR:d.LOGO_CHAR.trim()||'ج',LOGO_IMG:d.LOGO_IMG.trim(),WHATSAPP:d.WHATSAPP.trim(),CURRENCY:d.CURRENCY.trim(),VODAFONE_CASH:(d.VODAFONE_CASH||'').trim(),INSTAPAY_HANDLE:(d.INSTAPAY_HANDLE||'').trim(),FREE_SHIP:+d.FREE_SHIP||1000,FOOTER:d.FOOTER.trim()};
+  saveStoreData();toast('تم حفظ إعدادات المتجر ✓');
+ }
+ if(e.target.id==='adminCouponForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const code=d.code.trim().toUpperCase();
+  const label=d.type==='pct'?`خصم ${d.v}%`:d.type==='flat'?`خصم ${d.v} ${CONFIG.CURRENCY}`:'توصيل مجاني';
+  coupons[code]={type:d.type,v:+d.v,min:+d.min||0,label};
+  saveStoreData();renderAdmin();toast('تمت إضافة الكوبون ✓');
+ }
+});
+
+document.addEventListener('change',async e=>{
+ if(e.target.matches('[data-zone]')){S.zone=e.target.value;persist();refreshCartUI();applyBrandSettings();$$('[data-zone]').forEach(s=>s.value=S.zone)}
+ if(e.target.matches('input[name="pay"]')){
+  updateWalletPaymentBox();
+ }
+ if(e.target.matches('[data-admin-order-step]')){
+  const oid=e.target.dataset.adminOrderStep;
+  const newStep=+e.target.value;
+  const o=S.orders.find(x=>x.id===oid);
+  if(o){
+    o.step=newStep;
+    persist();
+    await updateOrderStepInCloud(oid, newStep);
+    updateAdminOrderBadge();
+    toast('تم تحديث حالة الشحنة وإشعار الطالب ✓');
+  }
+ }
+});
+
+function init(){
+ applyTheme();matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(!S.theme)applyTheme()});
+ applyBrandSettings();
+ renderColleges();renderPromoSplit();renderBundles();initHero();updateCounts();
+ renderFeatured();renderFilters();renderProducts();
+ updateAdminOrderBadge();
+ const si=$('#searchInput');
+ si.addEventListener('input',()=>{S.f.q=si.value;if($('#catalogView').classList.contains('active'))renderProducts();showSuggest()});
+ si.addEventListener('focus',showSuggest);
+ si.addEventListener('keydown',e=>{if(e.key==='Enter'){remember(si.value);$('#suggest').classList.add('hidden');S.f.q=si.value;S.f.college=$('#headerCollegeSelect').value;renderFilters();go('catalog');renderProducts()}});
+ $('#headerCollegeSelect').addEventListener('change',e=>{S.f.college=e.target.value;S.f.cat='all';renderFilters();if($('#catalogView').classList.contains('active'))renderProducts()});
+ $('#sortSelect').addEventListener('change',e=>{S.f.sort=e.target.value;renderProducts()});
+ $('#collegeSelect').addEventListener('change',e=>{S.f.college=e.target.value;S.f.cat='all';renderFilters();renderProducts()});
+ $('#priceRange').addEventListener('input',e=>{S.f.max=+e.target.value;$('#priceVal').textContent=money(S.f.max);renderProducts()});
+ $('#ratingSelect').addEventListener('change',e=>{S.f.rating=+e.target.value;renderProducts()});
+ $('#inStock').addEventListener('change',e=>{S.f.stock=e.target.checked;renderProducts()});
+ $('#onSale').addEventListener('change',e=>{S.f.sale=e.target.checked;renderProducts()});
+ renderCart();renderDrawer();
+ showView(location.hash.slice(1)||'home');
+ initCloudSync();
+}
+init();
+</script>
+</body>
+</html>
