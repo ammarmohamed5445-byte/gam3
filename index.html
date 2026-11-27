@@ -780,7 +780,6 @@ function subscribeToCloudStore() {
       if (Array.isArray(data.zones) && data.zones.length) zones = data.zones;
       if (data.coupons) coupons = data.coupons;
       if (Array.isArray(data.colleges) && data.colleges.length) colleges = data.colleges;
-      if (Array.isArray(data.products)) products = data.products;
       if (Array.isArray(data.bundles)) bundles = data.bundles;
       if (Array.isArray(data.collegeAdmins)) collegeAdmins = data.collegeAdmins;
       save('g4_config', CONFIG);
@@ -788,7 +787,6 @@ function subscribeToCloudStore() {
       save('g4_zones', zones);
       save('g4_coupons', coupons);
       save('g4_colleges', colleges);
-      save('g4_products', products);
       save('g4_bundles', bundles);
       save('g4_college_admins', collegeAdmins);
       refreshAllUI();
@@ -832,6 +830,19 @@ function subscribeToCloudStore() {
     save('g4_users', users);
     if ($('#adminView').classList.contains('active') && S.adminSession && S.adminTab === 'users') renderAdmin();
   }, (err) => console.error('Users sync error:', err));
+  const productsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+onSnapshot(productsColRef, (snapshot) => {
+  const incomingProducts = [];
+  snapshot.forEach(d => incomingProducts.push(d.data()));
+  if (incomingProducts.length) {
+    incomingProducts.sort((a, b) => (b.id || 0) - (a.id || 0));
+    products = incomingProducts;
+    save('g4_products', products);
+    refreshAllUI();
+    if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
+  }
+}, (err) => console.error('Products sync error:', err));
+  
 }
 
 function estimatePayloadBytes(obj) {
@@ -872,6 +883,31 @@ async function syncStoreMetaToCloud(notifyUser = true) {
     }
     return false;
   }
+  async function pushProductToCloud(product, notifyUser = true) {
+  if (!cloudReady || !cloudUser || !db || !product) return false;
+  const bytes = estimatePayloadBytes(product);
+  if (bytes > FIRESTORE_DOC_MAX_BYTES) {
+    if (notifyUser) toast('⚠️ حجم بيانات المنتج وصوره أكبر من 1MB؛ اختر صوراً أصغر');
+    return false;
+  }
+  try {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', String(product.id)), product);
+    return true;
+  } catch (err) {
+    console.error('Failed to push product:', err);
+    if (notifyUser) toast('⚠️ تعذر رفع المنتج إلى السحابة');
+    return false;
+  }
+}
+
+async function deleteProductFromCloud(productId) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', String(productId)));
+  } catch (err) {
+    console.error('Failed to delete product:', err);
+  }
+}
 }
 
 async function pushOrderToCloud(order) {
@@ -937,7 +973,7 @@ function playOrderAlertBeep() {
 }
 
 /* ضغط الصور المرفوعة من الجهاز تلقائيًا لتقليل حجم Base64 */
-function compressUploadedImage(file, maxWidth = 420, quality = 0.58) {
+function compressUploadedImage(file, maxWidth = 340, quality = 0.45) {
   return new Promise((resolve, reject) => {
     if (!file) return resolve('');
     const reader = new FileReader();
@@ -2812,8 +2848,13 @@ document.addEventListener('click',async e=>{
   }
   case 'adminDelGalImg':tempGallery.splice(+el.dataset.idx,1);renderAdminGalPreview();break;
   case 'adminDelProduct':
-    products=products.filter(x=>x.id!==id);
-    saveStoreData();renderAdmin();toast('تم حذف المنتج');break;
+    products = products.filter(x => x.id !== id);
+    save('g4_products', products);
+    refreshAllUI();
+    await deleteProductFromCloud(id);
+    renderAdmin();
+    toast('تم حذف المنتج');
+    break;
   case 'adminCollegeModal':openAdminCollegeModal(el.dataset.id);break;
   case 'adminDelCollege':
     if(colleges.length<=1){toast('يجب بقاء كلية واحدة على الأقل');return}
@@ -3044,7 +3085,9 @@ document.addEventListener('submit',async e=>{
   const prevProducts=[...products];
   if(id){const idx=products.findIndex(x=>x.id===id);if(idx>-1)products[idx]=item}
   else products.unshift(item);
-  saveStoreData();
+  save('g4_products', products);
+refreshAllUI();
+await pushProductToCloud(item);
   closeModal();
   renderAdmin();
   toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
