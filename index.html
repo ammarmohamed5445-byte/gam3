@@ -2461,22 +2461,48 @@ function openAdminCollegeManagerModal(idx){
 }
 
 let tempGallery=[];
-function openAdminProductModal(id){
+ function openAdminProductModal(id){
   const isSuper = S.adminSession?.type === 'super';
   const lockedColId = !isSuper ? S.adminSession?.collegeId : null;
   const defaultCol = lockedColId || colleges[0]?.id || 'engineering';
-  const p=id?byId(id):{id:0,name:'',college:defaultCol,category:'',price:100,oldPrice:0,rating:4.8,reviews:10,emoji:'📦',img:'',gallery:[],stock:20,tag:'اختيار جامعتي',desc:'',hidden:false};
-  tempGallery=[...(p.gallery||[])];
-  $('#modalContent').innerHTML=`
-    <h2>${id?'تعديل المنتج':'إضافة منتج جديد ورفع صوره'}</h2>
+
+  const emptyProduct = {
+    id: 0,
+    name: '',
+    college: defaultCol,
+    category: '',
+    price: 100,
+    oldPrice: 0,
+    rating: 4.8,
+    reviews: 10,
+    emoji: '📦',
+    img: '',
+    gallery: [],
+    stock: 20,
+    tag: 'اختيار جامعتي',
+    desc: '',
+    hidden: false
+  };
+
+  const found = id ? byId(id) : null;
+  const p = found ? { ...emptyProduct, ...found } : emptyProduct;
+  tempGallery = Array.isArray(p.gallery) ? [...p.gallery] : [];
+
+  $('#modalContent').innerHTML = `
+    <h2>${found ? 'تعديل المنتج' : 'إضافة منتج جديد ورفع صوره'}</h2>
     <form id="adminProductForm" data-id="${p.id}">
       <div class="form-grid">
         <label>اسم المنتج<input name="name" value="${esc(p.name)}" required placeholder="مثال: طقم أدوات هندسية"></label>
         <label>الكلية
           ${lockedColId
             ? `<input type="hidden" name="college" value="${esc(lockedColId)}"><input value="${esc(cName(lockedColId))}" disabled>`
-            : `<select name="college" required>${colleges.map(c=>`<option value="${esc(c.id)}" ${p.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`
+            : `<select name="college" required>${colleges.map(c => `<option value="${esc(c.id)}" ${p.college === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`
           }
+        </label>
+      </div>
+    </form>
+  `;
+}
         </label>
         <label>القسم / التصنيف<input name="category" value="${esc(p.category)}" required placeholder="مثال: أدوات الرسم"></label>
         <label>الشارة (Tag)<input name="tag" value="${esc(p.tag)}" placeholder="مثال: اختيار جامعتي"></label>
