@@ -698,7 +698,7 @@ table.cmp th{background:var(--prod)}
 <div class="backdrop hidden" id="modalBack" role="dialog" aria-modal="true" aria-label="تفاصيل"><div class="modal"><button class="modal-close" data-act="closeModal" aria-label="إغلاق">×</button><div id="modalContent"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module">
+ <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -707,8 +707,8 @@ import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc
 let db = null, auth = null, cloudUser = null, cloudReady = false;
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
 
-/* بيانات مشروع Firebase الخاصة بك (تُستخدم كاحتياط عند عدم وٍجود متغيرات مدمجة) */
- const FALLBACK_FIREBASE_CONFIG = {
+/* بيانات مشروع Firebase الخاصة بك (تُستخدم كاحتياط عند عدم وجود متغيرات مدمجة) */
+const FALLBACK_FIREBASE_CONFIG = {
   apiKey: "AIzaSyBzXh6PhLJPEOsVzf5O49e10yuwGrzYwrc",
   authDomain: "gam3-6b5e0.firebaseapp.com",
   projectId: "gam3-6b5e0",
@@ -716,11 +716,6 @@ const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
   messagingSenderId: "671986771084",
   appId: "1:671986771084:web:fab997efbda6473a6d47a9",
   measurementId: "G-1Z54K0V1X6"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 };
 
 async function initCloudSync() {
@@ -768,7 +763,6 @@ async function initCloudSync() {
     }
 
     cloudReady = true;
-
     // 4. بدء الاستماع اللحظي للبيانات من Firestore
     subscribeToCloudStore();
 
