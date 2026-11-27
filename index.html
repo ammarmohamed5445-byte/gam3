@@ -1,4 +1,4 @@
-f<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
@@ -698,7 +698,7 @@ table.cmp th{background:var(--prod)}
 <div class="backdrop hidden" id="modalBack" role="dialog" aria-modal="true" aria-label="تفاصيل"><div class="modal"><button class="modal-close" data-act="closeModal" aria-label="إغلاق">×</button><div id="modalContent"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
- <script type="module">
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -706,8 +706,8 @@ import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc
 /* ================= تهيئة المزامنة السحابية الحية ================= */
 let db = null, auth = null, cloudUser = null, cloudReady = false;
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
+const FIRESTORE_DOC_MAX_BYTES = 1048576;
 
-/* بيانات مشروع Firebase الخاصة بك (تُستخدم كاحتياط عند عدم وجود متغيرات مدمجة) */
 const FALLBACK_FIREBASE_CONFIG = {
   apiKey: "AIzaSyBzXh6PhLJPEOsVzf5O49e10yuwGrzYwrc",
   authDomain: "gam3-6b5e0.firebaseapp.com",
@@ -719,7 +719,6 @@ const FALLBACK_FIREBASE_CONFIG = {
 };
 
 async function initCloudSync() {
-  // 1. تحديد إعدادات Firebase: المتغيرات المدمجة أولاً ثم بيانات المشروع الاحتياطية
   let firebaseConfig = FALLBACK_FIREBASE_CONFIG;
   if (typeof __firebase_config !== 'undefined' && __firebase_config) {
     try {
@@ -733,7 +732,6 @@ async function initCloudSync() {
   }
 
   try {
-    // 2. تهيئة التطبيق (تجنب التهيئة المزدوجة)
     let app;
     try {
       app = initializeApp(firebaseConfig);
@@ -744,7 +742,6 @@ async function initCloudSync() {
     auth = getAuth(app);
     db = getFirestore(app);
 
-    // 3. تسجيل الدخول المجهول (Anonymous Auth)
     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
       try {
         const cred = await signInWithCustomToken(auth, __initial_auth_token);
@@ -763,9 +760,7 @@ async function initCloudSync() {
     }
 
     cloudReady = true;
-    // 4. بدء الاستماع اللحظي للبيانات من Firestore
     subscribeToCloudStore();
-
     console.log('🚀 Cloud sync ready. Firestore live listeners active.');
   } catch (err) {
     console.error('❌ Cloud sync failed, running in local-only mode:', err);
@@ -776,7 +771,6 @@ async function initCloudSync() {
 function subscribeToCloudStore() {
   if (!cloudReady || !cloudUser || !db) return;
 
-  // 1. الاستماع لتحديثات إعدادات المتجر والمنتجات والصور والكليات والباقات وحسابات مديري الكليات
   const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_meta', 'main');
   onSnapshot(storeDocRef, (snap) => {
     if (snap.exists()) {
@@ -789,13 +783,21 @@ function subscribeToCloudStore() {
       if (Array.isArray(data.products)) products = data.products;
       if (Array.isArray(data.bundles)) bundles = data.bundles;
       if (Array.isArray(data.collegeAdmins)) collegeAdmins = data.collegeAdmins;
+      save('g4_config', CONFIG);
+      save('g4_slides', slides);
+      save('g4_zones', zones);
+      save('g4_coupons', coupons);
+      save('g4_colleges', colleges);
+      save('g4_products', products);
+      save('g4_bundles', bundles);
+      save('g4_college_admins', collegeAdmins);
       refreshAllUI();
+      if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
     } else {
-      syncStoreMetaToCloud();
+      syncStoreMetaToCloud(false);
     }
   }, (err) => console.error('Store sync error:', err));
 
-  // 2. الاستماع اللحظي للطلبات الواردة من جميع الطلاب
   const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
   let initialOrdersLoaded = false;
   onSnapshot(ordersColRef, (snapshot) => {
@@ -821,7 +823,6 @@ function subscribeToCloudStore() {
     if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
   }, (err) => console.error('Orders sync error:', err));
 
-  // 3. الاستماع اللحظي لحسابات الطلاب المسجلين
   const usersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'users');
   onSnapshot(usersColRef, (snapshot) => {
     const incomingUsers = [];
@@ -833,23 +834,43 @@ function subscribeToCloudStore() {
   }, (err) => console.error('Users sync error:', err));
 }
 
-async function syncStoreMetaToCloud() {
-  if (!cloudReady || !cloudUser || !db) return;
+function estimatePayloadBytes(obj) {
+  return new TextEncoder().encode(JSON.stringify(obj)).length;
+}
+
+async function syncStoreMetaToCloud(notifyUser = true) {
+  if (!cloudReady || !cloudUser || !db) return false;
+  const payload = {
+    config: CONFIG,
+    slides,
+    zones,
+    coupons,
+    colleges,
+    products,
+    bundles,
+    collegeAdmins,
+    updatedAt: Date.now()
+  };
+
+  const bytes = estimatePayloadBytes(payload);
+  if (bytes > FIRESTORE_DOC_MAX_BYTES) {
+    console.warn(`⚠️ store_meta/main payload is ${bytes.toLocaleString()} bytes (> ${FIRESTORE_DOC_MAX_BYTES.toLocaleString()} bytes limit).`);
+    if (notifyUser) {
+      toast('⚠️ حجم البيانات تجاوز 1MB بسبب الصور؛ احذف صوراً كبيرة قديمة لتتم المزامنة السحابية');
+    }
+    return false;
+  }
+
   try {
     const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_meta', 'main');
-    await setDoc(storeDocRef, {
-      config: CONFIG,
-      slides,
-      zones,
-      coupons,
-      colleges,
-      products,
-      bundles,
-      collegeAdmins,
-      updatedAt: Date.now()
-    });
+    await setDoc(storeDocRef, payload);
+    return true;
   } catch (err) {
     console.error('Failed to sync store meta:', err);
+    if (notifyUser) {
+      toast('⚠️ تعذرت المزامنة مع السحابة (تحقق من حجم الصور والاتصال)');
+    }
+    return false;
   }
 }
 
@@ -898,7 +919,6 @@ async function deleteUserFromCloud(phone) {
   }
 }
 
-/* تنبيه صوتي عند وصول طلب جديد */
 function playOrderAlertBeep() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -916,23 +936,25 @@ function playOrderAlertBeep() {
   } catch (e) {}
 }
 
-/* ضغط الصور المرفوعة من الجهاز تلقائيًا */
-function compressUploadedImage(file, maxWidth = 650, quality = 0.78) {
+/* ضغط الصور المرفوعة من الجهاز تلقائيًا لتقليل حجم Base64 */
+function compressUploadedImage(file, maxWidth = 420, quality = 0.58) {
   return new Promise((resolve, reject) => {
+    if (!file) return resolve('');
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        let w = img.width, h = img.height;
+        let w = img.width || maxWidth;
+        let h = img.height || maxWidth;
         if (w > maxWidth) {
-          h = Math.round((h * maxWidth) / w);
+          h = Math.max(1, Math.round((h * maxWidth) / w));
           w = maxWidth;
         }
-        canvas.width = w;
-        canvas.height = h;
+        canvas.width = Math.max(1, w);
+        canvas.height = Math.max(1, h);
         const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         resolve(canvas.toDataURL('image/jpeg', quality));
       };
       img.onerror = reject;
@@ -1050,7 +1072,6 @@ const byId=id=>products.find(p=>p.id===id);
 const cName=id=>colleges.find(c=>c.id===id)?.name||'كلية أخرى';
 const visibleProducts=()=>products.filter(p=>!p.hidden);
 
-/* التحقق من ارتباط الطلب بكلية معينة */
 function orderMatchesCollege(order, collegeId) {
   if (!collegeId) return true;
   const colObj = colleges.find(c => c.id === collegeId);
@@ -1080,7 +1101,7 @@ function refreshAllUI() {
   updateAdminOrderBadge();
 }
 
-function saveStoreData(){
+function saveStoreData(notifyCloud = true){
   save('g4_config',CONFIG);
   save('g4_slides',slides);
   save('g4_zones',zones);
@@ -1091,7 +1112,7 @@ function saveStoreData(){
   save('g4_college_admins',collegeAdmins);
   save('g4_users',users);
   refreshAllUI();
-  syncStoreMetaToCloud();
+  syncStoreMetaToCloud(notifyCloud);
 }
 
 /* ===== الحالة ===== */
@@ -1693,13 +1714,11 @@ async function submitOrder(e){
  const cleanPhone=d.phone.replace(/\s/g,'');
  const order={id:'AMZ-'+Math.floor(100000+Math.random()*899999),date:Date.now(),step:0,name:d.name.trim(),phone:cleanPhone,university:d.university.trim(),college:d.college,address:d.address.trim(),notes:d.notes||'',ref:(d.ref||'').trim().toUpperCase(),pay:payLabel,zone:t.zone.name,total:t.total,items:S.cart.map(x=>({id:x.id,name:byId(x.id).name,qty:x.qty,price:byId(x.id).price}))};
 
- // خصم الكمية من المخزون تلقائيًا
  S.cart.forEach(item=>{
    const prod=byId(item.id);
    if(prod) prod.stock=Math.max(0,prod.stock-item.qty);
  });
 
- // حفظ بيانات التوصيل المعتادة تلقائيًا في حساب الطالب
  if(S.currentUser){
    const uIdx = users.findIndex(u => u.phone === S.currentUser.phone);
    const deliveryMeta = {
@@ -1715,7 +1734,7 @@ async function submitOrder(e){
    }
  }
 
- saveStoreData();
+ saveStoreData(false);
 
  S.orders.unshift(order);S.cart=[];S.coupon=null;S.bundles=[];persist();updateCounts();renderDrawer();f.reset();
  await pushOrderToCloud(order);
@@ -1803,7 +1822,6 @@ function renderSingleOrderCard(o){
   </div>`;
 }
 
-/* إعادة طلب سابق */
 function reorderPastOrder(orderId){
  const o=S.orders.find(x=>x.id===orderId);
  if(!o){toast('الطلب غير موجود');return}
@@ -1822,7 +1840,6 @@ function reorderPastOrder(orderId){
  else toast('لم نتمكن من إضافة المنتجات - قد تكون نفدت من المخزون');
 }
 
-/* إلغاء طلب من قبل الطالب */
 async function cancelStudentOrder(orderId){
  const o=S.orders.find(x=>x.id===orderId);
  if(!o){toast('الطلب غير موجود');return}
@@ -2459,34 +2476,10 @@ function openAdminCollegeManagerModal(idx){
   window.__modalId=null;
   $('#modalBack').classList.remove('hidden');
 }
- let tempGallery = [];
 
-function compressImageFile(file, maxWidth = 420, quality = 0.55) {
-  return new Promise((resolve, reject) => {
-    if (!file) return resolve('');
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxWidth / (img.width || maxWidth));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
-        canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+let tempGallery = [];
 
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.onerror = reject;
-      img.src = event.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function openAdminProductModal(id) {
+function openAdminProductModal(id){
   const isSuper = S.adminSession?.type === 'super';
   const lockedColId = !isSuper ? S.adminSession?.collegeId : null;
   const defaultCol = lockedColId || colleges[0]?.id || 'engineering';
@@ -2513,21 +2506,21 @@ function openAdminProductModal(id) {
   const p = found ? { ...emptyProduct, ...found } : emptyProduct;
   tempGallery = Array.isArray(p.gallery) ? [...p.gallery] : [];
 
-  $('#modalContent').innerHTML = `
-    <h2>${found ? 'تعديل المنتج' : 'إضافة منتج جديد ورفع صوره'}</h2>
+  $('#modalContent').innerHTML=`
+    <h2>${found?'تعديل المنتج':'إضافة منتج جديد ورفع صوره'}</h2>
     <form id="adminProductForm" data-id="${p.id}">
       <div class="form-grid">
         <label>اسم المنتج<input name="name" value="${esc(p.name)}" required placeholder="مثال: طقم أدوات هندسية"></label>
         <label>الكلية
           ${lockedColId
             ? `<input type="hidden" name="college" value="${esc(lockedColId)}"><input value="${esc(cName(lockedColId))}" disabled>`
-            : `<select name="college" required>${colleges.map(c => `<option value="${esc(c.id)}" ${p.college === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`
+            : `<select name="college" required>${colleges.map(c=>`<option value="${esc(c.id)}" ${p.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`
           }
         </label>
         <label>القسم / التصنيف<input name="category" value="${esc(p.category)}" required placeholder="مثال: أدوات الرسم"></label>
         <label>الشارة (Tag)<input name="tag" value="${esc(p.tag)}" placeholder="مثال: اختيار جامعتي"></label>
         <label>السعر الحالي (${CONFIG.CURRENCY})<input type="number" name="price" value="${p.price}" required min="1"></label>
-        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice || 0}" min="0"></label>
+        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice||0}" min="0"></label>
         <label>الكمية المتوفرة بالمخزون<input type="number" name="stock" value="${p.stock}" required min="0"></label>
         <label>أيقونة بديلة (Emoji)<input name="emoji" value="${esc(p.emoji)}" required></label>
 
@@ -2538,10 +2531,10 @@ function openAdminProductModal(id) {
               📷 اختر صورة من الجهاز / الكاميرا
               <input type="file" id="uploadMainImgFile" accept="image/*" style="display:none">
             </label>
-            <input name="img" id="prodMainImgInput" value="${esc(p.img || '')}" placeholder="أو الصق رابط الصورة المباشر هنا..." style="flex:1;min-width:200px">
+            <input name="img" id="prodMainImgInput" value="${esc(p.img||'')}" placeholder="أو الصق رابط الصورة المباشر هنا..." style="flex:1;min-width:200px">
           </div>
           <div id="mainImgPreviewWrap" style="margin-top:8px">
-            ${p.img ? `<img src="${esc(p.img)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">` : ''}
+            ${p.img?`<img src="${esc(p.img)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`:''}
           </div>
         </div>
 
@@ -2557,42 +2550,7 @@ function openAdminProductModal(id) {
           </div>
           <div class="gallery-manager" id="adminGalPreview"></div>
         </div>
-      </div>
-    </form>
-  `;
 
-  const mainFileInput = $('#uploadMainImgFile');
-  if (mainFileInput) {
-    mainFileInput.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const compressed = await compressImageFile(file, 420, 0.55);
-      const mainInput = $('#prodMainImgInput');
-      const previewWrap = $('#mainImgPreviewWrap');
-      if (mainInput) mainInput.value = compressed;
-      if (previewWrap) {
-        previewWrap.innerHTML = `<img src="${esc(compressed)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`;
-      }
-      e.target.value = '';
-    });
-  }
-
-  const galFileInput = $('#uploadGalImgFiles');
-  if (galFileInput) {
-    galFileInput.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      for (const file of files) {
-        const compressed = await compressImageFile(file, 360, 0.5);ٍ
-        if (compressed) tempGallery.push(compressed);
-      }
-      if (typeof renderAdminGalleryPreview === 'function') {
-        renderAdminGalleryPreview();
-      }
-      e.target.value = '';
-    });
-  }
-}
         <label class="full-field">وصف المنتج<textarea name="desc" rows="3" required>${esc(p.desc)}</textarea></label>
       </div>
       <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
@@ -2609,27 +2567,29 @@ function openAdminProductModal(id) {
     if (!file) return;
     toast('⏳ جاري ضغط وتجهيز الصورة...');
     try {
-      const dataUrl = await compressUploadedImage(file, 650, 0.78);
+      const dataUrl = await compressUploadedImage(file, 420, 0.58);
       $('#prodMainImgInput').value = dataUrl;
       $('#mainImgPreviewWrap').innerHTML = `<img src="${dataUrl}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`;
-      toast('✓ تم رفع الصورة الرئيسية بنجاح');
+      toast('✓ تم ضغط وتجهيز الصورة الرئيسية بنجاح');
     } catch (err) {
       toast('حدث خطأ أثناء معالجة الصورة');
     }
+    ev.target.value = '';
   });
 
   $('#uploadGalImgFiles').addEventListener('change', async (ev) => {
     const files = [...(ev.target.files || [])];
     if (!files.length) return;
-    toast('⏳ جاري رفع الصور للمعرض...');
-    for (const file of files.slice(0, 4)) {
+    toast('⏳ جاري ضغط وإضافة الصور للمعرض...');
+    for (const file of files.slice(0, 3)) {
       try {
-        const dataUrl = await compressUploadedImage(file, 600, 0.75);
-        tempGallery.push(dataUrl);
+        const dataUrl = await compressUploadedImage(file, 360, 0.5);
+        if (dataUrl) tempGallery.push(dataUrl);
       } catch (e) {}
     }
     renderAdminGalPreview();
     toast('✓ تمت إضافة الصور للمعرض');
+    ev.target.value = '';
   });
 }
 
@@ -2676,9 +2636,10 @@ function openAdminCollegeModal(id){
   $('#uploadColImgFile').addEventListener('change', async (ev) => {
     const file = ev.target.files?.[0];
     if (!file) return;
-    const dataUrl = await compressUploadedImage(file, 200, 0.8);
+    const dataUrl = await compressUploadedImage(file, 180, 0.65);
     $('#colImgInput').value = dataUrl;
     toast('✓ تم تجهيز صورة الكلية');
+    ev.target.value = '';
   });
 }
 
@@ -2741,7 +2702,7 @@ function initHero(){
  $('#hero').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)setSlide(slideIdx+(dx<0?1:-1))});
 }
 
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2500)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2800)}
 
 /* ===== معالج الأحداث ===== */
 document.addEventListener('click',async e=>{
@@ -2942,7 +2903,7 @@ document.addEventListener('submit',async e=>{
   const newUser={name:d.name.trim(),phone,password:d.password,createdAt:Date.now()};
   users.unshift(newUser);
   S.currentUser={name:newUser.name,phone:newUser.phone};
-  saveStoreData();persist();
+  saveStoreData(false);persist();
   await pushUserToCloud(newUser);
   updateAuthHeaderUI();refreshCartUI();
   const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
@@ -2972,7 +2933,7 @@ document.addEventListener('submit',async e=>{
     await pushUserToCloud(users[uIdx]);
   }
   S.zone=updatedFields.zone;
-  saveStoreData();persist();updateAuthHeaderUI();
+  saveStoreData(false);persist();updateAuthHeaderUI();
   closeModal();
   toast('✓ تم تحديث بياناتك وعنوان التوصيل بنجاح');
  }
@@ -2984,7 +2945,7 @@ document.addEventListener('submit',async e=>{
   if(uIdx===-1){toast('رقم الموبايل غير مسجل لدينا');return}
   if(norm(users[uIdx].name)!==norm(d.name)){toast('الاسم المدخل لا يطابق الاسم المسجل بهذا الرقم');return}
   users[uIdx].password=d.newPassword.trim();
-  saveStoreData();
+  saveStoreData(false);
   await pushUserToCloud(users[uIdx]);
   toast('✓ تم تعيين كلمة السر الجديدة! يمكنك تسجيل الدخول الآن');
   openStudentAuthModal('login', '✓ تم تحديث كلمة السر بنجاح. أدخل بياناتك للدخول.');
@@ -2994,7 +2955,6 @@ document.addEventListener('submit',async e=>{
   const phone=d.phone.trim().replace(/\s/g,'');
   const pass=d.password;
 
-  // 1. التحقق من دخول الإدارة العامة
   if((phone===CONFIG.ADMIN_PHONE || phone===CONFIG.ADMIN_USER) && pass===CONFIG.ADMIN_PASS){
    S.adminSession={type:'super',name:'الإدارة العامة',phone};
    sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
@@ -3007,7 +2967,6 @@ document.addEventListener('submit',async e=>{
    return;
   }
 
-  // 2. التحقق من دخول أحد مديري الكليات
   const colMgr=collegeAdmins.find(ca=>ca.phone.replace(/\s/g,'')===phone && ca.password===pass);
   if(colMgr){
    S.adminSession={type:'college',name:colMgr.name,phone:colMgr.phone,collegeId:colMgr.collegeId,perm:colMgr.perm};
@@ -3021,7 +2980,6 @@ document.addEventListener('submit',async e=>{
    return;
   }
 
-  // 3. التحقق من دخول حساب الطالب
   const found=users.find(u=>u.phone===phone && u.password===pass);
   if(!found){toast('رقم الهاتف أو كلمة السر غير صحيحة');return}
   S.currentUser={
@@ -3083,13 +3041,18 @@ document.addEventListener('submit',async e=>{
     rating:existing?(existing.rating||4.8):4.8,
     reviews:existing?(existing.reviews||1):1
   };
+  const prevProducts=[...products];
   if(id){const idx=products.findIndex(x=>x.id===id);if(idx>-1)products[idx]=item}
   else products.unshift(item);
-  saveStoreData();closeModal();renderAdmin();toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
+  saveStoreData();
+  closeModal();
+  renderAdmin();
+  toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
  }
  if(e.target.id==='adminCollegeForm'){
   e.preventDefault();const f=e.target,orig=f.dataset.origId,d=Object.fromEntries(new FormData(f));
   const cleanId=d.id.trim().toLowerCase().replace(/\s+/g,'_');
+  if(!cleanId){toast('يرجى إدخال معرف صحيح للكلية');return}
   const col={id:cleanId,name:d.name.trim(),icon:d.icon.trim()||'🎓',img:d.img.trim(),desc:d.desc.trim()};
   if(orig){const idx=colleges.findIndex(x=>x.id===orig);if(idx>-1)colleges[idx]=col}
   else{
