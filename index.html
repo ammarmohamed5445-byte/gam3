@@ -3088,11 +3088,11 @@ document.addEventListener('submit',async e=>{
   save('g4_products', products);
 refreshAllUI();
 await pushProductToCloud(item);
-  closeModal();
+closeModal();
   renderAdmin();
   toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
  }
-  if(e.target.id==='adminCollegeForm'){
+ if(e.target.id==='adminCollegeForm'){
   e.preventDefault();
   const f=e.target;
   const orig=(f.dataset.origId||'').trim();
