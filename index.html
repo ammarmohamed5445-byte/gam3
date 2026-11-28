@@ -3094,6 +3094,7 @@ closeModal();
  }
 if(e.target.id==='adminCollegeForm'){
   e.preventDefault();
+  console.log('🔥 adminCollegeForm triggered');
   const f=e.target;
   const orig=(f.dataset.origId||'').trim();
   const d=Object.fromEntries(new FormData(f));
