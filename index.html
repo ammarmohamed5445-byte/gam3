@@ -3192,6 +3192,49 @@ function init(){
  initCloudSync();
 }
 init();
+document.addEventListener('submit', function(ev) {
+  if (!ev.target || ev.target.id !== 'adminCollegeForm') return;
+  ev.preventDefault();
+  ev.stopPropagation();
+
+  const f = ev.target;
+  const orig = (f.dataset.origId || '').trim();
+  const d = Object.fromEntries(new FormData(f));
+  const nameVal = (d.name || '').trim();
+  const rawId = (d.id || '').trim().toLowerCase().replace(/\s+/g, '_').replace(/[^\w\u0600-\u06FF-]/g, '');
+  const cleanId = orig || rawId;
+
+  if (!nameVal) { if (typeof toast === 'function') toast('يرجى إدخال اسم الكلية'); return; }
+  if (!cleanId) { if (typeof toast === 'function') toast('يرجى إدخال معرف صحيح للكلية'); return; }
+
+  const col = {
+    id: cleanId,
+    name: nameVal,
+    icon: (d.icon || '').trim() || '🎓',
+    img: (d.img || '').trim(),
+    desc: (d.desc || '').trim()
+  };
+
+  if (typeof colleges !== 'undefined' && Array.isArray(colleges)) {
+    if (orig) {
+      const idx = colleges.findIndex(x => x.id === orig);
+      if (idx > -1) colleges[idx] = col;
+      else colleges.push(col);
+    } else {
+      if (colleges.some(x => x.id === cleanId)) {
+        if (typeof toast === 'function') toast('هذا المعرّف موجود مسبقًا');
+        return;
+      }
+      colleges.push(col);
+    }
+  }
+
+  if (typeof save === 'function' && typeof colleges !== 'undefined') save('g4_colleges', colleges);
+  if (typeof saveStoreData === 'function') saveStoreData(false);
+  if (typeof closeModal === 'function') closeModal();
+  if (typeof renderAdmin === 'function') renderAdmin();
+  if (typeof toast === 'function') toast('تم حفظ الكلية بنجاح ✓');
+}, true);
 </script>
 </body>
 </html>
