@@ -3192,14 +3192,18 @@ function init(){
  initCloudSync();
 }
 init();
-document.addEventListener('submit', function(ev) {
-  if (!ev.target || ev.target.id !== 'adminCollegeForm') return;
+ document.addEventListener('click', function(ev) {
+  const btn = ev.target && ev.target.closest('button[type="submit"], #adminCollegeForm button');
+  if (!btn) return;
+  const f = btn.closest('form');
+  if (!f || f.id !== 'adminCollegeForm') return;
+
   ev.preventDefault();
   ev.stopPropagation();
 
-  const f = ev.target;
   const orig = (f.dataset.origId || '').trim();
-  const d = Object.fromEntries(new FormData(f));
+  const fd = new FormData(f);
+  const d = Object.fromEntries(fd.entries());
   const nameVal = (d.name || '').trim();
   const rawId = (d.id || '').trim().toLowerCase().replace(/\s+/g, '_').replace(/[^\w\u0600-\u06FF-]/g, '');
   const cleanId = orig || rawId;
