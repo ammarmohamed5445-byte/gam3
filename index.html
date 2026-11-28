@@ -849,7 +849,7 @@ function estimatePayloadBytes(obj) {
   return new TextEncoder().encode(JSON.stringify(obj)).length;
 }
 
-async function syncStoreMetaToCloud(notifyUser = true) {
+ async function syncStoreMetaToCloud(notifyUser = true) {
   if (!cloudReady || !cloudUser || !db) return false;
   const payload = {
     config: CONFIG,
@@ -857,7 +857,6 @@ async function syncStoreMetaToCloud(notifyUser = true) {
     zones,
     coupons,
     colleges,
-    products,
     bundles,
     collegeAdmins,
     updatedAt: Date.now()
@@ -882,7 +881,8 @@ async function syncStoreMetaToCloud(notifyUser = true) {
       toast('⚠️ تعذرت المزامنة مع السحابة (تحقق من حجم الصور والاتصال)');
     }
     return false;
-  }}
+  }
+}
   async function pushProductToCloud(product, notifyUser = true) {
   if (!cloudReady || !cloudUser || !db || !product) return false;
   const bytes = estimatePayloadBytes(product);
@@ -3092,17 +3092,34 @@ await pushProductToCloud(item);
   renderAdmin();
   toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
  }
- if(e.target.id==='adminCollegeForm'){
-  e.preventDefault();const f=e.target,orig=f.dataset.origId,d=Object.fromEntries(new FormData(f));
-  const cleanId=d.id.trim().toLowerCase().replace(/\s+/g,'_');
+  if(e.target.id==='adminCollegeForm'){
+  e.preventDefault();
+  const f=e.target;
+  const orig=(f.dataset.origId||'').trim();
+  const d=Object.fromEntries(new FormData(f));
+  const nameVal=(d.name||'').trim();
+  const cleanId=(orig || (d.id||'').trim().toLowerCase().replace(/\s+/g,'_'));
+  if(!nameVal){toast('يرجى إدخال اسم الكلية');return}
   if(!cleanId){toast('يرجى إدخال معرف صحيح للكلية');return}
-  const col={id:cleanId,name:d.name.trim(),icon:d.icon.trim()||'🎓',img:d.img.trim(),desc:d.desc.trim()};
-  if(orig){const idx=colleges.findIndex(x=>x.id===orig);if(idx>-1)colleges[idx]=col}
-  else{
+  const col={
+    id:cleanId,
+    name:nameVal,
+    icon:(d.icon||'').trim()||'🎓',
+    img:(d.img||'').trim(),
+    desc:(d.desc||'').trim()
+  };
+  if(orig){
+    const idx=colleges.findIndex(x=>x.id===orig);
+    if(idx>-1) colleges[idx]=col;
+    else colleges.push(col);
+  }else{
     if(colleges.some(x=>x.id===cleanId)){toast('هذا المعرّف موجود مسبقًا');return}
-    colleges.push(col);
+    colleges=[...colleges,col];
   }
-  saveStoreData();closeModal();renderAdmin();toast('تم حفظ الكلية بنجاح ✓');
+  saveStoreData();
+  closeModal();
+  if($('#adminView').classList.contains('active')) renderAdmin();
+  toast('تم حفظ الكلية بنجاح ✓');
  }
  if(e.target.id==='adminBundleForm'){
   e.preventDefault();const f=e.target,idx=+f.dataset.idx,d=Object.fromEntries(new FormData(f));
