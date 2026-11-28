@@ -3092,13 +3092,14 @@ closeModal();
   renderAdmin();
   toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
  }
- if(e.target.id==='adminCollegeForm'){
+if(e.target.id==='adminCollegeForm'){
   e.preventDefault();
   const f=e.target;
   const orig=(f.dataset.origId||'').trim();
   const d=Object.fromEntries(new FormData(f));
   const nameVal=(d.name||'').trim();
-  const cleanId=(orig || (d.id||'').trim().toLowerCase().replace(/\s+/g,'_'));
+  const rawId=(d.id||'').trim().toLowerCase().replace(/\s+/g,'_').replace(/[^\w\u0600-\u06FF-]/g,'');
+  const cleanId=orig || rawId;
   if(!nameVal){toast('يرجى إدخال اسم الكلية');return}
   if(!cleanId){toast('يرجى إدخال معرف صحيح للكلية');return}
   const col={
@@ -3114,11 +3115,12 @@ closeModal();
     else colleges.push(col);
   }else{
     if(colleges.some(x=>x.id===cleanId)){toast('هذا المعرّف موجود مسبقًا');return}
-    colleges=[...colleges,col];
+    colleges.push(col);
   }
-  saveStoreData();
+  save('g4_colleges',colleges);
+  saveStoreData(false);
   closeModal();
-  if($('#adminView').classList.contains('active')) renderAdmin();
+  renderAdmin();
   toast('تم حفظ الكلية بنجاح ✓');
  }
  if(e.target.id==='adminBundleForm'){
