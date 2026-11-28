@@ -2644,7 +2644,7 @@ function openAdminCollegeModal(id){
   const c=id?colleges.find(x=>x.id===id):{id:'',name:'',icon:'🎓',img:'',desc:''};
   $('#modalContent').innerHTML=`
     <h2>${id?'تعديل بيانات الكلية':'إضافة كلية / قسم جديد'}</h2>
-    <form id="adminCollegeForm" data-orig-id="${esc(c.id)}">
+  <form id="adminCollegeForm" data-orig-id="${esc(c.id)}" onsubmit="event.preventDefault(); window.saveCollegeFromForm && window.saveCollegeFromForm(this); return false;">
       <div class="form-grid">
         <label>اسم الكلية<input name="name" value="${esc(c.name)}" required placeholder="مثال: كلية الفنون التطبيقية"></label>
         <label>المعرّف بالإنجليزية (ID)<input name="id" value="${esc(c.id)}" ${id?'readonly':''} required placeholder="مثال: applied_arts"></label>
@@ -2663,7 +2663,7 @@ function openAdminCollegeModal(id){
       </div>
       <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
         <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
-        <button type="submit" class="primary-btn">💾 حفظ الكلية</button>
+        <button type="button" class="primary-btn" onclick="window.saveCollegeFromForm && window.saveCollegeFromForm(this.closest('form'))">💾 حفظ الكلية</button>
       </div>
     </form>`;
   window.__modalId=null;
@@ -3192,24 +3192,21 @@ function init(){
  initCloudSync();
 }
 init();
- document.addEventListener('click', function(ev) {
-  const btn = ev.target && ev.target.closest('button[type="submit"], #adminCollegeForm button');
-  if (!btn) return;
-  const f = btn.closest('form');
-  if (!f || f.id !== 'adminCollegeForm') return;
-
-  ev.preventDefault();
-  ev.stopPropagation();
-
+ window.saveCollegeFromForm = async function(f) {
+  if (!f) return;
   const orig = (f.dataset.origId || '').trim();
-  const fd = new FormData(f);
-  const d = Object.fromEntries(fd.entries());
+  const d = Object.fromEntries(new FormData(f).entries());
   const nameVal = (d.name || '').trim();
-  const rawId = (d.id || '').trim().toLowerCase().replace(/\s+/g, '_').replace(/[^\w\u0600-\u06FF-]/g, '');
-  const cleanId = orig || rawId;
+  const cleanId = orig || (d.id || '').trim().toLowerCase().replace(/\s+/g, '_').replace(/[^\w\u0600-\u06FF-]/g, '');
 
-  if (!nameVal) { if (typeof toast === 'function') toast('يرجى إدخال اسم الكلية'); return; }
-  if (!cleanId) { if (typeof toast === 'function') toast('يرجى إدخال معرف صحيح للكلية'); return; }
+  if (!nameVal) {
+    if (typeof toast === 'function') toast('يرجى إدخال اسم الكلية');
+    return;
+  }
+  if (!cleanId) {
+    if (typeof toast === 'function') toast('يرجى إدخال معرف صحيح للكلية');
+    return;
+  }
 
   const col = {
     id: cleanId,
@@ -3233,12 +3230,16 @@ init();
     }
   }
 
-  if (typeof save === 'function' && typeof colleges !== 'undefined') save('g4_colleges', colleges);
-  if (typeof saveStoreData === 'function') saveStoreData(false);
+  if (typeof save === 'function' && typeof colleges !== 'undefined') {
+    save('g4_colleges', colleges);
+  }
+  if (typeof saveStoreData === 'function') {
+    await saveStoreData(false);
+  }
   if (typeof closeModal === 'function') closeModal();
   if (typeof renderAdmin === 'function') renderAdmin();
-  if (typeof toast === 'function') toast('تم حفظ الكلية بنجاح ✓');
-}, true);
+  if (typeof toast === 'function') toast('تم حفظ الكلية ونشرها ✓');
+};
 </script>
 </body>
 </html>
