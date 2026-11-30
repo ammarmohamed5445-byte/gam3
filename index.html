@@ -2267,8 +2267,21 @@ function maskPass(p){return p?String(p).replace(/./g,'•'):'';}
   }
 
   const tabsWrap = document.querySelector('.admin-tabs') || document.querySelector('#adminTabs');
-  if (tabsWrap && !tabsWrap.querySelector('[data-tab="services"]')) {
-    tabsWrap.insertAdjacentHTML('beforeend', `<button type="button" class="admin-tab" data-tab="services">🛠️ الخدمات والمشاريع</button>`);
+  if (tabsWrap) {
+    let srvTabBtn = tabsWrap.querySelector('[data-tab="services"]');
+    if (!srvTabBtn) {
+      tabsWrap.insertAdjacentHTML('beforeend', `<button type="button" class="admin-tab" data-tab="services">🛠️ الخدمات والمشاريع</button>`);
+      srvTabBtn = tabsWrap.querySelector('[data-tab="services"]');
+    }
+    if (srvTabBtn && !srvTabBtn.dataset.boundServicesTab) {
+      srvTabBtn.dataset.boundServicesTab = '1';
+      srvTabBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        S.adminTab = 'services';
+        renderAdmin();
+      });
+    }
   }
 
   const scopedOrders = getScopedOrders();
