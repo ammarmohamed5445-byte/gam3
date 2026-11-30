@@ -61,67 +61,82 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,s
 button,input,select,textarea{font-family:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
 
-/* ================= GLOBAL HEADER ================= */
-.amz-header{position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.amz-top{background:var(--nav-dark);color:#fff;min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 18px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;padding:6px 8px;border:1px solid transparent;border-radius:4px;flex-shrink:0}
-.brand:hover{border-color:#fff}
-.brand-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#131921;border-radius:8px;display:grid;place-items:center;font-size:22px;font-weight:900;overflow:hidden;flex-shrink:0}
-.brand-mark img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:6px}
-.brand b{display:block;font-size:20px;line-height:1;letter-spacing:-.3px}
-.brand small{color:#febd69;font-size:10px;font-weight:700;display:block;margin-top:2px}
+/* ================= GLOBAL HEADER (ORGANIZED & CLEAN) ================= */
+.amz-header{position:sticky;top:0;z-index:30;box-shadow:0 3px 12px rgba(0,0,0,.22);background:var(--nav-dark)}
 
-.deliver-box{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid transparent;border-radius:4px;cursor:pointer;color:#fff;background:none;text-align:right;flex-shrink:0}
-.deliver-box:hover{border-color:#fff}
-.deliver-box span{font-size:18px}
-.deliver-box small{display:block;font-size:11px;color:#cccccc;line-height:1.1}
-.deliver-box b{display:block;font-size:12px;font-weight:800}
+/* Pure Announcement Strip (Ads Only) */
+.announce-bar{background:linear-gradient(90deg,#0f2544,#1e4e8c,#0f2544);color:#fff;text-align:center;padding:6px 14px;font-size:12px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.12);letter-spacing:.2px}
+
+/* Top Identity & Account Strip */
+.amz-top{max-width:1420px;margin:auto;background:var(--nav-dark);color:#fff;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 18px}
+.header-right-group{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;padding:4px 8px;border:1px solid transparent;border-radius:8px;flex-shrink:0;transition:.15s}
+.brand:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+.brand-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#131921;border-radius:10px;display:grid;place-items:center;font-size:23px;font-weight:900;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brand-mark img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:8px}
+.brand-text b{display:block;font-size:21px;line-height:1.05;letter-spacing:-.3px;font-weight:900}
+.brand-text small{color:#febd69;font-size:11px;font-weight:700;display:block;margin-top:2px}
+
+.deliver-box{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;cursor:pointer;color:#fff;background:rgba(255,255,255,.04);text-align:right;flex-shrink:0;transition:.15s}
+.deliver-box:hover{border-color:#febd69;background:rgba(255,255,255,.08)}
+.deliver-box span{font-size:17px}
+.deliver-box small{display:block;font-size:10px;color:#cbd5e1;line-height:1.1}
+.deliver-box b{display:block;font-size:12px;font-weight:800;color:#fff}
 
 /* Central Search Bar */
-.amz-search{flex:1;display:flex;height:42px;border-radius:8px;overflow:visible;position:relative;min-width:160px}
+.amz-search{flex:1;max-width:640px;display:flex;height:42px;border-radius:10px;overflow:visible;position:relative;min-width:180px}
 .amz-search:focus-within{box-shadow:0 0 0 3px var(--orange)}
-.amz-search select{background:#e6e6e6;color:#0f1111;border:0;border-left:1px solid #cdcdcd;border-radius:0 8px 8px 0;padding:0 10px;font-size:12px;font-weight:700;cursor:pointer;max-width:125px;outline:0}
+.amz-search select{background:#f1f5f9;color:#0f1111;border:0;border-left:1px solid #cbd5e1;border-radius:0 10px 10px 0;padding:0 12px;font-size:12px;font-weight:800;cursor:pointer;max-width:130px;outline:0}
 .amz-search input{flex:1;border:0;padding:0 14px;font-size:14px;color:#0f1111;background:#fff;outline:0;min-width:0}
-.amz-search button.search-submit{background:#febd69;border:0;border-radius:8px 0 0 8px;width:46px;display:grid;place-items:center;font-size:18px;cursor:pointer;color:#131921;font-weight:900;transition:.15s}
+.amz-search button.search-submit{background:linear-gradient(135deg,#ffd814,#febd69);border:0;border-radius:10px 0 0 10px;width:48px;display:grid;place-items:center;font-size:18px;cursor:pointer;color:#131921;font-weight:900;transition:.15s}
 .amz-search button.search-submit:hover{background:#f3a847}
 
-.suggest{position:absolute;top:46px;right:0;left:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);z-index:40;padding:6px;max-height:320px;overflow:auto}
+.suggest{position:absolute;top:46px;right:0;left:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);z-index:40;padding:6px;max-height:320px;overflow:auto}
 .suggest button{display:flex;width:100%;text-align:right;gap:10px;align-items:center;background:none;border:0;color:var(--ink);padding:9px 12px;border-radius:6px;cursor:pointer;font-size:13px}
 .suggest button:hover{background:var(--blue2)}.suggest small{color:var(--muted);margin-inline-start:auto}
 .suggest .lbl{font-size:11px;color:var(--muted);padding:4px 10px;font-weight:700}
 
-.nav-tools{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.nav-box{background:none;border:1px solid transparent;border-radius:4px;color:#fff;padding:6px 8px;cursor:pointer;text-align:right;display:flex;flex-direction:column;justify-content:center;position:relative;min-height:44px}
-.nav-box:hover{border-color:#fff}
-.nav-box small{font-size:10px;color:#e2e8f0;line-height:1.1}
-.nav-box b{font-size:12px;font-weight:800;line-height:1.2}
-.nav-box.admin-pill{background:rgba(254,189,105,.16);border-color:rgba(254,189,105,.4)}
+/* Top User & Utility Controls */
+.nav-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.nav-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;padding:6px 10px;cursor:pointer;text-align:right;display:flex;flex-direction:column;justify-content:center;position:relative;min-height:44px;transition:.15s}
+.nav-box:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.nav-box small{font-size:10px;color:#cbd5e1;line-height:1.1}
+.nav-box b{font-size:12px;font-weight:800;line-height:1.25}
+.nav-box.admin-pill{background:rgba(254,189,105,.18);border-color:rgba(254,189,105,.5)}
 .nav-box.admin-pill b{color:#febd69}
-.nav-box.student-pill{background:rgba(79,209,197,.14);border-color:rgba(79,209,197,.35)}
+.nav-box.student-pill{background:rgba(79,209,197,.16);border-color:rgba(79,209,197,.45)}
 .nav-box.student-pill b{color:#81e6d9}
 
-.cart-box{display:flex;align-items:flex-end;gap:6px;background:none;border:1px solid transparent;border-radius:4px;color:#fff;padding:6px 9px;cursor:pointer;position:relative}
-.cart-box:hover{border-color:#fff}
-.cart-ico-wrap{position:relative;font-size:25px;line-height:1}
-.cart-badge{position:absolute;top:-6px;right:50%;transform:translateX(50%);background:#f08804;color:#131921;font-size:12px;font-weight:900;min-width:19px;height:19px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
-.wish-badge,.admin-order-badge{position:absolute;top:2px;left:4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
-.orders-notice-badge{position:absolute;top:2px;left:4px;background:var(--orange);color:#131921;font-size:10px;font-weight:900;min-width:16px;height:16px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
+.cart-box{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;padding:6px 11px;cursor:pointer;position:relative;min-height:44px;transition:.15s}
+.cart-box:hover{border-color:#febd69;background:rgba(255,255,255,.12)}
+.cart-ico-wrap{position:relative;font-size:23px;line-height:1}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:#f08804;color:#131921;font-size:11px;font-weight:900;min-width:19px;height:19px;border-radius:20px;display:grid;place-items:center;padding:0 4px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.wish-badge,.admin-order-badge{position:absolute;top:-5px;left:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
+.orders-notice-badge{position:absolute;top:-5px;left:-5px;background:var(--orange);color:#131921;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
 
 /* Low Stock & Wallet Box */
 .low-stock-warn{color:#d97706;font-weight:800}
 [data-theme=dark] .low-stock-warn{color:#fbbf24}
 .wallet-box{background:var(--note);border:1px solid rgba(255,164,28,.45);border-radius:10px;padding:12px;margin:10px 0;font-size:12px;display:grid;gap:8px}
 
-/* Sub Navigation Bar */
-.amz-sub{background:var(--nav-sub);color:#fff;display:flex;align-items:center;gap:6px;padding:6px 18px;overflow-x:auto;scrollbar-width:none;font-size:13px}
+/* Sub Navigation Bar with Scroll Indicator */
+.sub-nav-shell{background:var(--nav-sub);border-top:1px solid rgba(255,255,255,.08);position:relative}
+.sub-nav-inner{max-width:1420px;margin:auto;display:flex;align-items:center;position:relative}
+.amz-sub{color:#fff;display:flex;align-items:center;gap:7px;padding:7px 18px 7px 46px;overflow-x:auto;scrollbar-width:none;font-size:13px;flex:1;scroll-behavior:smooth}
 .amz-sub::-webkit-scrollbar{display:none}
-.sub-link{background:none;border:1px solid transparent;color:#fff;padding:5px 11px;border-radius:6px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:5px;transition:.15s}
-.sub-link:hover{border-color:#fff}
-.sub-link.highlight{color:#febd69;font-weight:800}
-.sub-link.services-cta{background:linear-gradient(135deg,#ffd814,#ffa41c);color:#131921;font-weight:900;border-color:#ffd814;box-shadow:0 2px 8px rgba(255,164,28,.35)}
-.sub-link.services-cta:hover{background:#f7ca00;border-color:#fff;transform:translateY(-1px)}
-.sub-link.laptops-cta{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:900;border-color:#38bdf8;box-shadow:0 2px 8px rgba(14,165,233,.35)}
-.sub-link.laptops-cta:hover{background:#0284c7;border-color:#fff;transform:translateY(-1px)}
+.sub-scroll-hint{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;background:linear-gradient(90deg,var(--nav-sub) 65%,transparent);padding-right:16px;z-index:3}
+.sub-scroll-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#febd69;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;animation:pulseArrow 2s infinite}
+.sub-scroll-btn:hover{background:rgba(255,255,255,.28);color:#fff}
+@keyframes pulseArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+
+.sub-link{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:5px;transition:.15s;flex-shrink:0}
+.sub-link:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.sub-link.highlight{color:#febd69;font-weight:800;border-color:rgba(254,189,105,.35)}
+.sub-link.services-cta{background:linear-gradient(135deg,#ffd814,#ffa41c);color:#131921;font-weight:900;border-color:#ffd814;box-shadow:0 2px 8px rgba(255,164,28,.3)}
+.sub-link.services-cta:hover{background:#f7ca00;border-color:#fff}
+.sub-link.laptops-cta{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:900;border-color:#38bdf8;box-shadow:0 2px 8px rgba(14,165,233,.3)}
+.sub-link.laptops-cta:hover{background:#0284c7;border-color:#fff}
+.sub-divider{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 2px;flex-shrink:0}
 
 /* Main Container */
 .app-shell{max-width:1420px;margin:auto;padding:0 18px 95px}
@@ -151,10 +166,15 @@ button,input,select,textarea{font-family:inherit}
 .hero-arrow:hover{background:rgba(255,255,255,.28)}
 .hero-arrow.prev{right:14px}.hero-arrow.next{left:14px}
 
-/* ================= COMPACT COLLEGE PILL RIBBON ================= */
-.college-ribbon-wrap{margin:-18px 0 18px;position:relative;z-index:5}
-.college-ribbon{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+/* ================= COMPACT COLLEGE PILL RIBBON WITH SCROLL HINT ================= */
+.college-ribbon-wrap{margin:-16px 0 18px;position:relative;z-index:5}
+.college-ribbon-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:0 4px}
+.college-ribbon-header small{font-size:11px;font-weight:800;color:var(--muted);background:var(--card);padding:2px 10px;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.college-ribbon-box{position:relative;display:flex;align-items:center}
+.college-ribbon{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px 42px;scrollbar-width:none;scroll-behavior:smooth;width:100%}
 .college-ribbon::-webkit-scrollbar{display:none}
+.college-scroll-btn{position:absolute;left:0;top:50%;transform:translateY(-55%);width:32px;height:32px;border-radius:50%;background:var(--nav-dark);color:#febd69;border:1px solid rgba(255,255,255,.25);box-shadow:var(--shadow-lg);cursor:pointer;display:grid;place-items:center;font-size:14px;font-weight:900;z-index:3;transition:.15s}
+.college-scroll-btn:hover{background:var(--blue);color:#fff}
 .college-pill{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:7px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:.18s;color:var(--ink);flex-shrink:0;box-shadow:var(--shadow)}
 .college-pill:hover{border-color:var(--blue);transform:translateY(-2px);background:var(--blue2)}
 .college-pill .c-ico{width:28px;height:28px;border-radius:50%;background:var(--prod);display:grid;place-items:center;font-size:16px;overflow:hidden;flex-shrink:0}
@@ -257,7 +277,7 @@ button,input,select,textarea{font-family:inherit}
 .back-btn{width:40px;height:40px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .back-btn:hover{background:var(--prod)}
 .catalog-layout{display:grid;grid-template-columns:245px 1fr;gap:18px;align-items:start}
-.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:112px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:122px}
 .filters h4{margin:0 0 8px;font-size:14px;font-weight:800}.filters .grp{padding:12px 0;border-top:1px solid var(--line)}.filters .grp:first-child{border:0;padding-top:0}
 .filters input[type=range]{width:100%;accent-color:var(--blue)}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0;cursor:pointer}.chk input{accent-color:var(--blue);width:16px;height:16px}
@@ -395,10 +415,7 @@ button,input,select,textarea{font-family:inherit}
 .upload-btn{background:var(--nav-sub);color:#fff;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:0}
 .upload-btn:hover{opacity:.9}
 
-/* Announcement Bar & Status Badges */
-.announce-bar{background:linear-gradient(90deg,#0f2544,#1e4e8c);color:#fff;text-align:center;padding:7px 14px;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.announce-srv-btn{background:var(--gold);color:#131921;border:0;border-radius:16px;padding:3px 12px;font-size:11px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.15s}
-.announce-srv-btn:hover{background:var(--gold-hover);transform:scale(1.03)}
+/* Status Badges */
 .badge-pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800}
 .badge-pill.active{background:#dcfce7;color:#15803d}
 .badge-pill.hidden-st{background:#fee2e2;color:#b91c1c}
@@ -448,7 +465,7 @@ table.cmp th{background:var(--prod)}
   .amz-pdp{grid-template-columns:1fr 1fr}
   .buy-box{grid-column:1/-1}
 }
-@media(max-width:860px){
+@media(max-width:920px){
   .deliver-box,.nav-box.hide-md{display:none}
   .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cart-layout,.checkout-layout{grid-template-columns:1fr}.summary-card{order:-1}
@@ -456,12 +473,18 @@ table.cmp th{background:var(--prod)}
   .catalog-layout{grid-template-columns:1fr}.filters{position:static;display:none}.filters.open{display:block}.filter-toggle{display:inline-flex}
   .admin-stats{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:620px){
-  .amz-top{flex-wrap:wrap;padding:8px 12px;gap:6px}
-  .brand{order:1}.nav-tools{order:2;margin-inline-start:auto}
-  .amz-search{order:3;width:100%;flex:none}
-  .amz-search select{max-width:95px;font-size:11px;padding:0 6px}
+@media(max-width:680px){
+  .amz-top{flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .header-right-group{order:1}
+  .nav-tools{order:2;margin-inline-start:auto;gap:5px}
+  .amz-search{order:3;width:100%;max-width:none;flex:none}
+  .amz-search select{max-width:96px;font-size:11px;padding:0 6px}
   .cart-box .cart-lbl,.nav-box small{display:none}
+  .nav-box,.cart-box{padding:5px 8px;min-height:38px}
+  .brand-mark{width:36px;height:36px;font-size:20px}
+  .brand-text b{font-size:18px}
+  .sub-scroll-btn span.lbl-txt{display:none}
+  .amz-sub{padding:6px 12px 6px 38px}
   .app-shell{padding:0 12px 85px}
   .hero-wrap{margin:0 -12px}
   .slide{padding:22px 18px 40px}.hero h1{font-size:21px}.hero p{font-size:12px;max-width:240px}
@@ -485,17 +508,22 @@ table.cmp th{background:var(--prod)}
 
 <!-- GLOBAL HEADER -->
 <header class="amz-header">
+  <!-- 1. Pure Announcement Banner (Ads Only - No Buttons) -->
   <div class="announce-bar hidden" id="announceBar"></div>
-  <div class="amz-top">
-    <a class="brand" href="#home" aria-label="جامعتي الرئيسية">
-      <span class="brand-mark" id="brandLogo">ج</span>
-      <span><b id="brandTitle">جامعتي</b><small id="brandSub">.eg مستلزمات الطلاب</small></span>
-    </a>
 
-    <button class="deliver-box" data-act="go" data-v="cart" title="تغيير منطقة التوصيل">
-      <span>📍</span>
-      <div><small>التوصيل إلى</small><b id="headerZone">داخل الجامعة</b></div>
-    </button>
+  <!-- 2. Main Top Bar: Logo & Brand + Search + User Name & Account Tools -->
+  <div class="amz-top">
+    <div class="header-right-group">
+      <a class="brand" href="#home" aria-label="جامعتي الرئيسية">
+        <span class="brand-mark" id="brandLogo">ج</span>
+        <span class="brand-text"><b id="brandTitle">جامعتي</b><small id="brandSub">.eg مستلزمات الطلاب</small></span>
+      </a>
+
+      <button class="deliver-box" data-act="go" data-v="cart" title="تغيير منطقة التوصيل">
+        <span>📍</span>
+        <div><small>التوصيل إلى</small><b id="headerZone">داخل الجامعة</b></div>
+      </button>
+    </div>
 
     <div class="amz-search" role="search">
       <select id="headerCollegeSelect" aria-label="اختر الكلية">
@@ -507,7 +535,7 @@ table.cmp th{background:var(--prod)}
     </div>
 
     <div class="nav-tools">
-      <button class="nav-box student-pill" data-act="studentAuth" id="studentNavBtn" title="تسجيل الدخول / الحساب">
+      <button class="nav-box student-pill" data-act="studentAuth" id="studentNavBtn" title="حساب الطالب">
         <small id="studentNavSub">بوابة الدخول</small>
         <b id="studentNavTitle">👤 دخول / تسجيل</b>
       </button>
@@ -516,11 +544,6 @@ table.cmp th{background:var(--prod)}
         <span class="admin-order-badge hidden" id="adminNewOrdersDot">0</span>
         <small id="adminNavSub">لوحة التحكم</small>
         <b id="adminNavTitle">⚙️ الإدارة</b>
-      </button>
-
-      <button class="nav-box" data-act="theme" id="themeBtn" aria-label="تبديل المظهر">
-        <small>المظهر</small>
-        <b id="themeLbl">🌙 ليلي</b>
       </button>
 
       <button class="nav-box hide-md" data-act="go" data-v="orders" title="تتبع الطلبات والمشاريع">
@@ -539,18 +562,32 @@ table.cmp th{background:var(--prod)}
         <div class="cart-ico-wrap">🛒<span class="cart-badge" id="cartCount">0</span></div>
         <b class="cart-lbl" style="font-size:13px">السلة</b>
       </button>
+
+      <button class="nav-box" data-act="theme" id="themeBtn" aria-label="تبديل المظهر">
+        <small>المظهر</small>
+        <b id="themeLbl">🌙 ليلي</b>
+      </button>
     </div>
   </div>
 
-  <!-- Sub-Navigation Ribbon -->
-  <nav class="amz-sub" aria-label="الأقسام السريعة" id="subNavBar">
-    <button type="button" class="sub-link services-cta" data-act="go" data-v="services">🛠️ الخدمات والمشاريع</button>
-    <button type="button" class="sub-link laptops-cta" id="subNavLaptopsBtn" data-act="go" data-v="laptops">💻 سوق اللابات</button>
-    <button class="sub-link" data-act="all">☰ كل المنتجات</button>
-    <button class="sub-link highlight" data-act="dealsOnly">🔥 عروض اليوم</button>
-    <button class="sub-link" data-act="scroll" data-t="bundleSection">🎁 باقات التوفير</button>
-    <div id="subColleges" style="display:flex;gap:4px"></div>
-  </nav>
+  <!-- 3. Sub-Navigation Scrollable Ribbon with Clear Scroll Indicator -->
+  <div class="sub-nav-shell">
+    <div class="sub-nav-inner">
+      <nav class="amz-sub" aria-label="الأقسام السريعة" id="subNavBar">
+        <button type="button" class="sub-link services-cta" data-act="go" data-v="services">🛠️ الخدمات والمشاريع</button>
+        <button type="button" class="sub-link laptops-cta" id="subNavLaptopsBtn" data-act="go" data-v="laptops">💻 سوق اللابات</button>
+        <span class="sub-divider"></span>
+        <button type="button" class="sub-link" data-act="all">☰ كل المنتجات</button>
+        <button type="button" class="sub-link highlight" data-act="dealsOnly">🔥 عروض اليوم</button>
+        <button type="button" class="sub-link" data-act="scroll" data-t="bundleSection">🎁 باقات التوفير</button>
+        <span class="sub-divider"></span>
+        <div id="subColleges" style="display:flex;gap:6px;align-items:center"></div>
+      </nav>
+      <div class="sub-scroll-hint" id="subNavScrollHint" title="اسحب أو اضغط لتمرير الأقسام">
+        <button type="button" class="sub-scroll-btn" data-act="scrollSubNav"><span class="lbl-txt">المزيد</span> ❮</button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <div class="app-shell">
@@ -565,9 +602,15 @@ table.cmp th{background:var(--prod)}
         </section>
       </div>
 
-      <!-- 1. Compact College Pill Ribbon -->
+      <!-- 1. Compact College Pill Ribbon with Scroll Indicator -->
       <section class="college-ribbon-wrap" id="collegeSection">
-        <div class="college-ribbon" id="collegeGrid"></div>
+        <div class="college-ribbon-header">
+          <small>🎓 تصفح حسب الكلية (اسحب لليمين أو اليسار ⇄)</small>
+        </div>
+        <div class="college-ribbon-box">
+          <div class="college-ribbon" id="collegeGrid"></div>
+          <button type="button" class="college-scroll-btn" id="collegeRibbonScrollBtn" data-act="scrollCollegeRibbon" title="مرّر لعرض باقي الكليات">❮</button>
+        </div>
       </section>
 
       <!-- 2. Prominent Services & Projects Entry Card -->
@@ -927,6 +970,23 @@ async function initCloudSync() {
 function subscribeToCloudStore() {
   if (!cloudReady || !cloudUser || !db) return;
 
+  const collegesDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'colleges_module', 'main');
+  onSnapshot(collegesDocRef, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      if (Array.isArray(data.colleges) && data.colleges.length) {
+        colleges = data.colleges;
+        save('g4_colleges', colleges);
+        refreshAllUI();
+        if ($('#adminView').classList.contains('active') && S.adminSession && S.adminTab === 'colleges') {
+          renderAdmin();
+        }
+      }
+    } else if (Array.isArray(colleges) && colleges.length) {
+      syncCollegesToCloud(false);
+    }
+  }, (err) => console.error('Colleges sync error:', err));
+
   const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_meta', 'main');
   onSnapshot(storeDocRef, (snap) => {
     if (snap.exists()) {
@@ -935,7 +995,10 @@ function subscribeToCloudStore() {
       if (Array.isArray(data.slides)) slides = data.slides;
       if (Array.isArray(data.zones) && data.zones.length) zones = data.zones;
       if (data.coupons) coupons = data.coupons;
-      if (Array.isArray(data.colleges) && data.colleges.length) colleges = data.colleges;
+      if (Array.isArray(data.colleges) && data.colleges.length) {
+        colleges = data.colleges;
+        save('g4_colleges', colleges);
+      }
       if (Array.isArray(data.bundles)) bundles = data.bundles;
       if (Array.isArray(data.collegeAdmins)) collegeAdmins = data.collegeAdmins;
       if (Array.isArray(data.serviceAdmins)) serviceAdmins = data.serviceAdmins;
@@ -956,7 +1019,6 @@ function subscribeToCloudStore() {
       save('g4_slides', slides);
       save('g4_zones', zones);
       save('g4_coupons', coupons);
-      save('g4_colleges', colleges);
       save('g4_bundles', bundles);
       save('g4_college_admins', collegeAdmins);
       save('g4_service_admins', serviceAdmins);
@@ -1020,6 +1082,29 @@ function subscribeToCloudStore() {
       if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
     }
   }, (err) => console.error('Products sync error:', err));
+}
+
+async function syncCollegesToCloud(notifyUser = true) {
+  save('g4_colleges', colleges);
+  refreshAllUI();
+  if (!cloudReady || !cloudUser || !db) return false;
+  const payload = {
+    colleges: Array.isArray(colleges) ? colleges : [],
+    updatedAt: Date.now()
+  };
+  const bytes = estimatePayloadBytes(payload);
+  if (bytes > FIRESTORE_DOC_MAX_BYTES - 40000) {
+    if (notifyUser) toast('⚠️ حجم صور الكليات كبير جداً؛ استخدم صوراً أصغر أو روابط مباشرة');
+    return false;
+  }
+  try {
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'colleges_module', 'main'), payload);
+    return true;
+  } catch (err) {
+    console.error('Failed to sync colleges:', err);
+    if (notifyUser) toast('⚠️ تعذرت مزامنة الكليات مع السحابة');
+    return false;
+  }
 }
 
 /* ================= المزامنة السحابية الحية للخدمات وطلبات المشاريع ================= */
@@ -1127,6 +1212,8 @@ function estimatePayloadBytes(obj) {
 
 async function syncStoreMetaToCloud(notifyUser = true) {
   if (!cloudReady || !cloudUser || !db) return false;
+  await syncCollegesToCloud(false);
+
   const payload = {
     config: CONFIG,
     slides,
@@ -1293,8 +1380,6 @@ const DEFAULT_CONFIG={
   LOGO_CHAR:'ج',
   LOGO_IMG:'',
   ANNOUNCE_TEXT:'',
-  ANNOUNCE_SERVICES_BTN:true,
-  ANNOUNCE_SERVICES_LBL:'🛠️ الخدمات والمشاريع',
   LAPTOP_TAB_VISIBLE:true,
   WHATSAPP:'201000000000',
   FREE_SHIP:1000,
@@ -1389,8 +1474,6 @@ let CONFIG=load('g4_config',DEFAULT_CONFIG);
 if(!CONFIG.ADMIN_PHONE) CONFIG.ADMIN_PHONE='01000000000';
 if(!CONFIG.ADMIN_USER) CONFIG.ADMIN_USER='admin';
 if(!CONFIG.ADMIN_PASS) CONFIG.ADMIN_PASS='admin123';
-if(typeof CONFIG.ANNOUNCE_SERVICES_BTN === 'undefined') CONFIG.ANNOUNCE_SERVICES_BTN = true;
-if(!CONFIG.ANNOUNCE_SERVICES_LBL) CONFIG.ANNOUNCE_SERVICES_LBL = '🛠️ الخدمات والمشاريع';
 if(typeof CONFIG.LAPTOP_TAB_VISIBLE === 'undefined') CONFIG.LAPTOP_TAB_VISIBLE = true;
 
 let slides=load('g4_slides',DEFAULT_SLIDES);
@@ -1552,6 +1635,7 @@ function refreshAllUI() {
   renderProducts();
   renderLaptopsGrid();
   updateAdminOrderBadge();
+  updateScrollIndicatorsVisibility();
 }
 
 function saveStoreData(notifyCloud = true){
@@ -2070,9 +2154,9 @@ function getScopedLaptopItems() {
 }
 
 function getLaptopCatLabel(cat) {
-  if (cat === 'new') return '  جديد';
-  if (cat === 'used') return '  مستعمل / استيراد';
-  if (cat === 'parts') return '  قطع غيار';
+  if (cat === 'new') return '✨ جديد';
+  if (cat === 'used') return '♻️ مستعمل / استيراد';
+  if (cat === 'parts') return '🔧 قطع غيار';
   return '💻 لابتوب';
 }
 
@@ -2444,21 +2528,19 @@ function applyBrandSettings(){
   $('#subNavLaptopsBtn')?.classList.toggle('hidden', !lapVisible);
   $('#mobileLaptopsNavBtn')?.classList.toggle('hidden', !lapVisible);
 
+  /* الشريط الإعلاني العلوي مخصص للإعلانات النصية فقط بدون أي أزرار */
   const ann=$('#announceBar');
   if(ann){
     const hasText = CONFIG.ANNOUNCE_TEXT && CONFIG.ANNOUNCE_TEXT.trim();
-    const hasSrvBtn = Boolean(CONFIG.ANNOUNCE_SERVICES_BTN);
-    if(hasText || hasSrvBtn){
-      ann.innerHTML=`
-        ${hasText ? `<span>${esc(CONFIG.ANNOUNCE_TEXT.trim())}</span>` : ''}
-        ${hasSrvBtn ? `<button type="button" class="announce-srv-btn" data-act="go" data-v="services">${esc(CONFIG.ANNOUNCE_SERVICES_LBL || '🛠️ الخدمات والمشاريع')} ←</button>` : ''}
-      `;
+    if(hasText){
+      ann.textContent = CONFIG.ANNOUNCE_TEXT.trim();
       ann.classList.remove('hidden');
     }else{
-      ann.innerHTML='';
+      ann.textContent = '';
       ann.classList.add('hidden');
     }
   }
+
   const mark=$('#brandLogo');
   if(mark){
     const logoUrl = (CONFIG.LOGO_IMG || '').trim();
@@ -2480,6 +2562,23 @@ function applyBrandSettings(){
   updateUserOrdersNoticeBadge();
 }
 
+function updateScrollIndicatorsVisibility(){
+  requestAnimationFrame(() => {
+    const subNav = $('#subNavBar');
+    const subHint = $('#subNavScrollHint');
+    if (subNav && subHint) {
+      const canScroll = subNav.scrollWidth > subNav.clientWidth + 8;
+      subHint.classList.toggle('hidden', !canScroll);
+    }
+    const colRib = $('#collegeGrid');
+    const colBtn = $('#collegeRibbonScrollBtn');
+    if (colRib && colBtn) {
+      const canScrollCol = colRib.scrollWidth > colRib.clientWidth + 8;
+      colBtn.classList.toggle('hidden', !canScrollCol);
+    }
+  });
+}
+
 function updateAuthHeaderUI(){
   const adminBtn=$('#adminHeaderBtn');
   const mobileAdminBtn=$('#mobileAdminNavBtn');
@@ -2499,14 +2598,14 @@ function updateAuthHeaderUI(){
       $('#adminNavSub').textContent=`كلية ${cName(S.adminSession.collegeId)}`;
       $('#adminNavTitle').textContent='🏛️ إدارة الكلية';
     }
-    $('#studentNavSub').textContent='مسجل كـ';
-    $('#studentNavTitle').textContent=`👤 ${S.adminSession.name.split(' ')[0]}`;
+    $('#studentNavSub').textContent='أهلاً بك';
+    $('#studentNavTitle').textContent=`👤 ${S.adminSession.name}`;
   }else{
     adminBtn?.classList.add('hidden');
     mobileAdminBtn?.classList.add('hidden');
     if(S.currentUser){
-      $('#studentNavSub').textContent='مرحبًا بك';
-      $('#studentNavTitle').textContent=`👤 ${S.currentUser.name.split(' ')[0]}`;
+      $('#studentNavSub').textContent='أهلاً بك';
+      $('#studentNavTitle').textContent=`👤 ${S.currentUser.name}`;
     }else{
       $('#studentNavSub').textContent='بوابة الدخول';
       $('#studentNavTitle').textContent='👤 دخول / تسجيل';
@@ -2621,14 +2720,32 @@ function card(p){
 
 /* ===== الكليات المضغوطة ===== */
 function renderColleges(){
-  $('#collegeGrid').innerHTML=colleges.map(c=>`
-    <button class="college-pill" data-act="college" data-id="${esc(c.id)}">
-      <span class="c-ico">${c.img?`<img src="${esc(c.img)}" alt="" onerror="this.remove()">`:esc(c.icon)}</span>
-      <b>${esc(c.name)}</b>
-    </button>`).join('');
+  const gridEl=$('#collegeGrid');
+  if(gridEl){
+    gridEl.innerHTML=colleges.map(c=>`
+      <button class="college-pill" data-act="college" data-id="${esc(c.id)}">
+        <span class="c-ico">${c.img?`<img src="${esc(c.img)}" alt="" onerror="this.remove()">`:esc(c.icon||'🏛️')}</span>
+        <b>${esc(c.name)}</b>
+      </button>`).join('');
+  }
 
-  $('#subColleges').innerHTML=colleges.map(c=>`<button class="sub-link" data-act="college" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('');
-  $('#headerCollegeSelect').innerHTML='<option value="all">كل الكليات</option>'+colleges.map(c=>`<option value="${esc(c.id)}" ${S.f.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+  const subColEl=$('#subColleges');
+  if(subColEl){
+    subColEl.innerHTML=colleges.map(c=>`<button class="sub-link" data-act="college" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+  }
+
+  const headerColSel=$('#headerCollegeSelect');
+  if(headerColSel){
+    headerColSel.innerHTML='<option value="all">كل الكليات</option>'+colleges.map(c=>`<option value="${esc(c.id)}" ${S.f.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+  }
+
+  const checkoutColSel=$('#checkoutCollege');
+  if(checkoutColSel){
+    const prevVal=checkoutColSel.value;
+    checkoutColSel.innerHTML='<option value="">اختر الكلية</option>'+colleges.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+    if(prevVal) checkoutColSel.value=prevVal;
+  }
+  updateScrollIndicatorsVisibility();
 }
 
 /* ===== القسم الموحد التفاعلي بالرئيسية ===== */
@@ -3030,7 +3147,7 @@ function fillCheckoutFromProfile(profile){
 function prepCheckout(){
  if(!requireLoginForCheckout()) return;
  if(!S.cart.length){toast('العربة فارغة');location.hash='cart';return}
- $('#checkoutCollege').innerHTML='<option value="">اختر الكلية</option>'+colleges.map(c=>`<option>${esc(c.name)}</option>`).join('');
+ $('#checkoutCollege').innerHTML='<option value="">اختر الكلية</option>'+colleges.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
  $('#zoneCheckout').innerHTML=zoneOptions();
 
  const banner=$('#savedDeliveryBanner');
@@ -4098,14 +4215,14 @@ function renderAdmin(){
     box.innerHTML=`
       <div class="admin-panel">
         <div class="admin-bar">
-          <div><h3 style="margin:0">إدارة الكليات والأقسام (${colleges.length})</h3><small class="muted">أضف كليات جديدة أو عدّل أسماء وأيقونات وصور الكليات</small></div>
-          <button class="primary-btn" data-act="adminAddCollege">＋ إضافة كلية جديدة</button>
+          <div><h3 style="margin:0">إدارة الكليات والأقسام (${colleges.length})</h3><small class="muted">أضف كليات جديدة أو عدّل أسماء وأيقونات وصور الكليات وتظهر فورًا للطلاب</small></div>
+          <button type="button" class="primary-btn" data-act="adminAddCollege">＋ إضافة كلية جديدة</button>
         </div>
         <div style="display:grid;gap:12px">
           ${colleges.map((c,idx)=>`
             <form class="slide-card-admin admin-college-form" data-idx="${idx}">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <b>${c.icon} كلية ${esc(c.name)} <small class="muted">(${products.filter(p=>p.college===c.id).length} منتج)</small></b>
+                <b>${esc(c.icon||'🏛️')} كلية ${esc(c.name)} <small class="muted">(${products.filter(p=>p.college===c.id).length} منتج)</small></b>
                 <button type="button" class="danger-btn" data-act="adminDelCollege" data-idx="${idx}">🗑 حذف الكلية</button>
               </div>
               <div class="form-grid">
@@ -4120,7 +4237,7 @@ function renderAdmin(){
                   </div>
                 </div>
               </div>
-              <div style="margin-top:10px;text-align:left"><button type="submit" class="primary-btn">حفظ التعديلات</button></div>
+              <div style="margin-top:10px;text-align:left"><button type="submit" class="primary-btn">💾 حفظ التعديلات ونشرها</button></div>
             </form>`).join('')}
         </div>
       </div>`;
@@ -4203,12 +4320,7 @@ function renderAdmin(){
             <label>الحد الأدنى للشحن المجاني<input type="number" name="FREE_SHIP" value="${CONFIG.FREE_SHIP}" required></label>
             <label>رقم فودافون كاش<input name="VODAFONE_CASH" value="${esc(CONFIG.VODAFONE_CASH||'')}"></label>
             <label>حساب إنستا باي (InstaPay)<input name="INSTAPAY_HANDLE" value="${esc(CONFIG.INSTAPAY_HANDLE||'')}"></label>
-            <label class="full-field">نص الشريط الإعلاني العلوي (اختياري)<input name="ANNOUNCE_TEXT" value="${esc(CONFIG.ANNOUNCE_TEXT||'')}" placeholder="مثال: خصم 15% لفترة محدودة على كافة مستلزمات الكليات!"></label>
-            <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer">
-              <input type="checkbox" name="ANNOUNCE_SERVICES_BTN" ${CONFIG.ANNOUNCE_SERVICES_BTN!==false?'checked':''} style="width:18px;height:18px;accent-color:var(--blue)">
-              <span>إظهار زر الانتقال لصفحة «الخدمات والمشاريع» في الشريط العلوي</span>
-            </label>
-            <label>نص زر الخدمات في الشريط العلوي<input name="ANNOUNCE_SERVICES_LBL" value="${esc(CONFIG.ANNOUNCE_SERVICES_LBL||'🛠️ الخدمات والمشاريع')}"></label>
+            <label class="full-field">نص الشريط الإعلاني العلوي (للإعلانات النصية فقط — اتركه فارغًا لإخفائه)<input name="ANNOUNCE_TEXT" value="${esc(CONFIG.ANNOUNCE_TEXT||'')}" placeholder="مثال: خصم 15% لفترة محدودة على كافة مستلزمات الكليات!"></label>
             <label class="full-field">نص التذييل (Footer)<input name="FOOTER" value="${esc(CONFIG.FOOTER)}" required></label>
           </div>
           <h4 style="margin:18px 0 8px;border-top:1px solid var(--line);padding-top:14px">🔐 بيانات الدخول للإدارة العامة</h4>
@@ -4486,6 +4598,14 @@ document.addEventListener('click',async e=>{
  if(act==='go')go(el.dataset.v);
  if(act==='closeModalGoOrders'){closeModal();go('orders');}
  if(act==='scroll')document.getElementById(el.dataset.t)?.scrollIntoView({behavior:'smooth'});
+ if(act==='scrollSubNav'){
+   const nav=$('#subNavBar');
+   if(nav) nav.scrollBy({left:-220,behavior:'smooth'});
+ }
+ if(act==='scrollCollegeRibbon'){
+   const rib=$('#collegeGrid');
+   if(rib) rib.scrollBy({left:-220,behavior:'smooth'});
+ }
  if(act==='homeTab'){S.homeTab=el.dataset.tab;renderFeatured()}
  if(act==='laptopCat'){S.laptopCat=el.dataset.cat;renderLaptopsGrid()}
  if(act==='college'){S.f.college=el.dataset.id;S.f.cat='all';S.f.sale=false;go('catalog')}
@@ -4836,8 +4956,25 @@ document.addEventListener('click',async e=>{
  }
  if(act==='adminBundleModal')openAdminBundleModal(+el.dataset.idx);
  if(act==='adminDelBundle'){bundles.splice(+el.dataset.idx,1);saveStoreData();renderAdmin();toast('تم حذف الباقة')}
- if(act==='adminAddCollege'){colleges.push({id:'col_'+Date.now(),name:'كلية جديدة',icon:'🏛️',img:'',desc:'مستلزمات وأدوات الكلية'});saveStoreData();renderAdmin();toast('تمت إضافة كلية جديدة')}
- if(act==='adminDelCollege'){if(colleges.length<=1){toast('يجب بقاء كلية واحدة على الأقل');return}colleges.splice(+el.dataset.idx,1);saveStoreData();renderAdmin();toast('تم حذف الكلية')}
+ if(act==='adminAddCollege'){
+   colleges.push({id:'col_'+Date.now(),name:'كلية جديدة',icon:'🏛️',img:'',desc:'مستلزمات وأدوات الكلية'});
+   save('g4_colleges',colleges);
+   refreshAllUI();
+   renderAdmin();
+   await syncCollegesToCloud(true);
+   await syncStoreMetaToCloud(false);
+   toast('✓ تمت إضافة كلية جديدة وظهرت بالمتجر');
+ }
+ if(act==='adminDelCollege'){
+   if(colleges.length<=1){toast('يجب بقاء كلية واحدة على الأقل');return}
+   colleges.splice(+el.dataset.idx,1);
+   save('g4_colleges',colleges);
+   refreshAllUI();
+   renderAdmin();
+   await syncCollegesToCloud(true);
+   await syncStoreMetaToCloud(false);
+   toast('✓ تم حذف الكلية');
+ }
  if(act==='adminAddSlide'){
    slides.push({id:'sl'+Date.now(),cls:'s1',eyebrow:'عرض جديد',title:'عنوان البنر الجديد',desc:'وصف العرض أو القسم هنا',btn:'تسوق الآن',action:'go',target:'catalog',emoji:'✨',items:'جديد',img:''});
    saveStoreData();startSlides();renderAdmin();toast('تم إضافة بنر جديد');
@@ -4957,8 +5094,11 @@ document.addEventListener('change',async e=>{
      const compressed=await compressUploadedImage(file, 260, 0.55);
      if(compressed){
        colleges[idx].img=compressed;
-       saveStoreData();
+       save('g4_colleges',colleges);
+       refreshAllUI();
        renderAdmin();
+       await syncCollegesToCloud(true);
+       await syncStoreMetaToCloud(false);
        toast('✓ تم رفع صورة الكلية وحفظها');
      }
    }catch(err){toast('تعذر قراءة الصورة')}
@@ -5068,7 +5208,7 @@ document.addEventListener('submit',async e=>{
    return;
  }
 
- /* حفظ إضافة أو تعديل خدمة من الأدمن (مع إمكانية إنشاء مدير خاص للخدمة + منتجات جاهزة) */
+ /* حفظ إضافة أو تعديل خدمة من الأدمن */
  if(e.target.id==='adminServiceForm'){
   e.preventDefault();
   const f = e.target;
@@ -5266,7 +5406,7 @@ document.addEventListener('submit',async e=>{
   save('g3_reviews',S.reviews);openProduct(id,true);toast('تم نشر مراجعتك ✓');
  }
 
- /* بوابة الدخول الموحدة (تتحقق تلقائيًا: الإدارة العامة -> مدير خدمة -> مدير لابات -> مدير كلية -> طالب) */
+ /* بوابة الدخول الموحدة */
  if(e.target.id==='unifiedLoginForm'){
    e.preventDefault();
    const d=Object.fromEntries(new FormData(e.target));
@@ -5507,12 +5647,17 @@ document.addEventListener('submit',async e=>{
    closeModal();renderAdmin();toast(id?'✓ تم تحديث المنتج ومزامنته':'✓ تم نشر المنتج الجديد');
  }
 
- /* حفظ الكلية */
+ /* حفظ الكلية ومزامنتها الفورية في المتجر والسحابة */
  if(e.target.classList.contains('admin-college-form')){
    e.preventDefault();
    const idx=+e.target.dataset.idx,d=Object.fromEntries(new FormData(e.target));
-   colleges[idx]={...colleges[idx],name:d.name.trim(),icon:d.icon.trim()||'🏛️',desc:d.desc.trim(),img:d.img.trim()};
-   saveStoreData();renderAdmin();toast('✓ تم حفظ بيانات الكلية');
+   colleges[idx]={...colleges[idx],name:d.name.trim(),icon:d.icon.trim()||'🏛️',desc:d.desc.trim(),img:(d.img||'').trim()};
+   save('g4_colleges',colleges);
+   refreshAllUI();
+   renderAdmin();
+   await syncCollegesToCloud(true);
+   await syncStoreMetaToCloud(false);
+   toast('✓ تم حفظ بيانات الكلية وظهورها لجميع الطلاب');
  }
 
  /* حفظ البنر */
@@ -5555,8 +5700,7 @@ document.addEventListener('submit',async e=>{
      ...d,
      FREE_SHIP:+d.FREE_SHIP||1000,
      LOGO_IMG:(d.LOGO_IMG||'').trim(),
-     ANNOUNCE_SERVICES_BTN: Boolean(f.querySelector('input[name="ANNOUNCE_SERVICES_BTN"]')?.checked),
-     ANNOUNCE_SERVICES_LBL:(d.ANNOUNCE_SERVICES_LBL||'🛠️ الخدمات والمشاريع').trim()
+     ANNOUNCE_TEXT:(d.ANNOUNCE_TEXT||'').trim()
    };
    saveStoreData();renderAdmin();toast('✓ تم حفظ الإعدادات بنجاح');
  }
@@ -5575,6 +5719,7 @@ $('#onSale').addEventListener('change',e=>{S.f.sale=e.target.checked;renderProdu
 document.addEventListener('click',e=>{if(!e.target.closest('.amz-search'))$('#suggest').classList.add('hidden')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer()}});
 $('#modalBack').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+window.addEventListener('resize',updateScrollIndicatorsVisibility);
 
 /* ===== التشغيل ===== */
 applyTheme();
