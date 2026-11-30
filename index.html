@@ -506,6 +506,7 @@ table.cmp th{background:var(--prod)}
     <button class="sub-link highlight" data-act="dealsOnly">🔥 عروض اليوم</button>
     <button class="sub-link" data-act="scroll" data-t="bundleSection">🎁 باقات التوفير</button>
     <div id="subColleges" style="display:flex;gap:4px"></div>
+    <button type="button" class="sub-link highlight" data-act="go" data-v="services">  الخدمات والمشاريع</button>
   </nav>
 </header>
 
@@ -639,7 +640,27 @@ table.cmp th{background:var(--prod)}
       <div class="amz-shelf" style="margin-bottom:16px" id="ordersSearchBox"></div>
       <div id="ordersList"></div>
     </section>
+<!-- SERVICES & PROJECTS VIEW -->
+    <section class="view" id="servicesView">
+      <div class="page-head">
+        <button type="button" class="back-btn" data-act="go" data-v="home" aria-label="رجوع">→</button>
+        <div>
+          <h1 style="margin:0;font-size:22px">الخدمات وتنفيذ المشاريع</h1>
+          <small class="muted">تصفح الخدمات المتاحة أو اطلب تنفيذ مشروعك الخاص مع وصف وصورة مرفقة</small>
+        </div>
+        <button type="button" class="primary-btn" style="margin-inline-start:auto" data-act="openServiceRequestModal">
+          ＋ طلب خدمة / مشروع خاص
+        </button>
+      </div>
 
+      <div class="amz-shelf">
+        <div class="shelf-head">
+          <h2>الخدمات المتاحة</h2>
+          <span class="muted">اختر خدمة للطلب أو أرسل طلبًا مخصصًا</span>
+        </div>
+        <div class="product-grid" id="servicesGrid"></div>
+      </div>
+    </section>
     <!-- ================= ADMIN DASHBOARD VIEW ================= -->
     <section class="view" id="adminView">
       <div class="admin-header">
@@ -1150,7 +1171,251 @@ function saveStoreData(notifyCloud = true){
   refreshAllUI();
   syncStoreMetaToCloud(notifyCloud);
 }
+/* ================= نظام الخدمات وتنفيذ المشاريع ================= */
+let servicesList = (typeof load === 'function')
+  ? load('g4_services', [
+      {
+        id: 'srv_projects',
+        title: 'تنفيذ مشاريع التخرج والمشاريع البرمجية والهندسية',
+        priceFrom: 500,
+        img: '',
+        emoji: '💻',
+        desc: 'تنفيذ وتسليم المشاريع مع شرح كامل وتوثيق ودعم فني حتى التسليم.'
+      }
+    ])
+  : [];
 
+let serviceRequests = (typeof load === 'function')
+  ? load('g4_service_requests', [])
+  : [];
+
+let tempAdminServiceImg = '';
+let tempServiceRequestImg = '';
+
+function persistServicesData() {
+  if (typeof save === 'function') {
+    save('g4_services', servicesList);
+    save('g4_service_requests', serviceRequests);
+  }
+  if (typeof saveStoreData === 'function') {
+    try { saveStoreData(false); } catch (_) {}
+  }
+}
+
+function getServiceWhatsAppUrl(req) {
+  let phone = String(req?.phone || '').replace(/[^\d]/g, '');
+  if (phone.startsWith('01') && phone.length === 11) {
+    phone = '2' + phone;
+  }
+  const msg = `مرحبًا يا ${req?.name || ''}، تم استلام طلبك الخاص بـ (${req?.serviceName || 'الخدمة'}) ونتواصل معك الآن لمناقشة التفاصيل.`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+}
+
+function renderServicesGrid() {
+  const grid = document.querySelector('#servicesGrid');
+  if (!grid) return;
+
+  if (!Array.isArray(servicesList) || !servicesList.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <span>🛠️</span>
+        <p>لا توجد خدمات مضافة حاليًا، يمكنك إرسال طلب مشروع مخصص مباشرة.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = servicesList.map(srv => `
+    <div class="product-card">
+      <div class="product-image">
+        ${srv.img
+          ? `<img src="${esc(srv.img)}" alt="${esc(srv.title)}" onerror="this.onerror=null;this.style.display='none';">`
+          : `<div class="product-emoji">${esc(srv.emoji || '🛠️')}</div>`
+        }
+      </div>
+      <div class="product-info">
+        <h3>${esc(srv.title)}</h3>
+        <div class="product-meta">${esc(srv.desc || '')}</div>
+        ${srv.priceFrom
+          ? `<div class="amz-price"><span class="cur">يبدأ من</span><span class="main">${esc(srv.priceFrom)}</span><span class="cur">${esc((typeof CONFIG !== 'undefined' && CONFIG.CURRENCY) || 'ج.م')}</span></div>`
+          : ''
+        }
+        <div class="product-bottom">
+          <button type="button" class="add-btn" data-act="openServiceRequestModal" data-service="${esc(srv.title)}">
+            📩 طلب الخدمة
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAdminServiceModal(serviceId = null) {
+  const srv = serviceId ? (servicesList.find(s => String(s.id) === String(serviceId)) || {}) : {};
+  tempAdminServiceImg = srv.img || '';
+
+  const modalContent = document.querySelector('#modalContent');
+  const modalBack = document.querySelector('#modalBack');
+  if (!modalContent || !modalBack) return;
+
+  modalContent.innerHTML = `
+    <h2>${serviceId ? 'تعديل خدمة' : 'إضافة خدمة جديدة'}</h2>
+    <form id="adminServiceForm" data-edit-id="${serviceId ? esc(serviceId) : ''}">
+      <div class="form-grid">
+        <label class="full-field">اسم الخدمة أو المشروع
+          <input name="title" value="${esc(srv.title || '')}" required placeholder="مثال: تنفيذ مشروع ويب / تصميم هوية / بحث علمي">
+        </label>
+        <label>السعر المبدئي (اختياري)
+          <input name="priceFrom" type="number" min="0" value="${esc(srv.priceFrom || '')}" placeholder="مثال: 500">
+        </label>
+        <label>أيقونة / إيموجي (في حال عدم وجود صورة)
+          <input name="emoji" value="${esc(srv.emoji || '🛠️')}" placeholder="🛠️">
+        </label>
+        <label class="full-field">وصف الخدمة وتفاصيلها
+          <textarea name="desc" rows="3" required placeholder="اكتب تفاصيل الخدمة وما يقدمه المشروع للعميل...">${esc(srv.desc || '')}</textarea>
+        </label>
+        <div class="full-field">
+          <label>صورة الخدمة (رفع من الجهاز أو رابط)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              📷 اختر صورة
+              <input type="file" id="adminServiceFileInput" accept="image/*" style="display:none">
+            </label>
+            <input name="imgUrl" id="adminServiceImgUrl" value="${esc(srv.img || '')}" placeholder="أو ضع رابط صورة مباشر" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card);color:var(--ink)">
+          </div>
+          <div id="adminServiceImgPreview" style="margin-top:8px">
+            ${tempAdminServiceImg ? `<img src="${esc(tempAdminServiceImg)}" style="max-height:110px;border-radius:8px;border:1px solid var(--line)" alt="">` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">${serviceId ? 'حفظ التعديلات' : 'إضافة الخدمة'}</button>
+      </div>
+    </form>`;
+
+  modalBack.classList.remove('hidden');
+
+  const fileInput = document.querySelector('#adminServiceFileInput');
+  if (fileInput) {
+    fileInput.addEventListener('change', async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      if (typeof toast === 'function') toast('⏳ جاري تجهيز الصورة...');
+      try {
+        const compressed = (typeof compressUploadedImage === 'function')
+          ? await compressUploadedImage(file, 650, 0.65)
+          : await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+        if (compressed) {
+          tempAdminServiceImg = compressed;
+          const urlInput = document.querySelector('#adminServiceImgUrl');
+          if (urlInput) urlInput.value = compressed;
+          const prev = document.querySelector('#adminServiceImgPreview');
+          if (prev) prev.innerHTML = `<img src="${compressed}" style="max-height:110px;border-radius:8px;border:1px solid var(--line)" alt="">`;
+          if (typeof toast === 'function') toast('✓ تم تجهيز الصورة');
+        }
+      } catch (_) {
+        if (typeof toast === 'function') toast('تعذر قراءة الصورة');
+      }
+      ev.target.value = '';
+    });
+  }
+}
+
+function openServiceRequestModal(defaultServiceTitle = '') {
+  tempServiceRequestImg = '';
+  const u = (typeof S !== 'undefined' && S.currentUser) ? S.currentUser : {};
+  const modalContent = document.querySelector('#modalContent');
+  const modalBack = document.querySelector('#modalBack');
+  if (!modalContent || !modalBack) return;
+
+  modalContent.innerHTML = `
+    <h2>طلب خدمة / تنفيذ مشروع</h2>
+    <form id="serviceRequestForm">
+      <div class="form-grid">
+        <label>الاسم بالكامل
+          <input name="name" value="${esc(u.name || '')}" required placeholder="اكتب اسمك">
+        </label>
+        <label>رقم الهاتف / واتساب
+          <input name="phone" value="${esc(u.phone || '')}" required placeholder="01xxxxxxxxx">
+        </label>
+        <label class="full-field">العنوان
+          <input name="address" value="${esc(u.address || '')}" required placeholder="المحافظة / المدينة / العنوان بالتفصيل">
+        </label>
+        <label class="full-field">اسم المشروع أو الخدمة المطلوبة
+          <input name="serviceName" value="${esc(defaultServiceTitle || '')}" required placeholder="مثال: تنفيذ مشروع / تصميم / بحث / خدمة محددة">
+        </label>
+        <label class="full-field">وصف وتفاصيل الخدمة المطلوبة
+          <textarea name="details" rows="4" required placeholder="اشرح وصف الخدمة أو المشروع بالتفصيل، المطلوب تنفيذه، والموعد المناسب..."></textarea>
+        </label>
+        <div class="full-field">
+          <label>إرفاق صورة توضيحية مع الوصف (اختياري)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              📷 إرفاق صورة
+              <input type="file" id="serviceReqImgInput" accept="image/*" style="display:none">
+            </label>
+            <span id="serviceReqImgName" class="muted">لم يتم إرفاق صورة</span>
+            <button type="button" class="ghost-btn hidden" id="removeServiceReqImgBtn" style="padding:5px 10px;font-size:11px">إزالة الصورة</button>
+          </div>
+          <div id="serviceReqImgPreview" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">🚀 إرسال الطلب</button>
+      </div>
+    </form>`;
+
+  modalBack.classList.remove('hidden');
+
+  const fileInput = document.querySelector('#serviceReqImgInput');
+  const removeBtn = document.querySelector('#removeServiceReqImgBtn');
+  const nameLabel = document.querySelector('#serviceReqImgName');
+  const previewBox = document.querySelector('#serviceReqImgPreview');
+
+  if (fileInput) {
+    fileInput.addEventListener('change', async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      if (typeof toast === 'function') toast('⏳ جاري تجهيز الصورة...');
+      try {
+        const compressed = (typeof compressUploadedImage === 'function')
+          ? await compressUploadedImage(file, 650, 0.65)
+          : await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+        tempServiceRequestImg = compressed || '';
+        if (nameLabel) nameLabel.textContent = file.name;
+        if (removeBtn && tempServiceRequestImg) removeBtn.classList.remove('hidden');
+        if (previewBox && tempServiceRequestImg) {
+          previewBox.innerHTML = `<img src="${tempServiceRequestImg}" style="max-height:130px;border-radius:8px;border:1px solid var(--line)" alt="صورة الخدمة المرفقة">`;
+        }
+        if (typeof toast === 'function') toast('✓ تم إرفاق الصورة مع الوصف');
+      } catch (_) {
+        if (typeof toast === 'function') toast('تعذر قراءة الصورة');
+      }
+      ev.target.value = '';
+    });
+  }
+
+  if (removeBtn) {
+    removeBtn.addEventListener('click', () => {
+      tempServiceRequestImg = '';
+      if (nameLabel) nameLabel.textContent = 'لم يتم إرفاق صورة';
+      if (previewBox) previewBox.innerHTML = '';
+      removeBtn.classList.add('hidden');
+      if (typeof toast === 'function') toast('تمت إزالة الصورة المرفقة');
+    });
+  }
+}
 /* ===== الحالة ===== */
 const S={
  cart:load('g3_cart',[]),wish:load('g3_wish',[]),orders:load('g3_orders',[]),
@@ -1568,8 +1833,8 @@ function applyCoupon(){
 
 /* ===== التنقل ===== */
 const views=['home','catalog','wishlist','cart','checkout','success','orders','admin'];
-function showView(name){
- if(!views.includes(name))name='home';
+ function showView(name){
+ if(name!=='services' && !views.includes(name))name='home';
  if(name==='checkout'&&!isLoggedIn()){
   requireLoginForCheckout();
   if(location.hash==='#checkout') history.replaceState(null,'','#cart');
@@ -1580,11 +1845,14 @@ function showView(name){
   if(location.hash==='#admin') history.replaceState(null,'','#home');
   return;
  }
- $$('.view').forEach(v=>v.classList.remove('active'));$(`#${name}View`).classList.add('active');
+ $$('.view').forEach(v=>v.classList.remove('active'));
+ const targetView=$(`#${name}View`);
+ if(targetView) targetView.classList.add('active');
  $$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.v===name||(name==='checkout'&&b.dataset.v==='cart')));
  if(name==='cart')renderCart();
  if(name==='wishlist')renderWish();
  if(name==='orders')renderOrders();
+ if(name==='services' && typeof renderServicesGrid==='function')renderServicesGrid();
  if(name==='checkout')prepCheckout();
  if(name==='catalog'){renderFilters();renderProducts()}
  if(name==='admin')renderAdmin();
@@ -1974,7 +2242,7 @@ function printOrderInvoice(orderId){
 /* ================= لوحة الإدارة ================= */
 function maskPass(p){return p?String(p).replace(/./g,'•'):'';}
 
-function renderAdmin(){
+ function renderAdmin(){
   if(!S.adminSession) return;
   updateAdminOrderBadge();
   const isSuper = S.adminSession.type === 'super';
@@ -1996,6 +2264,11 @@ function renderAdmin(){
   if (!isSuper) {
     if (S.adminTab !== 'orders' && S.adminTab !== 'products') S.adminTab = 'orders';
     S.adminCollegeFilter = sessionColId;
+  }
+
+  const tabsWrap = document.querySelector('.admin-tabs') || document.querySelector('#adminTabs');
+  if (tabsWrap && !tabsWrap.querySelector('[data-tab="services"]')) {
+    tabsWrap.insertAdjacentHTML('beforeend', `<button type="button" class="admin-tab" data-tab="services">🛠️ الخدمات والمشاريع</button>`);
   }
 
   const scopedOrders = getScopedOrders();
@@ -2116,7 +2389,134 @@ function renderAdmin(){
       renderAdmin();
     });
   }
+if(S.adminTab==='services'){
+    box.innerHTML=`
+      <div class="admin-panel" style="margin-bottom:18px">
+        <div class="admin-bar">
+          <div>
+            <h3 style="margin:0">🛠️ إدارة الخدمات المتاحة (${servicesList.length})</h3>
+            <small class="muted">إضافة وتعديل وحذف الخدمات المعروضة في صفحة الخدمات والمشاريع</small>
+          </div>
+          <button type="button" class="primary-btn" data-act="openAddServiceModal">＋ إضافة خدمة جديدة</button>
+        </div>
 
+        ${!servicesList.length ? '<div class="empty-state"><span>🛠️</span><h3>لا توجد خدمات مضافة حاليًا</h3><p>اضغط على «إضافة خدمة جديدة» لبدء إضافة خدماتك.</p></div>' : `
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الخدمة</th>
+                <th>الوصف</th>
+                <th>يبدأ من</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${servicesList.map(s => `
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                      ${s.img
+                        ? `<img src="${esc(s.img)}" alt="${esc(s.title)}" style="width:46px;height:46px;object-fit:cover;border-radius:8px">`
+                        : `<span style="font-size:24px">${esc(s.emoji || '🛠️')}</span>`
+                      }
+                      <b>${esc(s.title)}</b>
+                    </div>
+                  </td>
+                  <td><small class="muted">${esc(s.desc || '')}</small></td>
+                  <td><b>${money(s.priceFrom || 0)}</b></td>
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <button type="button" class="ghost-btn" style="padding:6px 10px;font-size:12px" data-act="openEditServiceModal" data-id="${esc(s.id)}">تعديل</button>
+                      <button type="button" class="danger-btn" data-act="deleteServiceItem" data-id="${esc(s.id)}">حذف</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`}
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-bar">
+          <div>
+            <h3 style="margin:0">📩 طلبات الخدمات والمشاريع الواردة (${serviceRequests.length})</h3>
+            <small class="muted">مراجعة تفاصيل طلبات العملاء والصور المرفقة والتواصل المباشر عبر واتساب</small>
+          </div>
+        </div>
+
+        ${!serviceRequests.length ? '<div class="empty-state"><span>📩</span><h3>لا توجد طلبات خدمات أو مشاريع حتى الآن</h3><p>عند إرسال أي طلب من صفحة الخدمات سيظهر هنا فورًا.</p></div>' : `
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>رقم الطلب والتاريخ</th>
+                <th>بيانات العميل</th>
+                <th>الخدمة المطلوبة</th>
+                <th>الوصف والتفاصيل</th>
+                <th>الصورة المرفقة</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${serviceRequests.map(r => {
+                const rawPhone = (r.phone || '').replace(/\D/g, '');
+                const cleanPhone = rawPhone.startsWith('0') ? '20' + rawPhone.slice(1) : (rawPhone.startsWith('20') ? rawPhone : '20' + rawPhone);
+                const waMsg = encodeURIComponent(`مرحبًا ${r.name || ''}، بخصوص طلب الخدمة/المشروع (${r.serviceName || ''}) رقم ${r.id}، تم استلام طلبك وجاري المتابعة معك.`);
+                return `
+                  <tr>
+                    <td>
+                      <b>${esc(r.id)}</b><br>
+                      <small class="muted">${r.date ? new Date(r.date).toLocaleString('ar-EG') : ''}</small>
+                    </td>
+                    <td>
+                      <b>${esc(r.name || '')}</b><br>
+                      <small class="muted">${esc(r.phone || '')}</small>
+                      ${r.address ? `<br><small class="muted">${esc(r.address)}</small>` : ''}
+                    </td>
+                    <td><b>${esc(r.serviceName || '')}</b></td>
+                    <td style="max-width:260px"><small>${esc(r.details || '')}</small></td>
+                    <td>
+                      ${r.img
+                        ? `<a href="${esc(r.img)}" target="_blank" rel="noopener" title="فتح الصورة بالحجم الكامل">
+                             <img src="${esc(r.img)}" alt="مرفق ${esc(r.id)}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
+                           </a>`
+                        : `<span class="muted">لا توجد صورة</span>`
+                      }
+                    </td>
+                    <td>
+                      <select class="admin-input" data-service-req-status="${esc(r.id)}" style="height:34px">
+                        ${['جديد','قيد المراجعة','جاري التنفيذ','مكتمل','ملغي'].map(st =>
+                          `<option value="${st}" ${r.status===st?'selected':''}>${st}</option>`
+                        ).join('')}
+                      </select>
+                    </td>
+                    <td>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <a class="wa-btn" href="https://wa.me/${cleanPhone}?text=${waMsg}" target="_blank" rel="noopener">💬 واتساب</a>
+                        <button type="button" class="danger-btn" data-act="deleteServiceReq" data-id="${esc(r.id)}">حذف</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`}
+      </div>`;
+
+    box.querySelectorAll('[data-service-req-status]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const reqId = sel.dataset.serviceReqStatus;
+        serviceRequests = serviceRequests.map(item => String(item.id) === String(reqId) ? {...item, status: sel.value} : item);
+        persistServicesData();
+        toast('تم تحديث حالة طلب الخدمة ✓');
+      });
+    });
+  }
+    
   else if(S.adminTab==='products'){
     const canEditProducts = isSuper || sessionPerm === 'full';
     const q=norm(S.adminSearch);
@@ -2805,7 +3205,32 @@ document.addEventListener('click',async e=>{
   case 'bundle':{const b=bundles.find(x=>x.id===el.dataset.id);b.items.forEach(i=>{if(byId(i)&&byId(i).stock>0&&!S.cart.some(c=>c.id===i))S.cart.push({id:i,qty:1})});if(!S.bundles.includes(b.id))S.bundles.push(b.id);persist();refreshCartUI();toast(`تمت إضافة ${b.name} مع الخصم`);openDrawer();break}
   case 'gal':$('.amz-pdp .product-image img')?.setAttribute('src',el.dataset.u);$$('.gallery button').forEach(b=>b.classList.toggle('on',b===el));break;
   case 'star':reviewStars=+el.dataset.n;$$('.star-input button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=reviewStars));break;
-
+case 'openServiceRequestModal':
+   openServiceRequestModal(el.dataset.service || '');
+   break;
+  case 'openAddServiceModal':
+   openAdminServiceModal(null);
+   break;
+  case 'openEditServiceModal':
+   openAdminServiceModal(el.dataset.id);
+   break;
+  case 'deleteServiceItem':{
+   if(!confirm('هل تريد حذف هذه الخدمة؟'))break;
+   servicesList = servicesList.filter(s => String(s.id) !== String(el.dataset.id));
+   persistServicesData();
+   renderServicesGrid();
+   if(S.adminTab === 'services' && typeof renderAdmin === 'function')renderAdmin();
+   toast('تم حذف الخدمة ✓');
+   break;
+  }
+     case 'deleteServiceReq':{
+   if(!confirm('هل تريد حذف طلب الخدمة هذا؟'))break;
+   serviceRequests = serviceRequests.filter(r => String(r.id) !== String(el.dataset.id));
+   persistServicesData();
+   if(S.adminTab === 'services' && typeof renderAdmin === 'function')renderAdmin();
+   toast('تم حذف طلب الخدمة ✓');
+   break;
+  }
   /* أحداث لوحة الإدارة */
   case 'adminTab':S.adminTab=el.dataset.tab;renderAdmin();break;
   case 'adminJumpLowStock':S.adminTab='products';S.adminLowStockOnly=true;renderAdmin();break;
@@ -2935,6 +3360,68 @@ document.addEventListener('keydown',e=>{
 
 document.addEventListener('submit',async e=>{
  if(e.target.id==='checkoutForm')await submitOrder(e);
+  if(e.target.id==='adminServiceForm'){
+  e.preventDefault();
+  const f=e.target;
+  const d=Object.fromEntries(new FormData(f));
+  const editId=f.dataset.editId;
+  const finalImg=(d.imgUrl || tempAdminServiceImg || '').trim();
+  const itemData={
+    id: editId || ('srv_' + Date.now()),
+    title: (d.title || '').trim(),
+    priceFrom: Number(d.priceFrom) || 0,
+    emoji: (d.emoji || '🛠️').trim(),
+    desc: (d.desc || '').trim(),
+    img: finalImg
+  };
+  if(editId){
+    servicesList = servicesList.map(s => String(s.id) === String(editId) ? itemData : s);
+  }else{
+    servicesList.unshift(itemData);
+  }
+  tempAdminServiceImg = '';
+  persistServicesData();
+  renderServicesGrid();
+  if(S.adminTab === 'services' && typeof renderAdmin === 'function') renderAdmin();
+  closeModal();
+  toast(editId ? 'تم تحديث الخدمة ✓' : 'تمت إضافة الخدمة بنجاح ✓');
+  return;
+ }
+
+ if(e.target.id==='serviceRequestForm'){
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const reqItem={
+    id: 'SRV-' + Date.now().toString().slice(-6),
+    date: new Date().toISOString(),
+    name: (d.name || '').trim(),
+    phone: (d.phone || '').trim().replace(/\s+/g,''),
+    address: (d.address || '').trim(),
+    serviceName: (d.serviceName || '').trim(),
+    details: (d.details || '').trim(),
+    img: tempServiceRequestImg || '',
+    status: 'جديد'
+  };
+  serviceRequests.unshift(reqItem);
+  persistServicesData();
+  tempServiceRequestImg = '';
+  closeModal();
+  const mc=document.querySelector('#modalContent'), mb=document.querySelector('#modalBack');
+  if(mc && mb){
+    mc.innerHTML=`
+      <div style="text-align:center;padding:18px 8px">
+        <div class="success-icon">✓</div>
+        <h2 style="margin:10px 0 8px">تم استلام طلبك بنجاح</h2>
+        <p style="font-size:15px;font-weight:700;color:var(--ink)">تم استلام طلبك وسوف يتم التواصل معك.</p>
+        <p class="muted">رقم الطلب: <b>${esc(reqItem.id)}</b> — الخدمة: <b>${esc(reqItem.serviceName)}</b></p>
+        <div class="btn-row" style="margin-top:20px">
+          <button type="button" class="primary-btn" data-act="closeModal">حسنًا</button>
+        </div>
+      </div>`;
+    mb.classList.remove('hidden');
+  }
+  return;
+ }
  if(e.target.id==='studentRegisterForm'){
   e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
   const phone=d.phone.replace(/\s/g,'');
