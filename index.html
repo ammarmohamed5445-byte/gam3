@@ -1331,6 +1331,17 @@ document.addEventListener('error', (e) => {
     }
   }
 }, true);
+
+if (typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
+  firebase.auth().signInAnonymously().catch((err) => {
+    console.warn('Anonymous auth warning:', err);
+  });
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user && typeof syncServicesFromCloud === 'function') {
+      syncServicesFromCloud();
+    }
+  });
+}
   
 function getServiceWhatsAppUrl(req) {
   let phone = String(req?.phone || '').replace(/[^\d]/g, '');
