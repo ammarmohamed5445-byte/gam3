@@ -506,7 +506,7 @@ table.cmp th{background:var(--prod)}
     <button class="sub-link highlight" data-act="dealsOnly">🔥 عروض اليوم</button>
     <button class="sub-link" data-act="scroll" data-t="bundleSection">🎁 باقات التوفير</button>
     <div id="subColleges" style="display:flex;gap:4px"></div>
-    <button type="button" class="sub-link highlight" data-act="go" data-v="services">  الخدمات والمشاريع</button>
+    <button type="button" class="sub-link highlight" data-act="go" data-v="services">🛠️ الخدمات والمشاريع</button>
   </nav>
 </header>
 
@@ -640,7 +640,8 @@ table.cmp th{background:var(--prod)}
       <div class="amz-shelf" style="margin-bottom:16px" id="ordersSearchBox"></div>
       <div id="ordersList"></div>
     </section>
-<!-- SERVICES & PROJECTS VIEW -->
+
+    <!-- SERVICES & PROJECTS VIEW -->
     <section class="view" id="servicesView">
       <div class="page-head">
         <button type="button" class="back-btn" data-act="go" data-v="home" aria-label="رجوع">→</button>
@@ -661,6 +662,7 @@ table.cmp th{background:var(--prod)}
         <div class="product-grid" id="servicesGrid"></div>
       </div>
     </section>
+
     <!-- ================= ADMIN DASHBOARD VIEW ================= -->
     <section class="view" id="adminView">
       <div class="admin-header">
@@ -720,12 +722,12 @@ table.cmp th{background:var(--prod)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-  
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  (function patchBrokenImgTextContentHandlers() {
+/* ================= حماية معالجات أخطاء الصور ================= */
+(function patchBrokenImgTextContentHandlers() {
   function sanitizeImgElement(img) {
     if (!img || img.tagName !== 'IMG') return;
     const rawOnerror = img.getAttribute('onerror');
@@ -779,8 +781,6 @@ import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc
   }
 })();
 
-
-  
 /* ================= تهيئة المزامنة السحابية الحية ================= */
 let db = null, auth = null, cloudUser = null, cloudReady = false;
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
@@ -839,6 +839,7 @@ async function initCloudSync() {
 
     cloudReady = true;
     subscribeToCloudStore();
+    window.syncServicesFromCloud();
     console.log('🚀 Cloud sync ready. Firestore live listeners active.');
   } catch (err) {
     console.error('❌ Cloud sync failed, running in local-only mode:', err);
@@ -908,26 +909,114 @@ function subscribeToCloudStore() {
     save('g4_users', users);
     if ($('#adminView').classList.contains('active') && S.adminSession && S.adminTab === 'users') renderAdmin();
   }, (err) => console.error('Users sync error:', err));
+
   const productsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
-onSnapshot(productsColRef, (snapshot) => {
-  const incomingProducts = [];
-  snapshot.forEach(d => incomingProducts.push(d.data()));
-  if (incomingProducts.length) {
-    incomingProducts.sort((a, b) => (b.id || 0) - (a.id || 0));
-    products = incomingProducts;
-    save('g4_products', products);
-    refreshAllUI();
-    if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
-  }
-}, (err) => console.error('Products sync error:', err));
-  
+  onSnapshot(productsColRef, (snapshot) => {
+    const incomingProducts = [];
+    snapshot.forEach(d => incomingProducts.push(d.data()));
+    if (incomingProducts.length) {
+      incomingProducts.sort((a, b) => (b.id || 0) - (a.id || 0));
+      products = incomingProducts;
+      save('g4_products', products);
+      refreshAllUI();
+      if ($('#adminView').classList.contains('active') && S.adminSession) renderAdmin();
+    }
+  }, (err) => console.error('Products sync error:', err));
 }
+
+/* ================= المزامنة السحابية الحية للخدمات وطلبات المشاريع ================= */
+let servicesCloudUnsub = null;
+let isApplyingCloudServices = false;
+
+window.syncServicesFromCloud = function syncServicesFromCloud() {
+  if (!cloudReady || !cloudUser || !db) return;
+
+  const srvDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'services_module', 'main');
+  if (typeof servicesCloudUnsub === 'function') {
+    try { servicesCloudUnsub(); } catch (_) {}
+  }
+
+  servicesCloudUnsub = onSnapshot(
+    srvDocRef,
+    (snap) => {
+      if (!snap.exists()) {
+        // دفع البيانات المحلية المبدئية للسحابة أول مرة لو المستند غير موجود
+        window.persistServicesData(false);
+        return;
+      }
+      const data = snap.data() || {};
+      isApplyingCloudServices = true;
+
+      try {
+        if (Array.isArray(data.servicesList)) {
+          servicesList = data.servicesList;
+          save('g4_services', servicesList);
+          renderServicesGrid();
+        }
+
+        if (Array.isArray(data.serviceRequests)) {
+          const prevLen = serviceRequests.length;
+          serviceRequests = data.serviceRequests;
+          save('g4_service_requests', serviceRequests);
+          if (serviceRequests.length > prevLen && S.adminSession) {
+            playOrderAlertBeep();
+            toast('🔔 وصل طلب خدمة / مشروع جديد!');
+          }
+        }
+
+        if ($('#adminView').classList.contains('active') && S.adminSession && S.adminTab === 'services') {
+          renderAdmin();
+        }
+      } finally {
+        isApplyingCloudServices = false;
+      }
+    },
+    (err) => {
+      console.error('Services onSnapshot error:', err);
+    }
+  );
+};
+
+window.persistServicesData = async function persistServicesData(notifyUser = true) {
+  save('g4_services', servicesList);
+  save('g4_service_requests', serviceRequests);
+
+  if (isApplyingCloudServices) return;
+
+  if (!cloudReady || !cloudUser || !db) {
+    if (notifyUser) toast('⚠️ جاري الاتصال بالسحابة، حاول بعد ثانية');
+    return;
+  }
+
+  const payload = {
+    servicesList: Array.isArray(servicesList) ? servicesList : [],
+    serviceRequests: Array.isArray(serviceRequests) ? serviceRequests : [],
+    updatedAt: Date.now()
+  };
+
+  try {
+    const bytes = estimatePayloadBytes(payload);
+    if (bytes > FIRESTORE_DOC_MAX_BYTES - 50000) {
+      if (notifyUser) {
+        toast('⚠️ حجم البيانات/الصور كبير جداً؛ استخدم رابط صورة أو صورة أصغر');
+      }
+      return;
+    }
+
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'services_module', 'main'), payload, { merge: true });
+  } catch (err) {
+    console.error('persistServicesData error:', err);
+    if (notifyUser) {
+      toast('⚠️ تعذر الحفظ على السحابة (تحقق من الاتصال وصلاحيات Firestore)');
+    }
+  }
+};
 
 function estimatePayloadBytes(obj) {
   return new TextEncoder().encode(JSON.stringify(obj)).length;
 }
 
- async function syncStoreMetaToCloud(notifyUser = true) {
+async function syncStoreMetaToCloud(notifyUser = true) {
   if (!cloudReady || !cloudUser || !db) return false;
   const payload = {
     config: CONFIG,
@@ -961,7 +1050,8 @@ function estimatePayloadBytes(obj) {
     return false;
   }
 }
-  async function pushProductToCloud(product, notifyUser = true) {
+
+async function pushProductToCloud(product, notifyUser = true) {
   if (!cloudReady || !cloudUser || !db || !product) return false;
   const bytes = estimatePayloadBytes(product);
   if (bytes > FIRESTORE_DOC_MAX_BYTES) {
@@ -986,7 +1076,6 @@ async function deleteProductFromCloud(productId) {
     console.error('Failed to delete product:', err);
   }
 }
-
 
 async function pushOrderToCloud(order) {
   if (!cloudReady || !cloudUser || !db) return;
@@ -1228,178 +1317,24 @@ function saveStoreData(notifyCloud = true){
   refreshAllUI();
   syncStoreMetaToCloud(notifyCloud);
 }
-/* ================= نظام الخدمات وتنفيذ المشاريع ================= */
-let servicesList = (typeof load === 'function')
-  ? load('g4_services', [
-      {
-        id: 'srv_projects',
-        title: 'تنفيذ مشاريع التخرج والمشاريع البرمجية والهندسية',
-        priceFrom: 500,
-        img: '',
-        emoji: '💻',
-        desc: 'تنفيذ وتسليم المشاريع مع شرح كامل وتوثيق ودعم فني حتى التسليم.'
-      }
-    ])
-  : [];
 
-let serviceRequests = (typeof load === 'function')
-  ? load('g4_service_requests', [])
-  : [];
+/* ================= نظام الخدمات وتنفيذ المشاريع ================= */
+let servicesList = load('g4_services', [
+  {
+    id: 'srv_projects',
+    title: 'تنفيذ مشاريع التخرج والمشاريع البرمجية والهندسية',
+    priceFrom: 500,
+    img: '',
+    emoji: '💻',
+    desc: 'تنفيذ وتسليم المشاريع مع شرح كامل وتوثيق ودعم فني حتى التسليم.'
+  }
+]);
+
+let serviceRequests = load('g4_service_requests', []);
 
 let tempAdminServiceImg = '';
 let tempServiceRequestImg = '';
- function getServicesFirestoreDoc() {
-  try {
-    if (typeof db !== 'undefined' && db && typeof db.collection === 'function') {
-      return db.collection('store_config').doc('services_module');
-    }
-    if (typeof window !== 'undefined' && window.db && typeof window.db.collection === 'function') {
-      return window.db.collection('store_config').doc('services_module');
-    }
-    if (typeof firebase !== 'undefined' && typeof firebase.firestore === 'function') {
-      if (!firebase.apps || !firebase.apps.length) return null;
-      return firebase.firestore().collection('store_config').doc('services_module');
-    }
-  } catch (_) {}
-  return null;
-}
 
-let servicesSyncRetryTimer = null;
-let servicesUnsubscribe = null;
-
-async function persistServicesData() {
-  if (typeof save === 'function') {
-    try {
-      save('g4_services', servicesList);
-      save('g4_service_requests', serviceRequests);
-    } catch (_) {}
-  }
-
-  const docRef = getServicesFirestoreDoc();
-  if (!docRef) {
-    if (typeof toast === 'function') toast('⚠️ قاعدة البيانات السحابية لم تجهز بعد');
-    return;
-  }
-
-  const payload = {
-    servicesList: Array.isArray(servicesList) ? servicesList : [],
-    serviceRequests: Array.isArray(serviceRequests) ? serviceRequests : [],
-    updatedAt: Date.now()
-  };
-
-  try {
-    const approxBytes = new Blob([JSON.stringify(payload)]).size;
-    if (approxBytes > 900000) {
-      if (typeof toast === 'function') {
-        toast('⚠️ حجم البيانات/الصور كبير جدًا على Firestore؛ استخدم رابط صورة أو صورة أصغر');
-      }
-      return;
-    }
-
-    await docRef.set(payload, { merge: true });
-  } catch (err) {
-    console.warn('Firestore services sync error:', err);
-    if (typeof toast === 'function') {
-      toast('⚠️ تعذر الحفظ على Firestore (راجع الصلاحيات أو حجم البيانات)');
-    }
-  }
-}
-
-function syncServicesFromCloud() {
-  const docRef = getServicesFirestoreDoc();
-  if (!docRef) {
-    if (!servicesSyncRetryTimer) {
-      let attempts = 0;
-      servicesSyncRetryTimer = setInterval(() => {
-        attempts++;
-        const retryDoc = getServicesFirestoreDoc();
-        if (retryDoc || attempts >= 20) {
-          clearInterval(servicesSyncRetryTimer);
-          servicesSyncRetryTimer = null;
-          if (retryDoc) syncServicesFromCloud();
-        }
-      }, 500);
-    }
-    return;
-  }
-
-  if (servicesSyncRetryTimer) {
-    clearInterval(servicesSyncRetryTimer);
-    servicesSyncRetryTimer = null;
-  }
-
-  if (typeof servicesUnsubscribe === 'function') {
-    try { servicesUnsubscribe(); } catch (_) {}
-  }
-
-  servicesUnsubscribe = docRef.onSnapshot((snap) => {
-    if (!snap || !snap.exists) return;
-    const data = snap.data() || {};
-
-    if (Array.isArray(data.servicesList)) {
-      servicesList = data.servicesList;
-      if (typeof save === 'function') {
-        try { save('g4_services', servicesList); } catch (_) {}
-      }
-      if (typeof renderServicesGrid === 'function') {
-        renderServicesGrid();
-      }
-    }
-
-    if (Array.isArray(data.serviceRequests)) {
-      serviceRequests = data.serviceRequests;
-      if (typeof save === 'function') {
-        try { save('g4_service_requests', serviceRequests); } catch (_) {}
-      }
-    }
-
-    if (typeof S !== 'undefined' && S.adminSession && S.adminTab === 'services' && typeof renderAdmin === 'function') {
-      renderAdmin();
-    }
-  }, (err) => {
-    console.warn('Firestore services listener error:', err);
-    if (typeof toast === 'function') {
-      toast('⚠️ خطأ في استقبال تحديثات الخدمات من السحاب');
-    }
-  });
-}
-
-if (typeof syncServicesFromCloud === 'function') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(syncServicesFromCloud, 300));
-  } else {
-    setTimeout(syncServicesFromCloud, 300);
-  }
-}
-
-document.addEventListener('error', (e) => {
-  const target = e.target;
-  if (target && target.tagName === 'IMG') {
-    if (typeof target.onerror === 'function') {
-      const originalHandler = target.onerror;
-      target.onerror = null;
-      try {
-        originalHandler.call(target, e);
-      } catch (err) {
-        console.warn('Safe img error caught:', err, target);
-      }
-    } else {
-      target.style.display = 'none';
-    }
-  }
-}, true);
-
-if (typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
-  firebase.auth().signInAnonymously().catch((err) => {
-    console.warn('Anonymous auth warning:', err);
-  });
-  firebase.auth().onAuthStateChanged((user) => {
-    if (user && typeof syncServicesFromCloud === 'function') {
-      syncServicesFromCloud();
-    }
-  });
-}
-  
 function getServiceWhatsAppUrl(req) {
   let phone = String(req?.phone || '').replace(/[^\d]/g, '');
   if (phone.startsWith('01') && phone.length === 11) {
@@ -1434,7 +1369,7 @@ function renderServicesGrid() {
         <h3>${esc(srv.title)}</h3>
         <div class="product-meta">${esc(srv.desc || '')}</div>
         ${srv.priceFrom
-          ? `<div class="amz-price"><span class="cur">يبدأ من</span><span class="main">${esc(srv.priceFrom)}</span><span class="cur">${esc((typeof CONFIG !== 'undefined' && CONFIG.CURRENCY) || 'ج.م')}</span></div>`
+          ? `<div class="amz-price"><span class="cur">يبدأ من</span><span class="main">${esc(srv.priceFrom)}</span><span class="cur">${esc(CONFIG.CURRENCY || 'ج.م')}</span></div>`
           : ''
         }
         <div class="product-bottom">
@@ -1498,26 +1433,19 @@ function openAdminServiceModal(serviceId = null) {
     fileInput.addEventListener('change', async (ev) => {
       const file = ev.target.files?.[0];
       if (!file) return;
-      if (typeof toast === 'function') toast('⏳ جاري تجهيز الصورة...');
+      toast('⏳ جاري تجهيز الصورة...');
       try {
-        const compressed = (typeof compressUploadedImage === 'function')
-          ? await compressUploadedImage(file, 650, 0.65)
-          : await new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = () => resolve(String(reader.result || ''));
-              reader.onerror = reject;
-              reader.readAsDataURL(file);
-            });
+        const compressed = await compressUploadedImage(file, 450, 0.55);
         if (compressed) {
           tempAdminServiceImg = compressed;
           const urlInput = document.querySelector('#adminServiceImgUrl');
           if (urlInput) urlInput.value = compressed;
           const prev = document.querySelector('#adminServiceImgPreview');
           if (prev) prev.innerHTML = `<img src="${compressed}" style="max-height:110px;border-radius:8px;border:1px solid var(--line)" alt="">`;
-          if (typeof toast === 'function') toast('✓ تم تجهيز الصورة');
+          toast('✓ تم تجهيز الصورة');
         }
       } catch (_) {
-        if (typeof toast === 'function') toast('تعذر قراءة الصورة');
+        toast('تعذر قراءة الصورة');
       }
       ev.target.value = '';
     });
@@ -1526,7 +1454,7 @@ function openAdminServiceModal(serviceId = null) {
 
 function openServiceRequestModal(defaultServiceTitle = '') {
   tempServiceRequestImg = '';
-  const u = (typeof S !== 'undefined' && S.currentUser) ? S.currentUser : {};
+  const u = S.currentUser || {};
   const modalContent = document.querySelector('#modalContent');
   const modalBack = document.querySelector('#modalBack');
   if (!modalContent || !modalBack) return;
@@ -1580,25 +1508,18 @@ function openServiceRequestModal(defaultServiceTitle = '') {
     fileInput.addEventListener('change', async (ev) => {
       const file = ev.target.files?.[0];
       if (!file) return;
-      if (typeof toast === 'function') toast('⏳ جاري تجهيز الصورة...');
+      toast('⏳ جاري تجهيز الصورة...');
       try {
-        const compressed = (typeof compressUploadedImage === 'function')
-          ? await compressUploadedImage(file, 650, 0.65)
-          : await new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = () => resolve(String(reader.result || ''));
-              reader.onerror = reject;
-              reader.readAsDataURL(file);
-            });
+        const compressed = await compressUploadedImage(file, 450, 0.55);
         tempServiceRequestImg = compressed || '';
         if (nameLabel) nameLabel.textContent = file.name;
         if (removeBtn && tempServiceRequestImg) removeBtn.classList.remove('hidden');
         if (previewBox && tempServiceRequestImg) {
           previewBox.innerHTML = `<img src="${tempServiceRequestImg}" style="max-height:130px;border-radius:8px;border:1px solid var(--line)" alt="صورة الخدمة المرفقة">`;
         }
-        if (typeof toast === 'function') toast('✓ تم إرفاق الصورة مع الوصف');
+        toast('✓ تم إرفاق الصورة مع الوصف');
       } catch (_) {
-        if (typeof toast === 'function') toast('تعذر قراءة الصورة');
+        toast('تعذر قراءة الصورة');
       }
       ev.target.value = '';
     });
@@ -1610,10 +1531,11 @@ function openServiceRequestModal(defaultServiceTitle = '') {
       if (nameLabel) nameLabel.textContent = 'لم يتم إرفاق صورة';
       if (previewBox) previewBox.innerHTML = '';
       removeBtn.classList.add('hidden');
-      if (typeof toast === 'function') toast('تمت إزالة الصورة المرفقة');
+      toast('تمت إزالة الصورة المرفقة');
     });
   }
 }
+
 /* ===== الحالة ===== */
 const S={
  cart:load('g3_cart',[]),wish:load('g3_wish',[]),orders:load('g3_orders',[]),
@@ -2030,9 +1952,9 @@ function applyCoupon(){
 }
 
 /* ===== التنقل ===== */
-const views=['home','catalog','wishlist','cart','checkout','success','orders','admin'];
- function showView(name){
- if(name!=='services' && !views.includes(name))name='home';
+const views=['home','catalog','wishlist','cart','checkout','success','orders','admin','services'];
+function showView(name){
+ if(!views.includes(name))name='home';
  if(name==='checkout'&&!isLoggedIn()){
   requireLoginForCheckout();
   if(location.hash==='#checkout') history.replaceState(null,'','#cart');
@@ -2050,7 +1972,7 @@ const views=['home','catalog','wishlist','cart','checkout','success','orders','a
  if(name==='cart')renderCart();
  if(name==='wishlist')renderWish();
  if(name==='orders')renderOrders();
- if(name==='services' && typeof renderServicesGrid==='function')renderServicesGrid();
+ if(name==='services')renderServicesGrid();
  if(name==='checkout')prepCheckout();
  if(name==='catalog'){renderFilters();renderProducts()}
  if(name==='admin')renderAdmin();
@@ -2440,7 +2362,7 @@ function printOrderInvoice(orderId){
 /* ================= لوحة الإدارة ================= */
 function maskPass(p){return p?String(p).replace(/./g,'•'):'';}
 
- function renderAdmin(){
+function renderAdmin(){
   if(!S.adminSession) return;
   updateAdminOrderBadge();
   const isSuper = S.adminSession.type === 'super';
@@ -2465,10 +2387,10 @@ function maskPass(p){return p?String(p).replace(/./g,'•'):'';}
   }
 
   const tabsWrap = document.querySelector('.admin-tabs') || document.querySelector('#adminTabs');
-  if (tabsWrap) {
+  if (tabsWrap && isSuper) {
     let srvTabBtn = tabsWrap.querySelector('[data-tab="services"]');
     if (!srvTabBtn) {
-      tabsWrap.insertAdjacentHTML('beforeend', `<button type="button" class="admin-tab" data-tab="services">🛠️ الخدمات والمشاريع</button>`);
+      tabsWrap.insertAdjacentHTML('beforeend', `<button type="button" class="admin-tab super-only" data-tab="services">🛠️ الخدمات والمشاريع</button>`);
       srvTabBtn = tabsWrap.querySelector('[data-tab="services"]');
     }
     if (srvTabBtn && !srvTabBtn.dataset.boundServicesTab) {
@@ -2600,7 +2522,7 @@ function maskPass(p){return p?String(p).replace(/./g,'•'):'';}
       renderAdmin();
     });
   }
-if(S.adminTab==='services'){
+  else if(S.adminTab==='services' && isSuper){
     box.innerHTML=`
       <div class="admin-panel" style="margin-bottom:18px">
         <div class="admin-bar">
@@ -2719,15 +2641,14 @@ if(S.adminTab==='services'){
       </div>`;
 
     box.querySelectorAll('[data-service-req-status]').forEach(sel => {
-      sel.addEventListener('change', () => {
+      sel.addEventListener('change', async () => {
         const reqId = sel.dataset.serviceReqStatus;
         serviceRequests = serviceRequests.map(item => String(item.id) === String(reqId) ? {...item, status: sel.value} : item);
-        persistServicesData();
+        await window.persistServicesData();
         toast('تم تحديث حالة طلب الخدمة ✓');
       });
     });
   }
-    
   else if(S.adminTab==='products'){
     const canEditProducts = isSuper || sessionPerm === 'full';
     const q=norm(S.adminSearch);
@@ -3255,7 +3176,7 @@ function openAdminCollegeModal(id){
   const c=id?colleges.find(x=>x.id===id):{id:'',name:'',icon:'🎓',img:'',desc:''};
   $('#modalContent').innerHTML=`
     <h2>${id?'تعديل بيانات الكلية':'إضافة كلية / قسم جديد'}</h2>
-  <form id="adminCollegeForm" data-orig-id="${esc(c.id)}" onsubmit="event.preventDefault(); window.saveCollegeFromForm && window.saveCollegeFromForm(this); return false;">
+    <form id="adminCollegeForm" data-orig-id="${esc(c.id)}" onsubmit="event.preventDefault(); window.saveCollegeFromForm && window.saveCollegeFromForm(this); return false;">
       <div class="form-grid">
         <label>اسم الكلية<input name="name" value="${esc(c.name)}" required placeholder="مثال: كلية الفنون التطبيقية"></label>
         <label>المعرّف بالإنجليزية (ID)<input name="id" value="${esc(c.id)}" ${id?'readonly':''} required placeholder="مثال: applied_arts"></label>
@@ -3416,31 +3337,31 @@ document.addEventListener('click',async e=>{
   case 'bundle':{const b=bundles.find(x=>x.id===el.dataset.id);b.items.forEach(i=>{if(byId(i)&&byId(i).stock>0&&!S.cart.some(c=>c.id===i))S.cart.push({id:i,qty:1})});if(!S.bundles.includes(b.id))S.bundles.push(b.id);persist();refreshCartUI();toast(`تمت إضافة ${b.name} مع الخصم`);openDrawer();break}
   case 'gal':$('.amz-pdp .product-image img')?.setAttribute('src',el.dataset.u);$$('.gallery button').forEach(b=>b.classList.toggle('on',b===el));break;
   case 'star':reviewStars=+el.dataset.n;$$('.star-input button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=reviewStars));break;
-case 'openServiceRequestModal':
-   openServiceRequestModal(el.dataset.service || '');
-   break;
+  case 'openServiceRequestModal':
+    openServiceRequestModal(el.dataset.service || '');
+    break;
   case 'openAddServiceModal':
-   openAdminServiceModal(null);
-   break;
+    openAdminServiceModal(null);
+    break;
   case 'openEditServiceModal':
-   openAdminServiceModal(el.dataset.id);
-   break;
+    openAdminServiceModal(el.dataset.id);
+    break;
   case 'deleteServiceItem':{
-   if(!confirm('هل تريد حذف هذه الخدمة؟'))break;
-   servicesList = servicesList.filter(s => String(s.id) !== String(el.dataset.id));
-   persistServicesData();
-   renderServicesGrid();
-   if(S.adminTab === 'services' && typeof renderAdmin === 'function')renderAdmin();
-   toast('تم حذف الخدمة ✓');
-   break;
+    if(!confirm('هل تريد حذف هذه الخدمة؟'))break;
+    servicesList = servicesList.filter(s => String(s.id) !== String(el.dataset.id));
+    await window.persistServicesData();
+    renderServicesGrid();
+    if(S.adminTab === 'services') renderAdmin();
+    toast('تم حذف الخدمة ✓');
+    break;
   }
-     case 'deleteServiceReq':{
-   if(!confirm('هل تريد حذف طلب الخدمة هذا؟'))break;
-   serviceRequests = serviceRequests.filter(r => String(r.id) !== String(el.dataset.id));
-   persistServicesData();
-   if(S.adminTab === 'services' && typeof renderAdmin === 'function')renderAdmin();
-   toast('تم حذف طلب الخدمة ✓');
-   break;
+  case 'deleteServiceReq':{
+    if(!confirm('هل تريد حذف طلب الخدمة هذا؟'))break;
+    serviceRequests = serviceRequests.filter(r => String(r.id) !== String(el.dataset.id));
+    await window.persistServicesData();
+    if(S.adminTab === 'services') renderAdmin();
+    toast('تم حذف طلب الخدمة ✓');
+    break;
   }
   /* أحداث لوحة الإدارة */
   case 'adminTab':S.adminTab=el.dataset.tab;renderAdmin();break;
@@ -3457,7 +3378,7 @@ case 'openServiceRequestModal':
   case 'adminProductModal':openAdminProductModal(+el.dataset.id);break;
   case 'adminToggleProductVis':{
     const prod=byId(id);
-    if(prod){prod.hidden=!prod.hidden;saveStoreData();renderAdmin();toast(prod.hidden?'تم إخفاء المنتج مؤقتًا عن المتجر':'تم إظهار المنتج في المتجر ✓')}
+    if(prod){prod.hidden=!prod.hidden;save('g4_products', products);refreshAllUI();await pushProductToCloud(prod);renderAdmin();toast(prod.hidden?'تم إخفاء المنتج مؤقتًا عن المتجر':'تم إظهار المنتج في المتجر ✓')}
     break;
   }
   case 'adminCollegeManagerModal':openAdminCollegeManagerModal(+el.dataset.idx);break;
@@ -3466,7 +3387,7 @@ case 'openServiceRequestModal':
     S.revealedAdminPasswords={};
     saveStoreData();renderAdmin();toast('تم حذف حساب مدير الكلية');break;
   case 'adminExportBackup':{
-    const backup={version:'4.0',date:new Date().toISOString(),config:CONFIG,slides,zones,coupons,colleges,products,bundles,collegeAdmins};
+    const backup={version:'4.0',date:new Date().toISOString(),config:CONFIG,slides,zones,coupons,colleges,products,bundles,collegeAdmins,servicesList,serviceRequests};
     const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
     const aLink=document.createElement('a');
@@ -3571,7 +3492,7 @@ document.addEventListener('keydown',e=>{
 
 document.addEventListener('submit',async e=>{
  if(e.target.id==='checkoutForm')await submitOrder(e);
-  if(e.target.id==='adminServiceForm'){
+ if(e.target.id==='adminServiceForm'){
   e.preventDefault();
   const f=e.target;
   const d=Object.fromEntries(new FormData(f));
@@ -3591,11 +3512,11 @@ document.addEventListener('submit',async e=>{
     servicesList.unshift(itemData);
   }
   tempAdminServiceImg = '';
-  persistServicesData();
+  await window.persistServicesData();
   renderServicesGrid();
-  if(S.adminTab === 'services' && typeof renderAdmin === 'function') renderAdmin();
+  if(S.adminTab === 'services') renderAdmin();
   closeModal();
-  toast(editId ? 'تم تحديث الخدمة ✓' : 'تمت إضافة الخدمة بنجاح ✓');
+  toast(editId ? 'تم تحديث الخدمة ونشرها ✓' : 'تمت إضافة الخدمة ونشرها للجميع ✓');
   return;
  }
 
@@ -3614,7 +3535,7 @@ document.addEventListener('submit',async e=>{
     status: 'جديد'
   };
   serviceRequests.unshift(reqItem);
-  persistServicesData();
+  await window.persistServicesData();
   tempServiceRequestImg = '';
   closeModal();
   const mc=document.querySelector('#modalContent'), mb=document.querySelector('#modalBack');
@@ -3659,50 +3580,39 @@ document.addEventListener('submit',async e=>{
   const updatedFields={
     name:d.name.trim()||S.currentUser.name,
     university:d.university.trim(),
-    college:d.college,
-    address:d.address.trim(),
-    zone:d.zone||S.zone
+    college:d.college.trim(),
+    address:d.address.trim()
   };
   S.currentUser={...S.currentUser,...updatedFields};
   if(uIdx>-1){
     users[uIdx]={...users[uIdx],...updatedFields};
-    if(d.newPassword && d.newPassword.trim().length>=4){
-      users[uIdx].password=d.newPassword.trim();
-    }
     await pushUserToCloud(users[uIdx]);
   }
-  S.zone=updatedFields.zone;
-  saveStoreData(false);persist();updateAuthHeaderUI();
+  saveStoreData(false);persist();
+  updateAuthHeaderUI();
   closeModal();
-  toast('✓ تم تحديث بياناتك وعنوان التوصيل بنجاح');
- }
- if(e.target.id==='studentResetPassForm'){
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  const phone=d.phone.trim().replace(/\s/g,'');
-  const uIdx=users.findIndex(u=>u.phone===phone);
-  if(uIdx===-1){toast('رقم الموبايل غير مسجل لدينا');return}
-  if(norm(users[uIdx].name)!==norm(d.name)){toast('الاسم المدخل لا يطابق الاسم المسجل بهذا الرقم');return}
-  users[uIdx].password=d.newPassword.trim();
-  saveStoreData(false);
-  await pushUserToCloud(users[uIdx]);
-  toast('✓ تم تعيين كلمة السر الجديدة! يمكنك تسجيل الدخول الآن');
-  openStudentAuthModal('login', '✓ تم تحديث كلمة السر بنجاح. أدخل بياناتك للدخول.');
+  toast('✓ تم تحديث بياناتك وعنوان التوصيل المحفوظ');
  }
  if(e.target.id==='unifiedLoginForm'){
   e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
   const phone=d.phone.trim().replace(/\s/g,'');
   const pass=d.password;
+  const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
 
-  if((phone===CONFIG.ADMIN_PHONE || phone===CONFIG.ADMIN_USER) && pass===CONFIG.ADMIN_PASS){
+  if(phone===CONFIG.ADMIN_PHONE && pass===CONFIG.ADMIN_PASS){
    S.adminSession={type:'super',name:'الإدارة العامة',phone};
    sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
-   S.adminTab='orders';
-   const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+   S.currentUser=null;persist();
    S.pendingCheckout=false;
    updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();closeModal();
-   go(shouldGoCheckout?'checkout':'admin');
-   toast('تم تسجيل دخول الإدارة العامة بنجاح ✓');
+   if(shouldGoCheckout){
+    go('checkout');
+    toast('مرحبًا بك! يمكنك إتمام الطلب الآن ✓');
+   }else{
+    S.adminTab='orders';
+    go('admin');
+    toast('تم الدخول إلى لوحة الإدارة العامة 🔓');
+   }
    return;
   }
 
@@ -3710,63 +3620,77 @@ document.addEventListener('submit',async e=>{
   if(colMgr){
    S.adminSession={type:'college',name:colMgr.name,phone:colMgr.phone,collegeId:colMgr.collegeId,perm:colMgr.perm};
    sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
-   S.adminTab='orders';
-   const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+   S.currentUser=null;persist();
    S.pendingCheckout=false;
    updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();closeModal();
-   go(shouldGoCheckout?'checkout':'admin');
-   toast(`مرحبًا ${colMgr.name} — لوحة إدارة كلية ${cName(colMgr.collegeId)} ✓`);
+   if(shouldGoCheckout){
+    go('checkout');
+    toast('مرحبًا بك! يمكنك إتمام الطلب الآن ✓');
+   }else{
+    S.adminTab='orders';
+    go('admin');
+    toast(`مرحبًا ${colMgr.name} — لوحة كلية ${cName(colMgr.collegeId)} 🔓`);
+   }
    return;
   }
 
-  const found=users.find(u=>u.phone===phone && u.password===pass);
-  if(!found){toast('رقم الهاتف أو كلمة السر غير صحيحة');return}
-  S.currentUser={
-    name:found.name,
-    phone:found.phone,
-    university:found.university||'',
-    college:found.college||'',
-    address:found.address||'',
-    zone:found.zone||S.zone
-  };
-  const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
-  S.pendingCheckout=false;
-  persist();updateAuthHeaderUI();refreshCartUI();closeModal();
-  if($('#ordersView').classList.contains('active')) renderOrders();
-  toast(`أهلًا بعودتك، ${found.name} ✓`);
-  if(shouldGoCheckout) go('checkout');
- }
- if(e.target.id==='adminCollegeManagerForm'){
-  e.preventDefault();const f=e.target,idx=+f.dataset.idx,d=Object.fromEntries(new FormData(f));
-  const phone=d.phone.trim().replace(/\s/g,'');
-  if(!phone){toast('يرجى إدخال رقم هاتف صحيح');return}
-  const duplicateIdx=collegeAdmins.findIndex((ca,i)=>i!==idx && ca.phone.replace(/\s/g,'')===phone);
-  if(duplicateIdx>-1 || phone===CONFIG.ADMIN_PHONE){toast('هذا الرقم مستخدم بالفعل في حساب إدارة آخر');return}
-  const entry={name:d.name.trim(),phone,password:d.password.trim(),collegeId:d.collegeId,perm:d.perm};
-  if(idx>=0) collegeAdmins[idx]=entry;
-  else collegeAdmins.unshift(entry);
-  saveStoreData();closeModal();renderAdmin();
-  toast('تم حفظ حساب مدير الكلية بنجاح ✓');
- }
- if(e.target.id==='adminSecurityForm'){
-  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  CONFIG.ADMIN_PHONE=d.ADMIN_PHONE.trim().replace(/\s/g,'')||'01000000000';
-  CONFIG.ADMIN_PASS=d.ADMIN_PASS.trim()||'admin123';
-  saveStoreData();toast('تم تحديث رقم وكلمة مرور الإدارة العامة بنجاح ✓');
+  const u=users.find(x=>x.phone===phone && x.password===pass);
+  if(u){
+   S.currentUser={
+    name:u.name,
+    phone:u.phone,
+    university:u.university||'',
+    college:u.college||'',
+    address:u.address||'',
+    zone:u.zone||''
+   };
+   persist();updateAuthHeaderUI();refreshCartUI();
+   S.pendingCheckout=false;
+   closeModal();
+   toast(`أهلًا بعودتك يا ${u.name} 👋`);
+   if(shouldGoCheckout) go('checkout');
+   else if($('#ordersView').classList.contains('active')) renderOrders();
+   return;
+  }
+
+  toast('⚠️ رقم الهاتف أو كلمة السر غير صحيحة');
  }
  if(e.target.id==='reviewForm'){
-  e.preventDefault();const f=e.target,id=+f.dataset.id,d=Object.fromEntries(new FormData(f));
-  if(!d.text.trim())return;
-  (S.reviews[id]=S.reviews[id]||[]).unshift({name:(d.name||'طالب').trim()||'طالب',text:d.text.trim(),stars:reviewStars});save('g3_reviews',S.reviews);openProduct(id,true);toast('شكرًا على تقييمك');
+  e.preventDefault();const id=+e.target.dataset.id,d=Object.fromEntries(new FormData(e.target));if(!d.text.trim())return;
+  S.reviews[id]=[{name:(d.name||'طالب جامعي').trim(),stars:reviewStars,text:d.text.trim()},...(S.reviews[id]||[])];save('g3_reviews',S.reviews);openProduct(id,true);toast('تم نشر مراجعتك ✓');
+ }
+ if(e.target.id==='adminCollegeManagerForm'){
+  e.preventDefault();
+  const idx=+e.target.dataset.idx;
+  const d=Object.fromEntries(new FormData(e.target));
+  const cleanPhone=d.phone.trim().replace(/\s/g,'');
+  if(!phoneOk(cleanPhone)){toast('يرجى إدخال رقم هاتف صحيح');return}
+  if(cleanPhone===CONFIG.ADMIN_PHONE){toast('هذا الرقم مستخدم للإدارة العامة');return}
+  const duplicate=collegeAdmins.some((ca,i)=>i!==idx && ca.phone.replace(/\s/g,'')===cleanPhone);
+  if(duplicate){toast('رقم الهاتف مسجل بالفعل لحساب مسؤول آخر');return}
+
+  const entry={name:d.name.trim(),phone:cleanPhone,password:d.password,collegeId:d.collegeId,perm:d.perm};
+  if(idx>=0) collegeAdmins[idx]=entry;
+  else collegeAdmins.push(entry);
+
+  saveStoreData();closeModal();renderAdmin();
+  toast(idx>=0?'تم تحديث حساب مدير الكلية ✓':'تم إنشاء حساب مدير الكلية بنجاح ✓');
  }
  if(e.target.id==='adminProductForm'){
-  e.preventDefault();const f=e.target,id=+f.dataset.id,d=Object.fromEntries(new FormData(f));
-  const existing=id?byId(id):null;
-  const targetCollege = S.adminSession?.type==='college' ? S.adminSession.collegeId : d.college;
-  const item={
-    id:id||(Math.max(0,...products.map(x=>x.id))+1),
+  e.preventDefault();
+  const isSuper = S.adminSession?.type === 'super';
+  const sessionPerm = isSuper ? 'full' : (S.adminSession?.perm || 'orders_only');
+  if (!isSuper && sessionPerm !== 'full') { toast('ليس لديك صلاحية تعديل المنتجات'); return; }
+
+  const id=+e.target.dataset.id;
+  const d=Object.fromEntries(new FormData(e.target));
+  const assignedCollege = (!isSuper && S.adminSession?.collegeId) ? S.adminSession.collegeId : d.college;
+  const existing = id ? byId(id) : null;
+
+  const prodObj={
+    id:id||(Math.max(0,...products.map(p=>p.id))+1),
     name:d.name.trim(),
-    college:targetCollege,
+    college:assignedCollege,
     category:d.category.trim(),
     tag:d.tag.trim(),
     price:+d.price,
@@ -3776,167 +3700,145 @@ document.addEventListener('submit',async e=>{
     img:d.img.trim(),
     gallery:[...tempGallery],
     desc:d.desc.trim(),
-    hidden:existing?!!existing.hidden:false,
-    rating:existing?(existing.rating||4.8):4.8,
-    reviews:existing?(existing.reviews||1):1
+    hidden: existing ? Boolean(existing.hidden) : false,
+    rating: existing ? existing.rating : 4.8,
+    reviews: existing ? existing.reviews : 12
   };
-  const prevProducts=[...products];
-  if(id){const idx=products.findIndex(x=>x.id===id);if(idx>-1)products[idx]=item}
-  else products.unshift(item);
+  if(id){const i=products.findIndex(p=>p.id===id);if(i>-1)products[i]=prodObj}
+  else products.unshift(prodObj);
+
   save('g4_products', products);
-refreshAllUI();
-await pushProductToCloud(item);
-closeModal();
-  renderAdmin();
-  toast(id?'تم تحديث المنتج بنجاح ✓':'تمت إضافة المنتج ونشره بنجاح ✓');
- }
-if(e.target.id==='adminCollegeForm'){
-  e.preventDefault();
-  console.log('🔥 adminCollegeForm triggered');
-  const f=e.target;
-  const orig=(f.dataset.origId||'').trim();
-  const d=Object.fromEntries(new FormData(f));
-  const nameVal=(d.name||'').trim();
-  const rawId=(d.id||'').trim().toLowerCase().replace(/\s+/g,'_').replace(/[^\w\u0600-\u06FF-]/g,'');
-  const cleanId=orig || rawId;
-  if(!nameVal){toast('يرجى إدخال اسم الكلية');return}
-  if(!cleanId){toast('يرجى إدخال معرف صحيح للكلية');return}
-  const col={
-    id:cleanId,
-    name:nameVal,
-    icon:(d.icon||'').trim()||'🎓',
-    img:(d.img||'').trim(),
-    desc:(d.desc||'').trim()
-  };
-  if(orig){
-    const idx=colleges.findIndex(x=>x.id===orig);
-    if(idx>-1) colleges[idx]=col;
-    else colleges.push(col);
-  }else{
-    if(colleges.some(x=>x.id===cleanId)){toast('هذا المعرّف موجود مسبقًا');return}
-    colleges.push(col);
-  }
-  save('g4_colleges',colleges);
-  saveStoreData(false);
+  refreshAllUI();
+  await pushProductToCloud(prodObj);
   closeModal();
   renderAdmin();
-  toast('تم حفظ الكلية بنجاح ✓');
+  toast(id?'تم تحديث المنتج ونشره في المتجر ✓':'تمت إضافة المنتج ونشره في المتجر ✓');
+}
+
+ if(e.target.id==='adminCollegeForm'){
+  e.preventDefault();
+  const orig=e.target.dataset.origId;
+  const d=Object.fromEntries(new FormData(e.target));
+  const cleanId=d.id.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  if(!cleanId){toast('يرجى إدخال معرّف صحيح بالإنجليزية');return}
+  const obj={id:cleanId,name:d.name.trim(),icon:d.icon.trim()||'🎓',img:d.img.trim(),desc:d.desc.trim()};
+  if(orig){const i=colleges.findIndex(c=>c.id===orig);if(i>-1)colleges[i]=obj}
+  else{
+    if(colleges.some(c=>c.id===cleanId)){toast('معرّف الكلية موجود مسبقًا');return}
+    colleges.push(obj);
+  }
+  saveStoreData();closeModal();renderAdmin();toast('تم حفظ بيانات الكلية ✓');
  }
  if(e.target.id==='adminBundleForm'){
-  e.preventDefault();const f=e.target,idx=+f.dataset.idx,d=Object.fromEntries(new FormData(f));
-  const checkedIds=[...f.querySelectorAll('input[name="bundleItem"]:checked')].map(x=>+x.value);
-  if(checkedIds.length<2){toast('اختر منتجين على الأقل للباقة');return}
-  const nb={id:idx>=0?bundles[idx].id:('b'+Date.now()),name:d.name.trim(),icon:d.icon.trim()||'🎁',pct:+d.pct||10,items:checkedIds};
-  if(idx>=0)bundles[idx]=nb;else bundles.push(nb);
+  e.preventDefault();
+  const idx=+e.target.dataset.idx;
+  const fd=new FormData(e.target);
+  const selectedItems=fd.getAll('bundleItem').map(Number);
+  if(selectedItems.length<2){toast('اختر منتجين على الأقل للباقة');return}
+  const bObj={id:idx>=0?bundles[idx].id:'b'+Date.now(),name:fd.get('name').trim(),icon:fd.get('icon').trim()||'🎁',pct:+fd.get('pct'),items:selectedItems};
+  if(idx>=0) bundles[idx]=bObj;
+  else bundles.push(bObj);
   saveStoreData();closeModal();renderAdmin();toast('تم حفظ الباقة بنجاح ✓');
  }
  if(e.target.classList.contains('admin-slide-form')){
-  e.preventDefault();const idx=+e.target.dataset.idx,d=Object.fromEntries(new FormData(e.target));
-  slides[idx]={...slides[idx],eyebrow:d.eyebrow,title:d.title,desc:d.desc,btn:d.btn,cls:d.cls,emoji:d.emoji,items:d.items,img:d.img.trim()};
-  saveStoreData();toast('تم تحديث البنر ✓');
+  e.preventDefault();
+  const idx=+e.target.dataset.idx;
+  const d=Object.fromEntries(new FormData(e.target));
+  slides[idx]={...slides[idx],...d};
+  saveStoreData();toast(`تم حفظ البنر #${idx+1} ✓`);
+ }
+ if(e.target.id==='adminSecurityForm'){
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const cleanAdminPhone=d.ADMIN_PHONE.trim().replace(/\s/g,'');
+  if(!phoneOk(cleanAdminPhone)){toast('يرجى إدخال رقم هاتف مصري صحيح للإدارة');return}
+  CONFIG.ADMIN_PHONE=cleanAdminPhone;
+  CONFIG.ADMIN_PASS=d.ADMIN_PASS;
+  if(S.adminSession && S.adminSession.type==='super'){
+    S.adminSession.phone=cleanAdminPhone;
+    sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
+  }
+  saveStoreData();toast('تم تحديث بيانات دخول الإدارة العامة ✓');
  }
  if(e.target.id==='adminSettingsForm'){
-  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  CONFIG={...CONFIG,SITE_NAME:d.SITE_NAME.trim(),SITE_SUB:d.SITE_SUB.trim(),ANNOUNCE_TEXT:(d.ANNOUNCE_TEXT||'').trim(),LOGO_CHAR:d.LOGO_CHAR.trim()||'ج',LOGO_IMG:d.LOGO_IMG.trim(),WHATSAPP:d.WHATSAPP.trim(),CURRENCY:d.CURRENCY.trim(),VODAFONE_CASH:(d.VODAFONE_CASH||'').trim(),INSTAPAY_HANDLE:(d.INSTAPAY_HANDLE||'').trim(),FREE_SHIP:+d.FREE_SHIP||1000,FOOTER:d.FOOTER.trim()};
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  CONFIG={...CONFIG,...d,FREE_SHIP:+d.FREE_SHIP};
   saveStoreData();toast('تم حفظ إعدادات المتجر ✓');
  }
  if(e.target.id==='adminCouponForm'){
-  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
   const code=d.code.trim().toUpperCase();
-  const label=d.type==='pct'?`خصم ${d.v}%`:d.type==='flat'?`خصم ${d.v} ${CONFIG.CURRENCY}`:'توصيل مجاني';
-  coupons[code]={type:d.type,v:+d.v,min:+d.min||0,label};
-  saveStoreData();renderAdmin();toast('تمت إضافة الكوبون ✓');
+  const lbl=d.type==='pct'?`خصم ${d.v}%`:(d.type==='flat'?`خصم ${d.v} ${CONFIG.CURRENCY}`:'توصيل مجاني');
+  coupons[code]={type:d.type,v:+d.v,min:+d.min||0,label:lbl+(+d.min>0?` (حد أدنى ${d.min})`:'')};
+  saveStoreData();renderAdmin();toast(`تمت إضافة الكوبون ${code} ✓`);
  }
 });
 
 document.addEventListener('change',async e=>{
- if(e.target.matches('[data-zone]')){S.zone=e.target.value;persist();refreshCartUI();applyBrandSettings();$$('[data-zone]').forEach(s=>s.value=S.zone)}
- if(e.target.matches('input[name="pay"]')){
-  updateWalletPaymentBox();
- }
+ if(e.target.matches('[data-zone]')){S.zone=e.target.value;persist();applyBrandSettings();refreshCartUI()}
+ if(e.target.name==='pay')updateWalletPaymentBox();
+ if(e.target.id==='headerCollegeSelect'){S.f.college=e.target.value;S.f.cat='all';renderFilters();go('catalog');renderProducts()}
+ if(e.target.id==='collegeSelect'){S.f.college=e.target.value;S.f.cat='all';renderFilters();renderProducts()}
+ if(e.target.id==='sortSelect'){S.f.sort=e.target.value;renderProducts()}
+ if(e.target.id==='ratingSelect'){S.f.rating=+e.target.value;renderProducts()}
+ if(e.target.id==='inStock'){S.f.stock=e.target.checked;renderProducts()}
+ if(e.target.id==='onSale'){S.f.sale=e.target.checked;renderProducts()}
  if(e.target.matches('[data-admin-order-step]')){
   const oid=e.target.dataset.adminOrderStep;
   const newStep=+e.target.value;
   const o=S.orders.find(x=>x.id===oid);
-  if(o){
-    o.step=newStep;
-    persist();
-    await updateOrderStepInCloud(oid, newStep);
-    updateAdminOrderBadge();
-    toast('تم تحديث حالة الشحنة وإشعار الطالب ✓');
-  }
+  if(o){o.step=newStep;persist();updateAdminOrderBadge();await updateOrderStepInCloud(oid,newStep);toast(`تم تحديث حالة الطلب ${oid} ✓`);renderAdmin()}
  }
 });
 
-function init(){
- applyTheme();matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(!S.theme)applyTheme()});
- applyBrandSettings();
- renderColleges();renderPromoSplit();renderBundles();initHero();updateCounts();
- renderFeatured();renderFilters();renderProducts();
- updateAdminOrderBadge();
- const si=$('#searchInput');
- si.addEventListener('input',()=>{S.f.q=si.value;if($('#catalogView').classList.contains('active'))renderProducts();showSuggest()});
- si.addEventListener('focus',showSuggest);
- si.addEventListener('keydown',e=>{if(e.key==='Enter'){remember(si.value);$('#suggest').classList.add('hidden');S.f.q=si.value;S.f.college=$('#headerCollegeSelect').value;renderFilters();go('catalog');renderProducts()}});
- $('#headerCollegeSelect').addEventListener('change',e=>{S.f.college=e.target.value;S.f.cat='all';renderFilters();if($('#catalogView').classList.contains('active'))renderProducts()});
- $('#sortSelect').addEventListener('change',e=>{S.f.sort=e.target.value;renderProducts()});
- $('#collegeSelect').addEventListener('change',e=>{S.f.college=e.target.value;S.f.cat='all';renderFilters();renderProducts()});
- $('#priceRange').addEventListener('input',e=>{S.f.max=+e.target.value;$('#priceVal').textContent=money(S.f.max);renderProducts()});
- $('#ratingSelect').addEventListener('change',e=>{S.f.rating=+e.target.value;renderProducts()});
- $('#inStock').addEventListener('change',e=>{S.f.stock=e.target.checked;renderProducts()});
- $('#onSale').addEventListener('change',e=>{S.f.sale=e.target.checked;renderProducts()});
- renderCart();renderDrawer();
- showView(location.hash.slice(1)||'home');
- initCloudSync();
-}
-init();
- window.saveCollegeFromForm = async function(f) {
-  if (!f) return;
-  const orig = (f.dataset.origId || '').trim();
-  const d = Object.fromEntries(new FormData(f).entries());
-  const nameVal = (d.name || '').trim();
-  const cleanId = orig || (d.id || '').trim().toLowerCase().replace(/\s+/g, '_').replace(/[^\w\u0600-\u06FF-]/g, '');
+$('#priceRange').addEventListener('input',e=>{S.f.max=+e.target.value;$('#priceVal').textContent=money(S.f.max);renderProducts()});
+$('#searchInput').addEventListener('input',()=>{showSuggest();if($('#catalogView').classList.contains('active')){S.f.q=$('#searchInput').value;renderProducts()}});
+$('#searchInput').addEventListener('focus',showSuggest);
+$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-act="doSearch"]').click()}});
 
-  if (!nameVal) {
-    if (typeof toast === 'function') toast('يرجى إدخال اسم الكلية');
-    return;
-  }
-  if (!cleanId) {
-    if (typeof toast === 'function') toast('يرجى إدخال معرف صحيح للكلية');
+/* ===== التشغيل الأولي ===== */
+applyTheme();applyBrandSettings();initHero();renderColleges();renderPromoSplit();renderBundles();renderFeatured();renderFilters();renderProducts();renderServicesGrid();updateCounts();updateAdminOrderBadge();
+showView(location.hash.slice(1)||'home');
+initCloudSync();
+
+window.saveCollegeFromForm = function(formEl) {
+  if (!formEl) return;
+  const orig = formEl.dataset.origId || '';
+  const fd = new FormData(formEl);
+  const name = String(fd.get('name') || '').trim();
+  const rawId = String(fd.get('id') || '').trim().toLowerCase();
+  const cleanId = rawId.replace(/[^a-z0-9_]/g, '') || ('col_' + Date.now());
+  const icon = String(fd.get('icon') || '🎓').trim() || '🎓';
+  const img = String(fd.get('img') || '').trim();
+  const desc = String(fd.get('desc') || '').trim();
+
+  if (!name) {
+    toast('يرجى إدخال اسم الكلية');
     return;
   }
 
-  const col = {
-    id: cleanId,
-    name: nameVal,
-    icon: (d.icon || '').trim() || '🎓',
-    img: (d.img || '').trim(),
-    desc: (d.desc || '').trim()
-  };
+  const obj = { id: orig || cleanId, name, icon, img, desc };
 
-  if (typeof colleges !== 'undefined' && Array.isArray(colleges)) {
-    if (orig) {
-      const idx = colleges.findIndex(x => x.id === orig);
-      if (idx > -1) colleges[idx] = col;
-      else colleges.push(col);
-    } else {
-      if (colleges.some(x => x.id === cleanId)) {
-        if (typeof toast === 'function') toast('هذا المعرّف موجود مسبقًا');
-        return;
-      }
-      colleges.push(col);
+  if (orig) {
+    const i = colleges.findIndex(c => c.id === orig);
+    if (i > -1) colleges[i] = obj;
+    else colleges.push(obj);
+  } else {
+    if (colleges.some(c => c.id === cleanId)) {
+      toast('معرّف الكلية موجود مسبقًا');
+      return;
     }
+    colleges.push(obj);
   }
 
-  if (typeof save === 'function' && typeof colleges !== 'undefined') {
-    save('g4_colleges', colleges);
+  saveStoreData(true);
+  closeModal();
+  if ($('#adminView') && $('#adminView').classList.contains('active')) {
+    renderAdmin();
   }
-  if (typeof saveStoreData === 'function') {
-    await saveStoreData(false);
-  }
-  if (typeof closeModal === 'function') closeModal();
-  if (typeof renderAdmin === 'function') renderAdmin();
-  if (typeof toast === 'function') toast('تم حفظ الكلية ونشرها ✓');
+  toast('تم حفظ بيانات الكلية ✓');
 };
 </script>
 </body>
