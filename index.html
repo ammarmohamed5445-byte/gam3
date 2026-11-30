@@ -1273,6 +1273,25 @@ if (typeof syncServicesFromCloud === 'function') {
     setTimeout(syncServicesFromCloud, 400);
   }
 }
+document.addEventListener('error', (e) => {
+  const target = e.target;
+  if (target && target.tagName === 'IMG') {
+    if (typeof target.onerror === 'function') {
+      const originalHandler = target.onerror;
+      target.onerror = null;
+      try {
+        originalHandler.call(target, e);
+      } catch (err) {
+        console.warn('Safe img error caught:', err, target);
+      }
+    } else {
+      target.style.display = 'none';
+    }
+  }
+}, true);
+
+
+  
 function getServiceWhatsAppUrl(req) {
   let phone = String(req?.phone || '').replace(/[^\d]/g, '');
   if (phone.startsWith('01') && phone.length === 11) {
