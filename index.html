@@ -66,8 +66,8 @@ button,input,select,textarea{font-family:inherit}
 .amz-top{background:var(--nav-dark);color:#fff;min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 18px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;padding:6px 8px;border:1px solid transparent;border-radius:4px;flex-shrink:0}
 .brand:hover{border-color:#fff}
-.brand-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#131921;border-radius:8px;display:grid;place-items:center;font-size:22px;font-weight:900;overflow:hidden}
-.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#131921;border-radius:8px;display:grid;place-items:center;font-size:22px;font-weight:900;overflow:hidden;position:relative;flex-shrink:0}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand b{display:block;font-size:20px;line-height:1;letter-spacing:-.3px}
 .brand small{color:#febd69;font-size:10px;font-weight:700;display:block;margin-top:2px}
 
@@ -117,6 +117,8 @@ button,input,select,textarea{font-family:inherit}
 .sub-link{background:none;border:1px solid transparent;color:#fff;padding:4px 10px;border-radius:4px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:5px}
 .sub-link:hover{border-color:#fff}
 .sub-link.highlight{color:#febd69;font-weight:800}
+.sub-link.services-cta{background:linear-gradient(135deg,#febd69,#ffa41c);color:#131921;font-weight:900;border-radius:16px;padding:4px 13px;margin-inline-start:4px}
+.sub-link.services-cta:hover{background:#ffd814;border-color:#fff}
 
 /* Main Container */
 .app-shell{max-width:1420px;margin:auto;padding:0 18px 95px}
@@ -155,6 +157,14 @@ button,input,select,textarea{font-family:inherit}
 .college-pill .c-ico img{width:100%;height:100%;object-fit:cover}
 .college-pill b{font-size:13px;font-weight:800}
 
+/* ================= SERVICES & PROJECTS SPOTLIGHT BANNER ================= */
+.services-spotlight{background:linear-gradient(125deg,#0f2544,#1b3b6f);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow);border:1px solid rgba(254,189,105,.35)}
+.services-spotlight-info{display:flex;align-items:center;gap:14px;flex:1;min-width:250px}
+.services-spotlight-ico{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ffd814,#ffa41c);color:#131921;display:grid;place-items:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.services-spotlight h3{margin:0 0 3px;font-size:17px;font-weight:900;color:#fff}
+.services-spotlight p{margin:0;font-size:12.5px;color:#e2e8f0}
+.services-spotlight-actions{display:flex;gap:8px;flex-wrap:wrap}
+
 /* ================= INTERACTIVE DISCOVERY TABS & SHELF ================= */
 .amz-shelf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
 .shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
@@ -188,7 +198,7 @@ button,input,select,textarea{font-family:inherit}
 .buy-now-btn:hover{background:#fa8900}
 .ghost-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .ghost-btn:hover{background:var(--prod);border-color:#a2a6ac}
-.danger-btn{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.danger-btn{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer;transition:.15s}
 .danger-btn:hover{background:#fee2e2}
 [data-theme=dark] .danger-btn{border-color:#7f1d1d;background:#450a0a;color:#fca5a5}
 .wa-btn{border:1px solid #16a34a;background:#dcfce7;color:#15803d;border-radius:8px;padding:6px 10px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
@@ -268,6 +278,28 @@ button,input,select,textarea{font-family:inherit}
 .qty-control b{padding:0 12px;font-size:13px;background:var(--card);line-height:30px}
 .remove-btn{border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:700;margin-right:12px}
 .remove-btn:hover{text-decoration:underline;color:var(--red)}
+
+/* ================= ORGANIZED PAST ORDERS HISTORY IN CART ================= */
+.past-orders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:12px}
+.past-order-item{background:var(--prod);border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:10px;transition:.18s}
+.past-order-item:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.past-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.past-order-id{font-weight:900;font-size:14px;color:var(--ink);display:block}
+.past-order-date{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.past-order-status{background:var(--blue2);color:var(--blue);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
+.past-order-status.done{background:#dcfce7;color:#15803d}
+[data-theme=dark] .past-order-status.done{background:#14532d;color:#86efac}
+.past-order-body{font-size:13px;color:var(--ink);line-height:1.6;flex:1}
+.past-order-meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.past-order-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:9px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.past-order-total{font-size:15px;font-weight:900;color:var(--red)}
+.past-order-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
+/* Admin notifications on order */
+.order-admin-notes{background:var(--note);border:1px solid rgba(255,164,28,.45);border-radius:8px;padding:10px 12px;margin-top:10px;display:grid;gap:6px}
+.order-admin-notes-title{font-size:12px;font-weight:800;color:var(--notei);display:flex;align-items:center;gap:5px}
+.order-admin-note-item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:12.5px}
+.order-admin-note-item small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
 
 .summary-card,.form-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
 .summary-card h3,.form-card h3{margin:0 0 14px;font-size:18px;font-weight:800}
@@ -360,7 +392,9 @@ button,input,select,textarea{font-family:inherit}
 .upload-btn:hover{opacity:.9}
 
 /* Announcement Bar & Status Badges */
-.announce-bar{background:linear-gradient(90deg,#0f2544,#1e4e8c);color:#fff;text-align:center;padding:6px 14px;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1)}
+.announce-bar{background:linear-gradient(90deg,#0f2544,#1e4e8c);color:#fff;text-align:center;padding:7px 14px;font-size:12.5px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.announce-cta-btn{background:var(--gold);color:#131921;border:0;border-radius:16px;padding:2px 12px;font-size:11.5px;font-weight:900;cursor:pointer;transition:.15s}
+.announce-cta-btn:hover{background:var(--gold-hover);transform:scale(1.03)}
 .badge-pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800}
 .badge-pill.active{background:#dcfce7;color:#15803d}
 .badge-pill.hidden-st{background:#fee2e2;color:#b91c1c}
@@ -433,6 +467,7 @@ table.cmp th{background:var(--prod)}
   .amz-price .main{font-size:17px}
   .amz-pdp{grid-template-columns:1fr}.amz-pdp .product-image{height:220px}
   .cart-row{grid-template-columns:76px 1fr;gap:10px}.cart-row>div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+  .past-orders-grid{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}.full-field{grid-column:auto}
   .bottom-nav{display:flex}
   .footer-bottom{padding-bottom:82px}
@@ -483,8 +518,8 @@ table.cmp th{background:var(--prod)}
       </button>
 
       <button class="nav-box hide-md" data-act="go" data-v="orders">
-        <small>المرتجعات</small>
-        <b>و الطلبات</b>
+        <small>تتبع الشحنات</small>
+        <b>📦 طلباتي</b>
       </button>
 
       <button class="nav-box" data-act="go" data-v="wishlist" aria-label="المفضلة">
@@ -503,10 +538,10 @@ table.cmp th{background:var(--prod)}
   <!-- Sub-Navigation Ribbon -->
   <nav class="amz-sub" aria-label="الأقسام السريعة" id="subNavBar">
     <button class="sub-link" data-act="all">☰ الكل</button>
+    <button type="button" class="sub-link services-cta" data-act="go" data-v="services">🛠️ الخدمات والمشاريع</button>
     <button class="sub-link highlight" data-act="dealsOnly">🔥 عروض اليوم</button>
     <button class="sub-link" data-act="scroll" data-t="bundleSection">🎁 باقات التوفير</button>
     <div id="subColleges" style="display:flex;gap:4px"></div>
-    <button type="button" class="sub-link highlight" data-act="go" data-v="services">🛠️ الخدمات والمشاريع</button>
   </nav>
 </header>
 
@@ -525,6 +560,21 @@ table.cmp th{background:var(--prod)}
       <!-- 1. Compact College Pill Ribbon -->
       <section class="college-ribbon-wrap" id="collegeSection">
         <div class="college-ribbon" id="collegeGrid"></div>
+      </section>
+
+      <!-- 1.5 Prominent Services & Projects Spotlight Card -->
+      <section class="services-spotlight" aria-label="قسم الخدمات وتنفيذ المشاريع">
+        <div class="services-spotlight-info">
+          <div class="services-spotlight-ico">🛠️</div>
+          <div>
+            <h3>الخدمات الطلابية وتنفيذ مشاريع التخرج</h3>
+            <p>مشاريع برمجية وهندسية، أبحاث علمية، وتصميمات احترافية متكاملة مع متابعة مباشرة خطوة بخطوة.</p>
+          </div>
+        </div>
+        <div class="services-spotlight-actions">
+          <button type="button" class="primary-btn" data-act="go" data-v="services">🛠️ تصفح الخدمات والمشاريع ←</button>
+          <button type="button" class="ghost-btn" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)" data-act="openServiceRequestModal">＋ اطلب مشروعك الآن</button>
+        </div>
       </section>
 
       <!-- 2. Unified Smart Showcase with Filter Tabs -->
@@ -636,22 +686,25 @@ table.cmp th{background:var(--prod)}
 
     <!-- ORDERS VIEW -->
     <section class="view" id="ordersView">
-      <div class="page-head"><button class="back-btn" data-act="go" data-v="home">→</button><h1 style="margin:0;font-size:22px">طلباتك وتحديثاتها المباشرة</h1></div>
+      <div class="page-head"><button class="back-btn" data-act="go" data-v="home">→</button><h1 style="margin:0;font-size:22px">تتبع طلباتك وإشعارات الإدارة</h1></div>
       <div class="amz-shelf" style="margin-bottom:16px" id="ordersSearchBox"></div>
       <div id="ordersList"></div>
     </section>
 
     <!-- SERVICES & PROJECTS VIEW -->
     <section class="view" id="servicesView">
-      <div class="page-head">
+      <div class="page-head" style="flex-wrap:wrap">
         <button type="button" class="back-btn" data-act="go" data-v="home" aria-label="رجوع">→</button>
         <div>
           <h1 style="margin:0;font-size:22px">الخدمات وتنفيذ المشاريع</h1>
           <small class="muted">تصفح الخدمات المتاحة أو اطلب تنفيذ مشروعك الخاص مع وصف وصورة مرفقة</small>
         </div>
-        <button type="button" class="primary-btn" style="margin-inline-start:auto" data-act="openServiceRequestModal">
-          ＋ طلب خدمة / مشروع خاص
-        </button>
+        <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="ghost-btn" data-act="go" data-v="orders">📦 تتبع طلبات الخدمات</button>
+          <button type="button" class="primary-btn" data-act="openServiceRequestModal">
+            ＋ طلب خدمة / مشروع خاص
+          </button>
+        </div>
       </div>
 
       <div class="amz-shelf">
@@ -685,6 +738,7 @@ table.cmp th{background:var(--prod)}
 
       <div class="admin-tabs" role="tablist" id="adminTabsBar">
         <button class="admin-tab active" data-act="adminTab" data-tab="orders">🧾 الطلبات الواردة <span id="tabOrdersCount" style="background:var(--red);color:#fff;padding:1px 7px;border-radius:12px;font-size:11px">0</span></button>
+        <button class="admin-tab" data-act="adminTab" data-tab="services">🛠️ الخدمات والمشاريع <span id="tabServicesCount" style="background:var(--blue);color:#fff;padding:1px 7px;border-radius:12px;font-size:11px">0</span></button>
         <button class="admin-tab" data-act="adminTab" data-tab="products">📦 المنتجات ورفع الصور</button>
         <button class="admin-tab super-only" data-act="adminTab" data-tab="college_admins">🔑 حسابات مديري الكليات</button>
         <button class="admin-tab super-only" data-act="adminTab" data-tab="bundles">🎁 الباقات المخفضة</button>
@@ -709,9 +763,10 @@ table.cmp th{background:var(--prod)}
 <!-- MOBILE BOTTOM NAV -->
 <nav class="bottom-nav" aria-label="التنقل السريع">
   <button class="nav-item active" data-act="go" data-v="home"><span>⌂</span><small>الرئيسية</small></button>
-  <button class="nav-item" data-act="go" data-v="catalog"><span>▦</span><small>الأقسام</small></button>
-  <button class="nav-item" data-act="studentAuth"><span>👤</span><small>حسابي</small></button>
+  <button class="nav-item" data-act="go" data-v="services"><span>🛠️</span><small>الخدمات</small></button>
+  <button class="nav-item" data-act="go" data-v="orders"><span>📦</span><small>طلباتي</small></button>
   <button class="nav-item" data-act="go" data-v="cart"><span>🛒</span><small>السلة</small><i id="navCartCount">0</i></button>
+  <button class="nav-item" data-act="studentAuth"><span>👤</span><small>حسابي</small></button>
   <button class="nav-item hidden" id="mobileAdminNavBtn" data-act="adminAccess"><span>⚙️</span><small>الإدارة</small></button>
 </nav>
 
@@ -801,12 +856,9 @@ async function initCloudSync() {
   if (typeof __firebase_config !== 'undefined' && __firebase_config) {
     try {
       firebaseConfig = JSON.parse(__firebase_config);
-      console.log('🔥 Cloud sync: using embedded Firebase config');
     } catch (e) {
       console.warn('Invalid __firebase_config, falling back to project config:', e);
     }
-  } else {
-    console.log('🔥 Cloud sync: using project Firebase config (gam3-6b5e0)');
   }
 
   try {
@@ -824,23 +876,18 @@ async function initCloudSync() {
       try {
         const cred = await signInWithCustomToken(auth, __initial_auth_token);
         cloudUser = cred.user;
-        console.log('✅ Cloud sync: signed in with custom token');
       } catch (e) {
-        console.warn('Custom token failed, falling back to anonymous:', e);
         const cred = await signInAnonymously(auth);
         cloudUser = cred.user;
-        console.log('✅ Cloud sync: signed in anonymously (fallback)');
       }
     } else {
       const cred = await signInAnonymously(auth);
       cloudUser = cred.user;
-      console.log('✅ Cloud sync: signed in anonymously');
     }
 
     cloudReady = true;
     subscribeToCloudStore();
     window.syncServicesFromCloud();
-    console.log('🚀 Cloud sync ready. Firestore live listeners active.');
   } catch (err) {
     console.error('❌ Cloud sync failed, running in local-only mode:', err);
     cloudReady = false;
@@ -940,7 +987,6 @@ window.syncServicesFromCloud = function syncServicesFromCloud() {
     srvDocRef,
     (snap) => {
       if (!snap.exists()) {
-        // دفع البيانات المحلية المبدئية للسحابة أول مرة لو المستند غير موجود
         window.persistServicesData(false);
         return;
       }
@@ -958,10 +1004,12 @@ window.syncServicesFromCloud = function syncServicesFromCloud() {
           const prevLen = serviceRequests.length;
           serviceRequests = data.serviceRequests;
           save('g4_service_requests', serviceRequests);
+          updateAdminOrderBadge();
           if (serviceRequests.length > prevLen && S.adminSession) {
             playOrderAlertBeep();
             toast('🔔 وصل طلب خدمة / مشروع جديد!');
           }
+          if ($('#ordersView').classList.contains('active')) renderOrders();
         }
 
         if ($('#adminView').classList.contains('active') && S.adminSession && S.adminTab === 'services') {
@@ -980,11 +1028,12 @@ window.syncServicesFromCloud = function syncServicesFromCloud() {
 window.persistServicesData = async function persistServicesData(notifyUser = true) {
   save('g4_services', servicesList);
   save('g4_service_requests', serviceRequests);
+  updateAdminOrderBadge();
 
   if (isApplyingCloudServices) return;
 
   if (!cloudReady || !cloudUser || !db) {
-    if (notifyUser) toast('⚠️ جاري الاتصال بالسحابة، حاول بعد ثانية');
+    if (notifyUser) toast('⚠️ تم الحفظ محليًا وجاري المزامنة عند توفر الاتصال');
     return;
   }
 
@@ -1095,6 +1144,15 @@ async function updateOrderStepInCloud(orderId, step) {
   }
 }
 
+async function updateOrderNotesInCloud(orderId, adminNotes) {
+  if (!cloudReady || !cloudUser || !db) return;
+  try {
+    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), { adminNotes });
+  } catch (err) {
+    console.error('Failed to update order notes:', err);
+  }
+}
+
 async function deleteOrderFromCloud(orderId) {
   if (!cloudReady || !cloudUser || !db) return;
   try {
@@ -1140,7 +1198,7 @@ function playOrderAlertBeep() {
 }
 
 /* ضغط الصور المرفوعة من الجهاز تلقائيًا لتقليل حجم Base64 */
-function compressUploadedImage(file, maxWidth = 340, quality = 0.45) {
+function compressUploadedImage(file, maxWidth = 340, quality = 0.45, preserveAlpha = false) {
   return new Promise((resolve, reject) => {
     if (!file) return resolve('');
     const reader = new FileReader();
@@ -1158,7 +1216,8 @@ function compressUploadedImage(file, maxWidth = 340, quality = 0.45) {
         canvas.height = Math.max(1, h);
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
+        const mime = preserveAlpha ? 'image/png' : 'image/jpeg';
+        resolve(canvas.toDataURL(mime, quality));
       };
       img.onerror = reject;
       img.src = e.target.result;
@@ -1175,6 +1234,8 @@ const DEFAULT_CONFIG={
   LOGO_CHAR:'ج',
   LOGO_IMG:'',
   ANNOUNCE_TEXT:'',
+  ANNOUNCE_LINK_SERVICES:false,
+  ANNOUNCE_BTN_TEXT:'🛠️ تصفح الخدمات والمشاريع',
   WHATSAPP:'201000000000',
   FREE_SHIP:1000,
   CURRENCY:'ج.م',
@@ -1188,7 +1249,7 @@ const DEFAULT_CONFIG={
 
 const DEFAULT_SLIDES=[
   {id:'sl1',cls:'s1',eyebrow:'تجهيزات العام الدراسي الجديد',title:'ابدأ جامعتك وأنت مستعد بالكامل',desc:'أدوات الهندسة، مستلزمات الطب، وقطع الإلكترونيات بتوصيل سريع لباب كليتك.',btn:'تسوق حسب الكلية',action:'scroll',target:'collegeSection',emoji:'🎓',items:'📐 🩺 💻',img:''},
-  {id:'sl2',cls:'s2',eyebrow:'باقات التوفير الحصرية',title:'وفر حتى 15% على باقات الكليات',desc:'احصل على كل مستلزمات الترم الأول في باقة واحدة بخصم فوري.',btn:'اكتشف الباقات',action:'scroll',target:'bundleSection',emoji:'🎁',items:'خصم 15%',img:''},
+  {id:'sl2',cls:'s2',eyebrow:'الخدمات الطلابية والمشاريع',title:'تنفيذ مشاريع التخرج والأبحاث باحترافية',desc:'فريق متخصص لمساعدتك في المشاريع البرمجية والهندسية والتصميمات خطوة بخطوة.',btn:'استكشف الخدمات والمشاريع',action:'go',target:'services',emoji:'🛠️',items:'💻 📐 📊',img:''},
   {id:'sl3',cls:'s3',eyebrow:'توصيل مجاني',title:'شحن مجاني للطلبات فوق 1000 ج.م',desc:'استخدم كود الخصم JAM10 عند إتمام الشراء واحصل على 10% خصم إضافي.',btn:'تصفح العروض',action:'dealsOnly',target:'',emoji:'🚚',items:'كود JAM10',img:''}
 ];
 
@@ -1275,6 +1336,27 @@ const byId=id=>products.find(p=>p.id===id);
 const cName=id=>colleges.find(c=>c.id===id)?.name||'كلية أخرى';
 const visibleProducts=()=>products.filter(p=>!p.hidden);
 
+/* قائمة الأدمنز المتاحين لتعيينهم كمسؤولين عن الخدمات */
+function getAvailableServiceAdmins() {
+  const list = [
+    {
+      id: 'super_admin',
+      name: 'الإدارة العامة',
+      phone: CONFIG.ADMIN_PHONE || CONFIG.WHATSAPP || '01000000000',
+      roleLabel: 'الإدارة العامة'
+    }
+  ];
+  (collegeAdmins || []).forEach((ca, idx) => {
+    list.push({
+      id: ca.phone || `col_mgr_${idx}`,
+      name: ca.name,
+      phone: ca.phone || '',
+      roleLabel: `مدير كلية ${cName(ca.collegeId)}`
+    });
+  });
+  return list;
+}
+
 function orderMatchesCollege(order, collegeId) {
   if (!collegeId) return true;
   const colObj = colleges.find(c => c.id === collegeId);
@@ -1292,6 +1374,17 @@ function getScopedOrders() {
   return S.orders.filter(o => orderMatchesCollege(o, S.adminSession.collegeId));
 }
 
+function getScopedServiceRequests() {
+  if (!S.adminSession) return [];
+  if (S.adminSession.type === 'super') return serviceRequests;
+  const myId = S.adminSession.phone || '';
+  const myName = S.adminSession.name || '';
+  return serviceRequests.filter(r =>
+    (r.assignedAdminId && r.assignedAdminId === myId) ||
+    (r.assignedAdminName && r.assignedAdminName === myName)
+  );
+}
+
 function refreshAllUI() {
   applyBrandSettings();
   renderHeroSlides();
@@ -1301,6 +1394,7 @@ function refreshAllUI() {
   renderFeatured();
   renderFilters();
   renderProducts();
+  renderServicesGrid();
   updateAdminOrderBadge();
 }
 
@@ -1326,7 +1420,10 @@ let servicesList = load('g4_services', [
     priceFrom: 500,
     img: '',
     emoji: '💻',
-    desc: 'تنفيذ وتسليم المشاريع مع شرح كامل وتوثيق ودعم فني حتى التسليم.'
+    desc: 'تنفيذ وتسليم المشاريع مع شرح كامل وتوثيق ودعم فني حتى التسليم.',
+    assignedAdminId: 'super_admin',
+    assignedAdminName: 'الإدارة العامة',
+    assignedAdminPhone: DEFAULT_CONFIG.ADMIN_PHONE
   }
 ]);
 
@@ -1339,8 +1436,10 @@ function getServiceWhatsAppUrl(req) {
   let phone = String(req?.phone || '').replace(/[^\d]/g, '');
   if (phone.startsWith('01') && phone.length === 11) {
     phone = '2' + phone;
+  } else if (phone.startsWith('0')) {
+    phone = '20' + phone.slice(1);
   }
-  const msg = `مرحبًا يا ${req?.name || ''}، تم استلام طلبك الخاص بـ (${req?.serviceName || 'الخدمة'}) ونتواصل معك الآن لمناقشة التفاصيل.`;
+  const msg = `مرحبًا يا ${req?.name || ''}، بخصوص طلبك (${req?.id || ''}) الخاص بـ (${req?.serviceName || 'الخدمة'}) — حالته الحالية: ${req?.status || 'جديد'}.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -1360,6 +1459,7 @@ function renderServicesGrid() {
   grid.innerHTML = servicesList.map(srv => `
     <div class="product-card">
       <div class="product-image">
+        ${srv.assignedAdminName ? `<span class="amz-ribbon choice">إشراف: ${esc(srv.assignedAdminName)}</span>` : ''}
         ${srv.img
           ? `<img src="${esc(srv.img)}" alt="${esc(srv.title)}" onerror="this.onerror=null;this.style.display='none';">`
           : `<div class="product-emoji">${esc(srv.emoji || '🛠️')}</div>`
@@ -1373,7 +1473,7 @@ function renderServicesGrid() {
           : ''
         }
         <div class="product-bottom">
-          <button type="button" class="add-btn" data-act="openServiceRequestModal" data-service="${esc(srv.title)}">
+          <button type="button" class="add-btn" data-act="openServiceRequestModal" data-service="${esc(srv.title)}" data-service-id="${esc(srv.id)}">
             📩 طلب الخدمة
           </button>
         </div>
@@ -1385,6 +1485,8 @@ function renderServicesGrid() {
 function openAdminServiceModal(serviceId = null) {
   const srv = serviceId ? (servicesList.find(s => String(s.id) === String(serviceId)) || {}) : {};
   tempAdminServiceImg = srv.img || '';
+  const availableAdmins = getAvailableServiceAdmins();
+  const currentAssignedId = srv.assignedAdminId || 'super_admin';
 
   const modalContent = document.querySelector('#modalContent');
   const modalBack = document.querySelector('#modalBack');
@@ -1402,6 +1504,15 @@ function openAdminServiceModal(serviceId = null) {
         </label>
         <label>أيقونة / إيموجي (في حال عدم وجود صورة)
           <input name="emoji" value="${esc(srv.emoji || '🛠️')}" placeholder="🛠️">
+        </label>
+        <label class="full-field">👤 الأدمن المسؤول عن استلام طلبات هذه الخدمة
+          <select name="assignedAdminId" required>
+            ${availableAdmins.map(adm => `
+              <option value="${esc(adm.id)}" ${currentAssignedId === adm.id ? 'selected' : ''}>
+                ${esc(adm.name)} (${esc(adm.roleLabel)}${adm.phone ? ' - ' + esc(adm.phone) : ''})
+              </option>
+            `).join('')}
+          </select>
         </label>
         <label class="full-field">وصف الخدمة وتفاصيلها
           <textarea name="desc" rows="3" required placeholder="اكتب تفاصيل الخدمة وما يقدمه المشروع للعميل...">${esc(srv.desc || '')}</textarea>
@@ -1452,16 +1563,25 @@ function openAdminServiceModal(serviceId = null) {
   }
 }
 
-function openServiceRequestModal(defaultServiceTitle = '') {
+function openServiceRequestModal(defaultServiceTitle = '', defaultServiceId = '') {
   tempServiceRequestImg = '';
   const u = S.currentUser || {};
+  const matchedSrv = defaultServiceId
+    ? servicesList.find(s => String(s.id) === String(defaultServiceId))
+    : servicesList.find(s => s.title === defaultServiceTitle);
+
   const modalContent = document.querySelector('#modalContent');
   const modalBack = document.querySelector('#modalBack');
   if (!modalContent || !modalBack) return;
 
   modalContent.innerHTML = `
     <h2>طلب خدمة / تنفيذ مشروع</h2>
-    <form id="serviceRequestForm">
+    ${matchedSrv && matchedSrv.assignedAdminName ? `
+      <div class="saved-addr-banner">
+        <span>👤 المسؤول المختص بهذه الخدمة: <b>${esc(matchedSrv.assignedAdminName)}</b></span>
+      </div>
+    ` : ''}
+    <form id="serviceRequestForm" data-service-id="${esc(matchedSrv?.id || '')}">
       <div class="form-grid">
         <label>الاسم بالكامل
           <input name="name" value="${esc(u.name || '')}" required placeholder="اكتب اسمك">
@@ -1539,6 +1659,7 @@ function openServiceRequestModal(defaultServiceTitle = '') {
 /* ===== الحالة ===== */
 const S={
  cart:load('g3_cart',[]),wish:load('g3_wish',[]),orders:load('g3_orders',[]),
+ hiddenCartOrderIds:load('g4_hidden_cart_orders',[]),
  coupon:load('g3_coupon',null),zone:load('g3_zone','campus'),bundles:load('g3_bundles',[]),
  reviews:load('g3_reviews',{}),history:load('g3_hist',[]),theme:load('g3_theme',null),
  currentUser:load('g4_current_user',null),
@@ -1553,11 +1674,21 @@ const S={
  adminLowStockOnly:false,
  adminOrderStatusFilter:'all',
  adminOrderDateFilter:'',
+ adminServiceFilter:'all',
  revealedAdminPasswords:{},
  guestTrack:{id:'',phone:''},
  f:{college:'all',cat:'all',q:'',sort:'popular',max:0,rating:0,stock:false,sale:false}
 };
-const persist=()=>{save('g3_cart',S.cart);save('g3_wish',S.wish);save('g3_orders',S.orders);save('g3_coupon',S.coupon);save('g3_zone',S.zone);save('g3_bundles',S.bundles);save('g4_current_user',S.currentUser)};
+const persist=()=>{
+  save('g3_cart',S.cart);
+  save('g3_wish',S.wish);
+  save('g3_orders',S.orders);
+  save('g4_hidden_cart_orders',S.hiddenCartOrderIds);
+  save('g3_coupon',S.coupon);
+  save('g3_zone',S.zone);
+  save('g3_bundles',S.bundles);
+  save('g4_current_user',S.currentUser);
+};
 
 const isLoggedIn = () => Boolean(S.currentUser || S.adminSession);
 function requireLoginForCheckout() {
@@ -1570,18 +1701,22 @@ function requireLoginForCheckout() {
 function updateAdminOrderBadge(){
   const dot=$('#adminNewOrdersDot');
   const tabBadge=$('#tabOrdersCount');
+  const srvBadge=$('#tabServicesCount');
   if(!S.adminSession){
     if(dot) dot.classList.add('hidden');
     if(tabBadge) tabBadge.textContent='0';
+    if(srvBadge) srvBadge.textContent='0';
     return;
   }
   const scoped=getScopedOrders();
-  const pendingCount=scoped.filter(o=>o.step===0).length;
+  const scopedSrvs=getScopedServiceRequests();
+  const pendingCount=scoped.filter(o=>o.step===0).length + scopedSrvs.filter(r=>r.status==='جديد').length;
   if(dot){
     dot.textContent=pendingCount;
     dot.classList.toggle('hidden',pendingCount===0);
   }
   if(tabBadge) tabBadge.textContent=scoped.length;
+  if(srvBadge) srvBadge.textContent=scopedSrvs.length;
 }
 
 /* ===== المظهر والهوية ===== */
@@ -1597,16 +1732,35 @@ function applyBrandSettings(){
   $('#footerText').textContent=CONFIG.FOOTER;
   const ann=$('#announceBar');
   if(ann){
-    if(CONFIG.ANNOUNCE_TEXT && CONFIG.ANNOUNCE_TEXT.trim()){
-      ann.textContent=CONFIG.ANNOUNCE_TEXT.trim();
+    const hasText = CONFIG.ANNOUNCE_TEXT && CONFIG.ANNOUNCE_TEXT.trim();
+    const hasSrvLink = Boolean(CONFIG.ANNOUNCE_LINK_SERVICES);
+    if(hasText || hasSrvLink){
+      ann.innerHTML = `
+        <span>${esc(hasText ? CONFIG.ANNOUNCE_TEXT.trim() : '🛠️ خدمات الطلاب وتنفيذ المشاريع متاحة الآن')}</span>
+        ${hasSrvLink ? `<button type="button" class="announce-cta-btn" data-act="go" data-v="services">${esc(CONFIG.ANNOUNCE_BTN_TEXT || '🛠️ تصفح الخدمات والمشاريع')} ←</button>` : ''}
+      `;
       ann.classList.remove('hidden');
     }else{
       ann.classList.add('hidden');
     }
   }
   const mark=$('#brandLogo');
-  if(CONFIG.LOGO_IMG) mark.innerHTML=`<img src="${esc(CONFIG.LOGO_IMG)}" alt="${esc(CONFIG.SITE_NAME)}" onerror="this.parentElement.textContent='${esc(CONFIG.LOGO_CHAR)}'">`;
-  else mark.textContent=CONFIG.LOGO_CHAR;
+  if(mark){
+    const fallbackChar = esc(CONFIG.LOGO_CHAR || 'ج');
+    if(CONFIG.LOGO_IMG && CONFIG.LOGO_IMG.trim()){
+      mark.innerHTML=`<img src="${esc(CONFIG.LOGO_IMG.trim())}" alt="${esc(CONFIG.SITE_NAME)}"><span class="avatar-fallback" style="display:none">${fallbackChar}</span>`;
+      const imgEl = mark.querySelector('img');
+      if(imgEl){
+        imgEl.onerror = function(){
+          this.style.display='none';
+          const fb = mark.querySelector('.avatar-fallback');
+          if(fb) fb.style.display='';
+        };
+      }
+    } else {
+      mark.textContent=CONFIG.LOGO_CHAR || 'ج';
+    }
+  }
   const z=zones.find(x=>x.id===S.zone)||zones[0];
   if(z)$('#headerZone').textContent=z.name;
   updateAuthHeaderUI();
@@ -1652,17 +1806,18 @@ function openStudentAuthModal(mode='login', notice=null){
   }
   if(S.currentUser){
     const myOrders=S.orders.filter(o=>o.phone===S.currentUser.phone);
+    const mySrvReqs=serviceRequests.filter(r=>(r.phone||'').replace(/\s/g,'')===(S.currentUser.phone||'').replace(/\s/g,''));
     $('#modalContent').innerHTML=`
       <h2>👤 حساب الطالب</h2>
       <div class="stat-box" style="margin-bottom:16px">
         <div class="stat-ico">🎓</div>
         <div>
           <b>${esc(S.currentUser.name)}</b>
-          <small>📱 ${esc(S.currentUser.phone)} · عدد طلباتك: ${myOrders.length}</small>
+          <small>📱 ${esc(S.currentUser.phone)} · طلبات المتجر: ${myOrders.length} · طلبات الخدمات: ${mySrvReqs.length}</small>
         </div>
       </div>
       <div class="btn-row" style="justify-content:flex-start">
-        <button class="primary-btn" data-act="closeModalGoOrders">📦 عرض طلباتي</button>
+        <button class="primary-btn" data-act="closeModalGoOrders">📦 تتبع طلباتي وإشعاراتي</button>
         <button class="danger-btn" data-act="studentLogout">🚪 تسجيل الخروج</button>
       </div>`;
     window.__modalId=null;
@@ -1910,10 +2065,18 @@ function renderCart(){
  renderCartOrders();
 }
 
+function getVisibleCartPastOrders() {
+  const hiddenSet = new Set(S.hiddenCartOrderIds || []);
+  const base = S.currentUser
+    ? S.orders.filter(o => o.phone === S.currentUser.phone)
+    : S.orders.slice(0, 8);
+  return base.filter(o => !hiddenSet.has(o.id));
+}
+
 function renderCartOrders(){
  const sec=$('#cartOrdersSection');
  if(!sec)return;
- const myOrders=S.currentUser?S.orders.filter(o=>o.phone===S.currentUser.phone):S.orders.slice(0,5);
+ const myOrders=getVisibleCartPastOrders();
  if(!myOrders.length){
   sec.innerHTML='';
   return;
@@ -1921,18 +2084,45 @@ function renderCartOrders(){
  sec.innerHTML=`
   <div class="amz-shelf">
     <div class="shelf-head">
-      <h2>📦 سجل طلباتك السابقة (${myOrders.length})</h2>
-      <button class="link-btn" data-act="go" data-v="orders">فتح صفحة تتبع الطلبات ←</button>
-    </div>
-    ${myOrders.map(o=>`
-      <div class="order-card" style="margin-bottom:10px">
-        <div class="order-top">
-          <div><b>رقم الطلب: ${esc(o.id)}</b> · <span class="muted">${new Date(o.date).toLocaleString('ar-EG')}</span></div>
-          <b style="color:var(--green)">${steps[o.step]||'قيد المراجعة'} · ${money(o.total)}</b>
-        </div>
-        <div style="font-size:13px">${o.items.map(i=>`${esc(i.name)} × ${i.qty}`).join(' · ')}</div>
+      <div>
+        <h2>📦 سجل طلباتك السابقة (${myOrders.length})</h2>
+        <small class="muted">يمكنك إعادة طلب أي فاتورة بضغطة واحدة أو حذفها من السجل</small>
       </div>
-    `).join('')}
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="ghost-btn" data-act="go" data-v="orders">🔍 تتبع الطلبات والإشعارات</button>
+        <button type="button" class="danger-btn" data-act="clearCartPastOrders">🗑️ مسح سجل الطلبات السابقة</button>
+      </div>
+    </div>
+    <div class="past-orders-grid">
+      ${myOrders.map(o=>{
+        const statusText = steps[o.step] || 'قيد المراجعة';
+        const isDone = o.step === 3;
+        const notesCount = Array.isArray(o.adminNotes) ? o.adminNotes.length : 0;
+        return `
+        <article class="past-order-item">
+          <div class="past-order-head">
+            <div>
+              <span class="past-order-id">🧾 ${esc(o.id)}</span>
+              <span class="past-order-date">${new Date(o.date).toLocaleString('ar-EG')}</span>
+            </div>
+            <span class="past-order-status ${isDone?'done':''}">${esc(statusText)}</span>
+          </div>
+          <div class="past-order-body">
+            <div>${(o.items||[]).map(i=>`${esc(i.name)} × <b>${i.qty}</b>`).join(' · ')}</div>
+            <div class="past-order-meta">📍 ${esc(o.zone||'')} · 💳 ${esc(o.pay||'')}</div>
+            ${notesCount ? `<div style="margin-top:6px;font-size:11.5px;color:var(--notei);font-weight:800">🔔 يوجد ${notesCount} إشعار من الإدارة — اضغط تتبع للعرض</div>` : ''}
+          </div>
+          <div class="past-order-foot">
+            <span class="past-order-total">${money(o.total)}</span>
+            <div class="past-order-actions">
+              <button type="button" class="primary-btn" style="padding:5px 12px;font-size:11.5px" data-act="reorder" data-id="${esc(o.id)}">🔄 إعادة الطلب</button>
+              <button type="button" class="ghost-btn" style="padding:5px 10px;font-size:11.5px" data-act="trackSpecificOrder" data-id="${esc(o.id)}" data-phone="${esc(o.phone)}">تتبع</button>
+              <button type="button" class="danger-btn" style="padding:5px 10px;font-size:11.5px" data-act="removePastOrderFromHistory" data-id="${esc(o.id)}">حذف</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>
   </div>`;
 }
 
@@ -2136,7 +2326,7 @@ async function submitOrder(e){
  const t=totals();
  const payLabel=d.walletRef&&d.walletRef.trim()?`${d.pay} (${d.walletRef.trim()})`:d.pay;
  const cleanPhone=d.phone.replace(/\s/g,'');
- const order={id:'AMZ-'+Math.floor(100000+Math.random()*899999),date:Date.now(),step:0,name:d.name.trim(),phone:cleanPhone,university:d.university.trim(),college:d.college,address:d.address.trim(),notes:d.notes||'',ref:(d.ref||'').trim().toUpperCase(),pay:payLabel,zone:t.zone.name,total:t.total,items:S.cart.map(x=>({id:x.id,name:byId(x.id).name,qty:x.qty,price:byId(x.id).price}))};
+ const order={id:'AMZ-'+Math.floor(100000+Math.random()*899999),date:Date.now(),step:0,name:d.name.trim(),phone:cleanPhone,university:d.university.trim(),college:d.college,address:d.address.trim(),notes:d.notes||'',ref:(d.ref||'').trim().toUpperCase(),pay:payLabel,zone:t.zone.name,total:t.total,adminNotes:[],items:S.cart.map(x=>({id:x.id,name:byId(x.id).name,qty:x.qty,price:byId(x.id).price}))};
 
  S.cart.forEach(item=>{
    const prod=byId(item.id);
@@ -2168,7 +2358,7 @@ async function submitOrder(e){
  go('success');
 }
 
-/* ===== صفحة طلباتي ===== */
+/* ===== صفحة طلباتي وتتبع الطلبات والإشعارات ===== */
 function renderOrders(){
  const searchBox=$('#ordersSearchBox');
  const box=$('#ordersList');
@@ -2176,49 +2366,120 @@ function renderOrders(){
 
  if(S.currentUser){
   searchBox.innerHTML=`
-    <div class="shelf-head" style="margin-bottom:0">
+    <div class="shelf-head" style="margin-bottom:10px">
       <div>
         <h3 style="margin:0;font-size:16px">📦 سجل طلباتك المسجلة برقم (${esc(S.currentUser.phone)})</h3>
-        <small class="muted">يمكنك إلغاء أي طلب قبل انتقاله لمرحلة التجهيز، أو إعادة طلب أي فاتورة سابقة بضغطة واحدة.</small>
+        <small class="muted">يمكنك متابعة حالة كل طلب، قراءة إشعارات الإدارة المرسلة لك، أو البحث برقم طلب محدد.</small>
       </div>
-      <button class="ghost-btn" data-act="studentAuth">✏️ تعديل بياناتي وعنواني</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="ghost-btn" data-act="go" data-v="services">🛠️ طلب خدمة / مشروع</button>
+        <button class="ghost-btn" data-act="studentAuth">👤 حسابي</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input class="admin-input" id="guestTrackOrderId" value="${esc(S.guestTrack.id)}" placeholder="تتبع رقم طلب إضافي (مثال: AMZ-123456 أو SRV-123456)" style="flex:1;min-width:220px;text-transform:uppercase">
+      <button class="primary-btn" data-act="guestTrackSearch">🔍 بحث برقم الطلب</button>
+      ${S.guestTrack.id?`<button class="ghost-btn" data-act="guestTrackClear">عرض كل طلباتي</button>`:''}
     </div>`;
 
-  const list = S.orders.filter(o => o.phone === S.currentUser.phone);
-  if(!list.length){
-   box.innerHTML='<div class="empty-cart"><span>📦</span><h3>لا توجد طلبات في حسابك حتى الآن</h3><p>ابدأ تسوق مستلزمات كليتك الآن!</p><button class="primary-btn" data-act="go" data-v="catalog">ابدأ التسوق الآن</button></div>';
+  const userPhoneClean = (S.currentUser.phone||'').replace(/[\s-]/g,'');
+  let storeList = S.orders.filter(o => (o.phone||'').replace(/[\s-]/g,'') === userPhoneClean);
+  let srvList = serviceRequests.filter(r => (r.phone||'').replace(/[\s-]/g,'') === userPhoneClean);
+
+  if(S.guestTrack.id){
+    const qId = norm(S.guestTrack.id);
+    storeList = S.orders.filter(o => norm(o.id) === qId);
+    srvList = serviceRequests.filter(r => norm(r.id) === qId);
+  }
+
+  if(!storeList.length && !srvList.length){
+   box.innerHTML='<div class="empty-cart"><span>📦</span><h3>لا توجد طلبات مطابقة حاليًا</h3><p>ابدأ تسوق مستلزمات كليتك أو اطلب خدمة/مشروع الآن!</p><div class="btn-row"><button class="primary-btn" data-act="go" data-v="catalog">تصفح المتجر</button><button class="ghost-btn" data-act="go" data-v="services">الخدمات والمشاريع</button></div></div>';
    return;
   }
-  box.innerHTML = list.map(o => renderSingleOrderCard(o)).join('');
+
+  let html = '';
+  if(srvList.length){
+    html += `<h3 style="margin:6px 0 12px;font-size:17px">🛠️ طلبات الخدمات والمشاريع (${srvList.length})</h3>`;
+    html += srvList.map(r => renderSingleServiceOrderCard(r)).join('');
+  }
+  if(storeList.length){
+    html += `<h3 style="margin:14px 0 12px;font-size:17px">🛒 طلبات المتجر (${storeList.length})</h3>`;
+    html += storeList.map(o => renderSingleOrderCard(o)).join('');
+  }
+  box.innerHTML = html;
  } else {
   searchBox.innerHTML=`
     <div class="shelf-head" style="margin-bottom:8px">
       <div>
-        <h3 style="margin:0;font-size:16px">🔒 تتبع شحنتك بأمان وخصوصية</h3>
-        <small class="muted">أدخل رقم الطلب ورقم الموبايل المسجل في الطلب معًا لعرض التفاصيل، أو سجّل الدخول لعرض كل طلباتك تلقائيًا.</small>
+        <h3 style="margin:0;font-size:16px">🔍 تتبع طلبك وإشعارات الإدارة</h3>
+        <small class="muted">أدخل <b>رقم الطلب</b> (مثل AMZ-123456 أو SRV-123456) و<b>رقم الموبايل</b> المسجل بالطلب، أو سجّل الدخول لعرض كل طلباتك تلقائيًا.</small>
       </div>
       <button class="ghost-btn" data-act="studentAuth">👤 تسجيل الدخول لعرض طلباتي</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <input class="admin-input" id="guestTrackOrderId" value="${esc(S.guestTrack.id)}" placeholder="رقم الطلب (مثال: AMZ-123456)" style="flex:1;min-width:190px;text-transform:uppercase">
+      <input class="admin-input" id="guestTrackOrderId" value="${esc(S.guestTrack.id)}" placeholder="رقم الطلب (AMZ-xxxxxx أو SRV-xxxxxx)" style="flex:1;min-width:190px;text-transform:uppercase">
       <input class="admin-input" id="guestTrackPhone" value="${esc(S.guestTrack.phone)}" inputmode="tel" placeholder="رقم الموبايل المسجل بالطلب (01xxxxxxxxx)" style="flex:1;min-width:210px">
       <button class="primary-btn" data-act="guestTrackSearch">🔍 تتبع الطلب</button>
       ${S.guestTrack.id||S.guestTrack.phone?`<button class="ghost-btn" data-act="guestTrackClear">مسح</button>`:''}
     </div>`;
 
   if(!S.guestTrack.id || !S.guestTrack.phone){
-   box.innerHTML='<div class="empty-cart"><span>🔐</span><h3>البيانات محمية للخصوصية</h3><p>يرجى إدخال <b>رقم الطلب</b> و<b>رقم الموبايل</b> معًا أعلاه، أو تسجيل الدخول لحسابك.</p></div>';
+   box.innerHTML='<div class="empty-cart"><span>🔐</span><h3>أدخل رقم الطلب ورقم الموبايل للتتبع</h3><p>ستظهر لك حالة الطلب ومراحل التوصيل وأي إشعارات أو رسائل مرسلة لك من الإدارة.</p></div>';
    return;
   }
   const qId = norm(S.guestTrack.id);
   const qPhone = S.guestTrack.phone.replace(/[\s-]/g,'');
-  const matched = S.orders.filter(o => norm(o.id) === qId && (o.phone||'').replace(/[\s-]/g,'') === qPhone);
-  if(!matched.length){
+  const matchedStore = S.orders.filter(o => norm(o.id) === qId && (o.phone||'').replace(/[\s-]/g,'') === qPhone);
+  const matchedSrv = serviceRequests.filter(r => norm(r.id) === qId && (r.phone||'').replace(/[\s-]/g,'') === qPhone);
+
+  if(!matchedStore.length && !matchedSrv.length){
    box.innerHTML='<div class="empty-cart"><span>🔎</span><h3>لم نجد طلبًا يطابق رقم الطلب ورقم الموبايل المدخلين</h3><p>تأكد من كتابة رقم الطلب ورقم الموبايل بشكل صحيح.</p></div>';
    return;
   }
-  box.innerHTML = matched.map(o => renderSingleOrderCard(o)).join('');
+  box.innerHTML = [
+    ...matchedSrv.map(r => renderSingleServiceOrderCard(r)),
+    ...matchedStore.map(o => renderSingleOrderCard(o))
+  ].join('');
  }
+}
+
+function renderAdminNotesBlock(notesList) {
+  if (!Array.isArray(notesList) || !notesList.length) return '';
+  return `
+    <div class="order-admin-notes">
+      <div class="order-admin-notes-title">🔔 إشعارات ورسائل المتابعة من الإدارة (${notesList.length})</div>
+      ${notesList.map(n => `
+        <div class="order-admin-note-item">
+          <div>${esc(n.text)}</div>
+          <small>بواسطة: ${esc(n.sender || 'الإدارة')} · ${n.date ? new Date(n.date).toLocaleString('ar-EG') : ''}</small>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+function renderSingleServiceOrderCard(r) {
+  const srvSteps = ['جديد', 'قيد المراجعة', 'جاري التنفيذ', 'مكتمل'];
+  const currentIdx = Math.max(0, srvSteps.indexOf(r.status));
+  const isCancelled = r.status === 'ملغي';
+  return `
+  <div class="order-card" style="border-right:4px solid var(--orange)">
+    <div class="order-top">
+      <div>
+        <span class="badge-pill role-orders" style="margin-left:6px">🛠️ خدمة / مشروع</span>
+        <b>رقم الطلب: ${esc(r.id)}</b> · <span class="muted">${r.date ? new Date(r.date).toLocaleString('ar-EG') : ''}</span>
+      </div>
+      <b style="color:${isCancelled?'var(--red)':'var(--blue)'}">الحالة: ${esc(r.status || 'جديد')}</b>
+    </div>
+    ${!isCancelled ? `
+      <div class="stepper">${srvSteps.map((s,i)=>`<div class="step ${i<=currentIdx?'done':''}"><i>${i<=currentIdx?'✓':i+1}</i>${s}</div>`).join('')}</div>
+    ` : ''}
+    <div style="font-size:13px;line-height:1.7">
+      <div><b>الخدمة المطلوبة:</b> ${esc(r.serviceName || '')}</div>
+      <div><b>التفاصيل:</b> ${esc(r.details || '')}</div>
+      ${r.assignedAdminName ? `<div class="muted">👤 المسؤول المختص: <b>${esc(r.assignedAdminName)}</b></div>` : ''}
+    </div>
+    ${renderAdminNotesBlock(r.adminNotes)}
+  </div>`;
 }
 
 function renderSingleOrderCard(o){
@@ -2243,6 +2504,7 @@ function renderSingleOrderCard(o){
         ${canCancel?`<button class="danger-btn" data-act="cancelStudentOrder" data-id="${esc(o.id)}">✕ إلغاء الطلب</button>`:''}
       </div>
     </div>
+    ${renderAdminNotesBlock(o.adminNotes)}
   </div>`;
 }
 
@@ -2268,12 +2530,125 @@ async function cancelStudentOrder(orderId){
  const o=S.orders.find(x=>x.id===orderId);
  if(!o){toast('الطلب غير موجود');return}
  if(o.step!==0){toast('لا يمكن إلغاء الطلب بعد بدء التجهيز');return}
- if(!confirm('هل أنت متأكد من إلغاء هذا الطلب؟')) return;
- S.orders=S.orders.filter(x=>x.id!==orderId);
- persist();
- await deleteOrderFromCloud(orderId);
- renderOrders();updateAdminOrderBadge();
- toast('✓ تم إلغاء الطلب');
+ openConfirmDialog('هل أنت متأكد من إلغاء هذا الطلب؟', async () => {
+   S.orders=S.orders.filter(x=>x.id!==orderId);
+   persist();
+   await deleteOrderFromCloud(orderId);
+   renderOrders();renderCartOrders();updateAdminOrderBadge();
+   toast('✓ تم إلغاء الطلب');
+ });
+}
+
+/* نافذة تأكيد مخصصة بدون confirm() المدمجة */
+function openConfirmDialog(message, onConfirm) {
+  const mc = $('#modalContent');
+  const mb = $('#modalBack');
+  if (!mc || !mb) return;
+  mc.innerHTML = `
+    <div style="max-width:400px;margin:auto;text-align:center;padding:10px 4px">
+      <div style="font-size:38px;margin-bottom:8px">⚠️</div>
+      <h3 style="margin:0 0 8px">تأكيد الإجراء</h3>
+      <p style="font-size:14px;color:var(--ink);margin:0 0 18px">${esc(message)}</p>
+      <div class="btn-row">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="button" class="danger-btn" id="confirmDialogYesBtn" style="padding:8px 18px;font-size:13px">نعم، تأكيد</button>
+      </div>
+    </div>`;
+  mb.classList.remove('hidden');
+  $('#confirmDialogYesBtn')?.addEventListener('click', async () => {
+    closeModal();
+    if (typeof onConfirm === 'function') await onConfirm();
+  }, { once: true });
+}
+
+/* نافذة إرسال إشعار من الأدمن للمستخدم بخصوص طلبه */
+function openAdminNotifyOrderModal(orderType, orderId) {
+  const isSrv = orderType === 'service';
+  const orderObj = isSrv
+    ? serviceRequests.find(r => String(r.id) === String(orderId))
+    : S.orders.find(o => String(o.id) === String(orderId));
+
+  if (!orderObj) {
+    toast('الطلب غير موجود');
+    return;
+  }
+
+  const existingNotes = Array.isArray(orderObj.adminNotes) ? orderObj.adminNotes : [];
+  const rawPhone = String(orderObj.phone || '').replace(/\D/g, '');
+  const cleanWaPhone = rawPhone.startsWith('0') ? '20' + rawPhone.slice(1) : (rawPhone.startsWith('20') ? rawPhone : '20' + rawPhone);
+
+  $('#modalContent').innerHTML = `
+    <h2>🔔 إرسال إشعار ومتابعة للعميل</h2>
+    <div class="saved-addr-banner">
+      <span>العميل: <b>${esc(orderObj.name)}</b> (${esc(orderObj.phone)}) · رقم الطلب: <b>${esc(orderObj.id)}</b></span>
+    </div>
+    <form id="adminSendOrderNoticeForm" data-order-type="${esc(orderType)}" data-order-id="${esc(orderId)}">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <label>رسالة الإشعار للمستخدم (ستظهر له فورًا عند تتبع طلبه)
+          <textarea name="noticeText" id="adminNoticeTextArea" rows="3" required placeholder="مثال: تم تجهيز طلبك وسيتم التواصل معك خلال ساعة للتسليم، أو يرجى تأكيد تفاصيل المشروع..."></textarea>
+        </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="ghost-btn" style="font-size:11px;padding:4px 10px" data-act="fillNoticeTemplate" data-tpl="تم استلام طلبك بنجاح وجاري البدء في التنفيذ الآن.">+ تم الاستلام والتنفيذ</button>
+          <button type="button" class="ghost-btn" style="font-size:11px;padding:4px 10px" data-act="fillNoticeTemplate" data-tpl="طلبك جاهز للتسليم! سيتواصل معك المندوب قريبًا.">+ جاهز للتسليم</button>
+          <button type="button" class="ghost-btn" style="font-size:11px;padding:4px 10px" data-act="fillNoticeTemplate" data-tpl="يرجى التواصل معنا عبر واتساب لاستكمال بعض التفاصيل الخاصة بطلبك.">+ طلب توضيح</button>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:16px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إغلاق</button>
+        <button type="submit" class="primary-btn">📨 حفظ وإرسال الإشعار للمستخدم</button>
+        <button type="button" class="wa-btn" id="saveAndOpenWaNoticeBtn" data-phone="${esc(cleanWaPhone)}">💬 حفظ وفتح واتساب</button>
+      </div>
+    </form>
+    ${existingNotes.length ? `
+      <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
+        <b style="font-size:13px">سجل الإشعارات السابقة لهذا الطلب (${existingNotes.length}):</b>
+        ${renderAdminNotesBlock(existingNotes)}
+      </div>
+    ` : ''}`;
+  window.__modalId = null;
+  $('#modalBack').classList.remove('hidden');
+
+  $('#saveAndOpenWaNoticeBtn')?.addEventListener('click', async () => {
+    const form = $('#adminSendOrderNoticeForm');
+    const txt = ($('#adminNoticeTextArea')?.value || '').trim();
+    if (!txt) {
+      toast('اكتب نص الإشعار أولًا');
+      return;
+    }
+    await saveAdminNoticeToOrder(orderType, orderId, txt);
+    const waMsg = encodeURIComponent(`مرحبًا ${orderObj.name}، إشعار بخصوص طلبك رقم ${orderObj.id} من ${CONFIG.SITE_NAME}:\n${txt}`);
+    window.open(`https://wa.me/${cleanWaPhone}?text=${waMsg}`, '_blank', 'noopener');
+    closeModal();
+  });
+}
+
+async function saveAdminNoticeToOrder(orderType, orderId, text) {
+  const senderName = S.adminSession?.name || 'الإدارة';
+  const noteObj = {
+    id: 'NTC-' + Date.now(),
+    text,
+    sender: senderName,
+    date: Date.now()
+  };
+
+  if (orderType === 'service') {
+    const idx = serviceRequests.findIndex(r => String(r.id) === String(orderId));
+    if (idx > -1) {
+      const prev = Array.isArray(serviceRequests[idx].adminNotes) ? serviceRequests[idx].adminNotes : [];
+      serviceRequests[idx].adminNotes = [noteObj, ...prev];
+      await window.persistServicesData(false);
+    }
+  } else {
+    const idx = S.orders.findIndex(o => String(o.id) === String(orderId));
+    if (idx > -1) {
+      const prev = Array.isArray(S.orders[idx].adminNotes) ? S.orders[idx].adminNotes : [];
+      S.orders[idx].adminNotes = [noteObj, ...prev];
+      persist();
+      await updateOrderNotesInCloud(orderId, S.orders[idx].adminNotes);
+    }
+  }
+  toast('✓ تم إرسال وحفظ الإشعار في سجل الطلب للمستخدم');
+  if ($('#adminView').classList.contains('active')) renderAdmin();
 }
 
 /* ================= طباعة الفاتورة ================= */
@@ -2382,29 +2757,12 @@ function renderAdmin(){
 
   $$('.admin-tab.super-only').forEach(btn => btn.classList.toggle('hidden', !isSuper));
   if (!isSuper) {
-    if (S.adminTab !== 'orders' && S.adminTab !== 'products') S.adminTab = 'orders';
+    if (S.adminTab !== 'orders' && S.adminTab !== 'products' && S.adminTab !== 'services') S.adminTab = 'orders';
     S.adminCollegeFilter = sessionColId;
   }
 
-  const tabsWrap = document.querySelector('.admin-tabs') || document.querySelector('#adminTabs');
-  if (tabsWrap && isSuper) {
-    let srvTabBtn = tabsWrap.querySelector('[data-tab="services"]');
-    if (!srvTabBtn) {
-      tabsWrap.insertAdjacentHTML('beforeend', `<button type="button" class="admin-tab super-only" data-tab="services">🛠️ الخدمات والمشاريع</button>`);
-      srvTabBtn = tabsWrap.querySelector('[data-tab="services"]');
-    }
-    if (srvTabBtn && !srvTabBtn.dataset.boundServicesTab) {
-      srvTabBtn.dataset.boundServicesTab = '1';
-      srvTabBtn.addEventListener('click', (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        S.adminTab = 'services';
-        renderAdmin();
-      });
-    }
-  }
-
   const scopedOrders = getScopedOrders();
+  const scopedServiceReqs = getScopedServiceRequests();
   const scopedProducts = isSuper ? products : products.filter(p => p.college === sessionColId);
   const totalRev = scopedOrders.reduce((s,o)=>s+o.total,0);
   const newOrders = scopedOrders.filter(o=>o.step===0).length;
@@ -2412,12 +2770,9 @@ function renderAdmin(){
 
   $('#adminStats').innerHTML=`
     <div class="stat-box"><div class="stat-ico">🧾</div><div><b>${scopedOrders.length} <small style="color:var(--green);font-size:12px">(${newOrders} جديد)</small></b><small>${isSuper?'إجمالي الطلبات الواردة':'طلبات الكلية الواردة'}</small></div></div>
+    <div class="stat-box"><div class="stat-ico">🛠️</div><div><b>${scopedServiceReqs.length} <small style="color:var(--blue);font-size:12px">(${scopedServiceReqs.filter(r=>r.status==='جديد').length} جديد)</small></b><small>${isSuper?'طلبات الخدمات والمشاريع':'طلبات خدماتك المعينة'}</small></div></div>
     <div class="stat-box"><div class="stat-ico">💰</div><div><b>${money(totalRev)}</b><small>${isSuper?'إجمالي المبيعات':'مبيعات الكلية'}</small></div></div>
     <div class="stat-box"><div class="stat-ico">📦</div><div><b>${scopedProducts.length} <small class="low-stock-warn" style="font-size:11px">(${lowStockItems.length} نواقص)</small></b><small>${isSuper?'إجمالي المنتجات':'منتجات الكلية'}</small></div></div>
-    ${isSuper
-      ? `<div class="stat-box"><div class="stat-ico">👥</div><div><b>${users.length}</b><small>الطلاب المسجلين</small></div></div>`
-      : `<div class="stat-box"><div class="stat-ico">🔑</div><div><b style="font-size:15px">${sessionPerm==='full'?'إدارة كاملة':'طلبات فقط'}</b><small>صلاحية الحساب</small></div></div>`
-    }
   `;
 
   const lowAlertBox = $('#adminLowStockAlert');
@@ -2467,7 +2822,7 @@ function renderAdmin(){
         <div class="admin-bar">
           <div>
             <h3 style="margin:0">🧾 إدارة الطلبات الواردة مباشرة (${filteredOrders.length} من ${scopedOrders.length})</h3>
-            <small class="muted">${isSuper?'تصل جميع طلبات الطلاب هنا لحظيًا':'تصل هنا طلبات طلاب كلية '+esc(cName(sessionColId))+' لحظيًا'}</small>
+            <small class="muted">${isSuper?'تصل جميع طلبات الطلاب هنا لحظيًا ويمكنك إرسال إشعارات متابعة للعميل':'تصل هنا طلبات طلاب كلية '+esc(cName(sessionColId))+' لحظيًا'}</small>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <input type="date" class="admin-input" id="adminOrderDateInput" value="${esc(S.adminOrderDateFilter)}" title="تصفية بالتاريخ" style="height:36px">
@@ -2487,11 +2842,12 @@ function renderAdmin(){
         ${!filteredOrders.length?'<div class="empty-state"><span>🧾</span><h3>لا توجد طلبات مطابقة للتصفية الحالية</h3><p>جرّب تغيير فلتر الحالة أو التاريخ لعرض الطلبات.</p></div>':`
         <div class="table-wrap">
           <table class="admin-table">
-            <thead><tr><th>رقم الطلب</th><th>بيانات الطالب</th><th>الكلية والعنوان</th><th>المنتجات المطلوبة</th><th>الإجمالي والدفع</th><th>حالة الشحنة</th><th>إجراءات</th></tr></thead>
+            <thead><tr><th>رقم الطلب</th><th>بيانات الطالب</th><th>الكلية والعنوان</th><th>المنتجات المطلوبة</th><th>الإجمالي والدفع</th><th>حالة الشحنة</th><th>إجراءات وإشعار العميل</th></tr></thead>
             <tbody>
               ${filteredOrders.map(o=>{
                 const cleanPhone=(o.phone||'').replace(/^0/,'20');
                 const waText=encodeURIComponent(`مرحبًا ${o.name}، بخصوص طلبك رقم ${o.id} من متجر ${CONFIG.SITE_NAME}. حالته الحالية: ${steps[o.step]}`);
+                const notesCount = Array.isArray(o.adminNotes) ? o.adminNotes.length : 0;
                 return `
                 <tr style="${o.step===0?'background:var(--note)':''}">
                   <td><b>${esc(o.id)}</b>${o.step===0?'<br><span style="background:var(--red);color:#fff;font-size:10px;padding:1px 6px;border-radius:4px">جديد</span>':''}<br><small class="muted">${new Date(o.date).toLocaleString('ar-EG')}</small></td>
@@ -2506,7 +2862,8 @@ function renderAdmin(){
                   </td>
                   <td>
                     <div style="display:flex;gap:6px;flex-wrap:wrap">
-                      <button class="ghost-btn" style="padding:6px 10px;font-size:12px" data-act="adminPrintOrder" data-id="${esc(o.id)}" title="طباعة بوليصة شحن / فاتورة مصغرة">🖨️ طباعة الفاتورة</button>
+                      <button type="button" class="primary-btn" style="padding:5px 10px;font-size:11.5px" data-act="openAdminNotifyModal" data-otype="store" data-id="${esc(o.id)}">🔔 إشعار العميل ${notesCount?`(${notesCount})`:''}</button>
+                      <button class="ghost-btn" style="padding:6px 10px;font-size:12px" data-act="adminPrintOrder" data-id="${esc(o.id)}" title="طباعة بوليصة شحن / فاتورة مصغرة">🖨️ فاتورة</button>
                       <a class="wa-btn" href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener">💬 واتساب</a>
                       ${isSuper?`<button class="danger-btn" data-act="adminDelOrder" data-id="${esc(o.id)}">حذف</button>`:''}
                     </div>
@@ -2522,13 +2879,19 @@ function renderAdmin(){
       renderAdmin();
     });
   }
-  else if(S.adminTab==='services' && isSuper){
+  else if(S.adminTab==='services'){
+    const filteredSrvReqs = scopedServiceReqs.filter(r =>
+      S.adminServiceFilter === 'all' || String(r.serviceName) === String(S.adminServiceFilter)
+    );
+    const uniqueSrvNames = [...new Set(scopedServiceReqs.map(r => r.serviceName).filter(Boolean))];
+
     box.innerHTML=`
+      ${isSuper ? `
       <div class="admin-panel" style="margin-bottom:18px">
         <div class="admin-bar">
           <div>
-            <h3 style="margin:0">🛠️ إدارة الخدمات المتاحة (${servicesList.length})</h3>
-            <small class="muted">إضافة وتعديل وحذف الخدمات المعروضة في صفحة الخدمات والمشاريع</small>
+            <h3 style="margin:0">🛠️ إدارة الخدمات وتعيين المسؤولين (${servicesList.length})</h3>
+            <small class="muted">إضافة وتعديل الخدمات وتحديد الأدمن المسؤول عن استلام طلبات كل خدمة</small>
           </div>
           <button type="button" class="primary-btn" data-act="openAddServiceModal">＋ إضافة خدمة جديدة</button>
         </div>
@@ -2539,6 +2902,7 @@ function renderAdmin(){
             <thead>
               <tr>
                 <th>الخدمة</th>
+                <th>الأدمن المسؤول</th>
                 <th>الوصف</th>
                 <th>يبدأ من</th>
                 <th>إجراءات</th>
@@ -2556,6 +2920,10 @@ function renderAdmin(){
                       <b>${esc(s.title)}</b>
                     </div>
                   </td>
+                  <td>
+                    <span class="badge-pill role-full">👤 ${esc(s.assignedAdminName || 'الإدارة العامة')}</span>
+                    ${s.assignedAdminPhone ? `<br><small class="muted">${esc(s.assignedAdminPhone)}</small>` : ''}
+                  </td>
                   <td><small class="muted">${esc(s.desc || '')}</small></td>
                   <td><b>${money(s.priceFrom || 0)}</b></td>
                   <td>
@@ -2570,38 +2938,46 @@ function renderAdmin(){
           </table>
         </div>`}
       </div>
+      ` : ''}
 
       <div class="admin-panel">
         <div class="admin-bar">
           <div>
-            <h3 style="margin:0">📩 طلبات الخدمات والمشاريع الواردة (${serviceRequests.length})</h3>
-            <small class="muted">مراجعة تفاصيل طلبات العملاء والصور المرفقة والتواصل المباشر عبر واتساب</small>
+            <h3 style="margin:0">📩 ${isSuper ? 'طلبات الخدمات والمشاريع الواردة' : 'طلبات الخدمات المعينة لك'} (${filteredSrvReqs.length})</h3>
+            <small class="muted">مراجعة تفاصيل طلبات العملاء والصور المرفقة وإرسال إشعارات المتابعة للعميل</small>
           </div>
+          ${uniqueSrvNames.length > 1 ? `
+            <select class="admin-input" id="adminServiceFilterSelect" style="height:36px">
+              <option value="all">كل الخدمات (${scopedServiceReqs.length})</option>
+              ${uniqueSrvNames.map(sn => `<option value="${esc(sn)}" ${S.adminServiceFilter===sn?'selected':''}>${esc(sn)}</option>`).join('')}
+            </select>
+          ` : ''}
         </div>
 
-        ${!serviceRequests.length ? '<div class="empty-state"><span>📩</span><h3>لا توجد طلبات خدمات أو مشاريع حتى الآن</h3><p>عند إرسال أي طلب من صفحة الخدمات سيظهر هنا فورًا.</p></div>' : `
+        ${!filteredSrvReqs.length ? '<div class="empty-state"><span>📩</span><h3>لا توجد طلبات خدمات أو مشاريع مطابقة</h3><p>عند إرسال أي طلب خدمة سيظهر للمسؤول المعين هنا فورًا.</p></div>' : `
         <div class="table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
                 <th>رقم الطلب والتاريخ</th>
                 <th>بيانات العميل</th>
-                <th>الخدمة المطلوبة</th>
+                <th>الخدمة والمسؤول</th>
                 <th>الوصف والتفاصيل</th>
                 <th>الصورة المرفقة</th>
                 <th>الحالة</th>
-                <th>إجراءات</th>
+                <th>إجراءات وإشعار العميل</th>
               </tr>
             </thead>
             <tbody>
-              ${serviceRequests.map(r => {
+              ${filteredSrvReqs.map(r => {
                 const rawPhone = (r.phone || '').replace(/\D/g, '');
                 const cleanPhone = rawPhone.startsWith('0') ? '20' + rawPhone.slice(1) : (rawPhone.startsWith('20') ? rawPhone : '20' + rawPhone);
                 const waMsg = encodeURIComponent(`مرحبًا ${r.name || ''}، بخصوص طلب الخدمة/المشروع (${r.serviceName || ''}) رقم ${r.id}، تم استلام طلبك وجاري المتابعة معك.`);
+                const notesCount = Array.isArray(r.adminNotes) ? r.adminNotes.length : 0;
                 return `
-                  <tr>
+                  <tr style="${r.status==='جديد'?'background:var(--note)':''}">
                     <td>
-                      <b>${esc(r.id)}</b><br>
+                      <b>${esc(r.id)}</b>${r.status==='جديد'?' <span style="background:var(--red);color:#fff;font-size:10px;padding:1px 6px;border-radius:4px">جديد</span>':''}<br>
                       <small class="muted">${r.date ? new Date(r.date).toLocaleString('ar-EG') : ''}</small>
                     </td>
                     <td>
@@ -2609,8 +2985,11 @@ function renderAdmin(){
                       <small class="muted">${esc(r.phone || '')}</small>
                       ${r.address ? `<br><small class="muted">${esc(r.address)}</small>` : ''}
                     </td>
-                    <td><b>${esc(r.serviceName || '')}</b></td>
-                    <td style="max-width:260px"><small>${esc(r.details || '')}</small></td>
+                    <td>
+                      <b>${esc(r.serviceName || '')}</b><br>
+                      <small class="badge-pill role-orders">👤 ${esc(r.assignedAdminName || 'الإدارة العامة')}</small>
+                    </td>
+                    <td style="max-width:250px"><small>${esc(r.details || '')}</small></td>
                     <td>
                       ${r.img
                         ? `<a href="${esc(r.img)}" target="_blank" rel="noopener" title="فتح الصورة بالحجم الكامل">
@@ -2628,8 +3007,9 @@ function renderAdmin(){
                     </td>
                     <td>
                       <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="primary-btn" style="padding:5px 10px;font-size:11.5px" data-act="openAdminNotifyModal" data-otype="service" data-id="${esc(r.id)}">🔔 إشعار العميل ${notesCount?`(${notesCount})`:''}</button>
                         <a class="wa-btn" href="https://wa.me/${cleanPhone}?text=${waMsg}" target="_blank" rel="noopener">💬 واتساب</a>
-                        <button type="button" class="danger-btn" data-act="deleteServiceReq" data-id="${esc(r.id)}">حذف</button>
+                        ${isSuper ? `<button type="button" class="danger-btn" data-act="deleteServiceReq" data-id="${esc(r.id)}">حذف</button>` : ''}
                       </div>
                     </td>
                   </tr>
@@ -2639,6 +3019,11 @@ function renderAdmin(){
           </table>
         </div>`}
       </div>`;
+
+    $('#adminServiceFilterSelect')?.addEventListener('change', e => {
+      S.adminServiceFilter = e.target.value;
+      renderAdmin();
+    });
 
     box.querySelectorAll('[data-service-req-status]').forEach(sel => {
       sel.addEventListener('change', async () => {
@@ -2719,7 +3104,7 @@ function renderAdmin(){
         <div class="admin-bar">
           <div>
             <h3 style="margin:0">🔑 إدارة حسابات وصلاحيات مديري الكليات (${collegeAdmins.length})</h3>
-            <small class="muted">أنشئ حسابًا أو أكثر لكل كلية برقم هاتف وكلمة سر مشفرة العرض وحدد صلاحية كل شخص</small>
+            <small class="muted">أنشئ حسابًا أو أكثر لكل كلية برقم هاتف وكلمة سر وحدد صلاحية كل شخص (ويمكن تعيينهم كمسؤولين عن الخدمات)</small>
           </div>
           <button class="primary-btn" data-act="adminCollegeManagerModal" data-idx="-1">＋ إضافة حساب مدير كلية</button>
         </div>
@@ -2883,7 +3268,7 @@ function renderAdmin(){
     box.innerHTML=`
       <div class="admin-panel">
         <div class="admin-bar">
-          <div><h3 style="margin:0">التحكم في واجهة الموقع والبنرات (Slider)</h3><small class="muted">تعديل نصوص وصور وألوان البنرات الرئيسية</small></div>
+          <div><h3 style="margin:0">التحكم في واجهة الموقع والبنرات (Slider)</h3><small class="muted">تعديل نصوص وصور وألوان ووجهات أزرار البنرات الرئيسية</small></div>
           <button class="primary-btn" data-act="adminAddSlide">＋ إضافة بنر جديد</button>
         </div>
         ${slides.map((sl,idx)=>`
@@ -2897,6 +3282,15 @@ function renderAdmin(){
               <label>العنوان الرئيسي<input name="title" value="${esc(sl.title)}" required></label>
               <label class="full-field">الوصف<input name="desc" value="${esc(sl.desc)}" required></label>
               <label>نص الزر<input name="btn" value="${esc(sl.btn)}" required></label>
+              <label>وجهة الزر عند الضغط
+                <select name="destPreset">
+                  <option value="go:services" ${(sl.action==='go'&&sl.target==='services')?'selected':''}>🛠️ صفحة الخدمات والمشاريع</option>
+                  <option value="go:catalog" ${(sl.action==='go'&&sl.target==='catalog')?'selected':''}>📦 صفحة كل المنتجات</option>
+                  <option value="dealsOnly:" ${sl.action==='dealsOnly'?'selected':''}>🔥 صفحة العروض والتخفيضات</option>
+                  <option value="scroll:collegeSection" ${(sl.action==='scroll'&&sl.target==='collegeSection')?'selected':''}>🎓 قسم الكليات بالرئيسية</option>
+                  <option value="scroll:bundleSection" ${(sl.action==='scroll'&&sl.target==='bundleSection')?'selected':''}>🎁 قسم الباقات بالرئيسية</option>
+                </select>
+              </label>
               <label>لون الخلفية<select name="cls">
                 <option value="s1" ${sl.cls==='s1'?'selected':''}>أزرق داكن (افتراضي)</option>
                 <option value="s2" ${sl.cls==='s2'?'selected':''}>أخضر زمردي</option>
@@ -2925,13 +3319,45 @@ function renderAdmin(){
         </form>
 
         <form id="adminSettingsForm">
-          <h3 style="margin-top:0">إعدادات الهوية والشريط الإعلاني والدفع</h3>
+          <h3 style="margin-top:0">إعدادات الهوية والشعار (Logo) والشريط الإعلاني</h3>
           <div class="form-grid">
             <label>اسم المتجر<input name="SITE_NAME" value="${esc(CONFIG.SITE_NAME)}" required></label>
             <label>الشعار النصي الفرعي<input name="SITE_SUB" value="${esc(CONFIG.SITE_SUB)}" required></label>
-            <label class="full-field">📢 نص الشريط الإعلاني العلوي (اتركه فارغًا لإخفائه)<input name="ANNOUNCE_TEXT" value="${esc(CONFIG.ANNOUNCE_TEXT||'')}" placeholder="مثال: 🚚 توصيل مجاني اليوم لكل كليات الجامعة"></label>
-            <label>حرف الشعار<input name="LOGO_CHAR" value="${esc(CONFIG.LOGO_CHAR)}" maxlength="2"></label>
-            <label>رابط صورة الشعار / اللوجو (اختياري)<input name="LOGO_IMG" value="${esc(CONFIG.LOGO_IMG||'')}" placeholder="https://..."></label>
+
+            <div class="full-field" style="background:var(--prod);padding:14px;border-radius:10px;border:1px solid var(--line)">
+              <label style="font-size:13px;font-weight:800;margin-bottom:6px;display:block">🖼️ صورة الشعار / اللوجو (Logo) — رفع من الجهاز أو رابط مباشر</label>
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <div id="settingsLogoPreviewBox" style="width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#131921;display:grid;place-items:center;font-size:24px;font-weight:900;overflow:hidden;border:1px solid var(--line);flex-shrink:0">
+                  ${CONFIG.LOGO_IMG ? `<img src="${esc(CONFIG.LOGO_IMG)}" style="width:100%;height:100%;object-fit:cover" alt="">` : esc(CONFIG.LOGO_CHAR || 'ج')}
+                </div>
+                <div style="flex:1;min-width:220px;display:grid;gap:8px">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                    <label class="upload-btn">
+                      📷 رفع صورة لوجو من الجهاز
+                      <input type="file" id="uploadLogoImgFile" accept="image/*" style="display:none">
+                    </label>
+                    <button type="button" class="danger-btn" id="clearLogoImgBtn" style="padding:6px 12px">✕ إزالة صورة اللوجو</button>
+                  </div>
+                  <input name="LOGO_IMG" id="settingsLogoImgInput" value="${esc(CONFIG.LOGO_IMG||'')}" placeholder="أو الصق رابط صورة اللوجو المباشر هنا (https://...)">
+                </div>
+                <label style="width:110px">حرف بديل<input name="LOGO_CHAR" id="settingsLogoCharInput" value="${esc(CONFIG.LOGO_CHAR)}" maxlength="2"></label>
+              </div>
+            </div>
+
+            <div class="full-field" style="background:var(--prod);padding:14px;border-radius:10px;border:1px solid var(--line)">
+              <label style="font-size:13px;font-weight:800;margin-bottom:8px;display:block">📢 الشريط الإعلاني العلوي وربطه بالخدمات والمشاريع</label>
+              <div class="form-grid">
+                <label class="full-field">نص الشريط الإعلاني العلوي (اتركه فارغًا لإخفائه إذا لم تفعّل زر الخدمات)
+                  <input name="ANNOUNCE_TEXT" value="${esc(CONFIG.ANNOUNCE_TEXT||'')}" placeholder="مثال: 🛠️ نفّذ مشروع تخرجك الآن مع فريق جامعتي المتخصص!">
+                </label>
+                <label class="chk" style="margin:0;padding:8px 12px;background:var(--card);border-radius:8px;border:1px solid var(--line)">
+                  <input type="checkbox" name="ANNOUNCE_LINK_SERVICES" ${CONFIG.ANNOUNCE_LINK_SERVICES?'checked':''}>
+                  <span>إظهار زر ينقل مباشرة إلى «الخدمات والمشاريع» داخل الإعلان</span>
+                </label>
+                <label>نص زر الإعلان<input name="ANNOUNCE_BTN_TEXT" value="${esc(CONFIG.ANNOUNCE_BTN_TEXT||'🛠️ تصفح الخدمات والمشاريع')}" placeholder="🛠️ تصفح الخدمات والمشاريع"></label>
+              </div>
+            </div>
+
             <label>رقم واتساب استقبال الطلبات<input name="WHATSAPP" value="${esc(CONFIG.WHATSAPP)}" required></label>
             <label>العملة<input name="CURRENCY" value="${esc(CONFIG.CURRENCY)}" required></label>
             <label>رقم فودافون كاش للتحويل<input name="VODAFONE_CASH" value="${esc(CONFIG.VODAFONE_CASH||'')}" placeholder="010xxxxxxxx"></label>
@@ -2991,6 +3417,55 @@ function renderAdmin(){
         </form>
       </div>`;
 
+    const logoFileInp = $('#uploadLogoImgFile');
+    const logoUrlInp = $('#settingsLogoImgInput');
+    const logoPrevBox = $('#settingsLogoPreviewBox');
+    const clearLogoBtn = $('#clearLogoImgBtn');
+
+    const updateSettingsLogoPreview = (urlVal) => {
+      if (!logoPrevBox) return;
+      const ch = ($('#settingsLogoCharInput')?.value || CONFIG.LOGO_CHAR || 'ج').trim() || 'ج';
+      if (urlVal && urlVal.trim()) {
+        logoPrevBox.innerHTML = `<img src="${esc(urlVal.trim())}" style="width:100%;height:100%;object-fit:cover" alt="">`;
+        const im = logoPrevBox.querySelector('img');
+        if (im) im.onerror = () => { logoPrevBox.textContent = ch; };
+      } else {
+        logoPrevBox.textContent = ch;
+      }
+    };
+
+    logoFileInp?.addEventListener('change', async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      toast('⏳ جاري ضغط وتجهيز صورة اللوجو...');
+      try {
+        const isPng = file.type === 'image/png' || file.type === 'image/webp';
+        const compressed = await compressUploadedImage(file, 160, 0.72, isPng);
+        if (compressed) {
+          if (logoUrlInp) logoUrlInp.value = compressed;
+          CONFIG.LOGO_IMG = compressed;
+          saveStoreData(true);
+          updateSettingsLogoPreview(compressed);
+          toast('✓ تم رفع وحفظ صورة اللوجو بنجاح');
+        }
+      } catch (err) {
+        toast('⚠️ تعذر معالجة صورة اللوجو');
+      }
+      ev.target.value = '';
+    });
+
+    logoUrlInp?.addEventListener('input', (ev) => {
+      updateSettingsLogoPreview(ev.target.value);
+    });
+
+    clearLogoBtn?.addEventListener('click', () => {
+      if (logoUrlInp) logoUrlInp.value = '';
+      CONFIG.LOGO_IMG = '';
+      saveStoreData(true);
+      updateSettingsLogoPreview('');
+      toast('✓ تمت إزالة صورة اللوجو');
+    });
+
     $('#importBackupFile')?.addEventListener('change', (ev) => {
       const file = ev.target.files?.[0];
       if (!file) return;
@@ -3006,9 +3481,12 @@ function renderAdmin(){
           if (Array.isArray(data.products)) products = data.products;
           if (Array.isArray(data.bundles)) bundles = data.bundles;
           if (Array.isArray(data.collegeAdmins)) collegeAdmins = data.collegeAdmins;
-          saveStoreData();
+          if (Array.isArray(data.servicesList)) servicesList = data.servicesList;
+          saveStoreData(true);
+          window.persistServicesData(false);
+          products.forEach(p => pushProductToCloud(p, false));
           renderAdmin();
-          toast('✓ تمت استعادة النسخة الاحتياطية بنجاح');
+          toast('✓ تم استيراد النسخة الاحتياطية ومزامنتها مع السحابة');
         } catch (err) {
           toast('⚠️ ملف النسخة الاحتياطية غير صالح');
         }
@@ -3016,217 +3494,71 @@ function renderAdmin(){
       reader.readAsText(file);
     });
   }
+
+  $$('[data-admin-order-step]').forEach(sel=>{
+    sel.addEventListener('change',async ()=>{
+      const ord=S.orders.find(x=>x.id===sel.dataset.adminOrderStep);
+      if(ord){
+        ord.step=Number(sel.value);
+        persist();
+        await updateOrderStepInCloud(ord.id, ord.step);
+        updateAdminOrderBadge();
+        toast('تم تحديث حالة الطلب بنجاح ✓');
+      }
+    });
+  });
 }
 
-/* ===== نوافذ الإدارة ===== */
+/* نافذة إضافة/تعديل حساب مدير كلية */
 function openAdminCollegeManagerModal(idx){
-  const ca=idx>=0?collegeAdmins[idx]:{name:'',phone:'',password:'',collegeId:colleges[0]?.id||'engineering',perm:'full'};
+  const isEdit = idx >= 0 && collegeAdmins[idx];
+  const ca = isEdit ? collegeAdmins[idx] : {name:'',phone:'',password:'',collegeId:colleges[0]?.id||'',perm:'orders_only'};
   $('#modalContent').innerHTML=`
-    <h2>${idx>=0?'تعديل حساب مدير الكلية':'إضافة حساب مدير كلية جديد'}</h2>
+    <h2>${isEdit?'تعديل حساب مدير الكلية':'إضافة حساب مدير كلية جديد'}</h2>
     <form id="adminCollegeManagerForm" data-idx="${idx}">
       <div class="form-grid">
-        <label>اسم الشخص المسؤول<input name="name" value="${esc(ca.name)}" required placeholder="مثال: م. أحمد محمود"></label>
-        <label>الكلية المرتبطة<select name="collegeId" required>
-          ${colleges.map(c=>`<option value="${esc(c.id)}" ${ca.collegeId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
-        </select></label>
+        <label>اسم المسؤول<input name="name" value="${esc(ca.name)}" required placeholder="مثال: م. أحمد محمود"></label>
         <label>رقم الهاتف (يُستخدم لتسجيل الدخول)<input name="phone" value="${esc(ca.phone)}" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
-        <label>كلمة السر<input type="password" name="password" value="${esc(ca.password)}" required minlength="4" placeholder="اختر كلمة سر"></label>
-        <label class="full-field">صلاحيات الحساب داخل صفحة الكلية<select name="perm" required>
-          <option value="full" ${ca.perm==='full'?'selected':''}>استقبال الطلبات + التحكم الكامل (إضافة وتعديل وحذف المنتجات والصور والأسعار)</option>
-          <option value="orders_only" ${ca.perm==='orders_only'?'selected':''}>استقبال ومتابعة طلبات الكلية فقط (بدون تعديل المنتجات)</option>
-        </select></label>
-      </div>
-      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
-        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
-        <button type="submit" class="primary-btn">💾 حفظ الحساب</button>
-      </div>
-    </form>`;
-  window.__modalId=null;
-  $('#modalBack').classList.remove('hidden');
-}
-
-let tempGallery = [];
-
-function openAdminProductModal(id){
-  const isSuper = S.adminSession?.type === 'super';
-  const lockedColId = !isSuper ? S.adminSession?.collegeId : null;
-  const defaultCol = lockedColId || colleges[0]?.id || 'engineering';
-
-  const emptyProduct = {
-    id: 0,
-    name: '',
-    college: defaultCol,
-    category: '',
-    price: 100,
-    oldPrice: 0,
-    rating: 4.8,
-    reviews: 10,
-    emoji: '📦',
-    img: '',
-    gallery: [],
-    stock: 20,
-    tag: 'اختيار جامعتي',
-    desc: '',
-    hidden: false
-  };
-
-  const found = id ? byId(id) : null;
-  const p = found ? { ...emptyProduct, ...found } : emptyProduct;
-  tempGallery = Array.isArray(p.gallery) ? [...p.gallery] : [];
-
-  $('#modalContent').innerHTML=`
-    <h2>${found?'تعديل المنتج':'إضافة منتج جديد ورفع صوره'}</h2>
-    <form id="adminProductForm" data-id="${p.id}">
-      <div class="form-grid">
-        <label>اسم المنتج<input name="name" value="${esc(p.name)}" required placeholder="مثال: طقم أدوات هندسية"></label>
-        <label>الكلية
-          ${lockedColId
-            ? `<input type="hidden" name="college" value="${esc(lockedColId)}"><input value="${esc(cName(lockedColId))}" disabled>`
-            : `<select name="college" required>${colleges.map(c=>`<option value="${esc(c.id)}" ${p.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`
-          }
+        <label>كلمة السر<input name="password" value="${esc(ca.password)}" required minlength="4" placeholder="أدخل كلمة سر قوية"></label>
+        <label>الكلية المسؤول عنها
+          <select name="collegeId" required>
+            ${colleges.map(c=>`<option value="${esc(c.id)}" ${ca.collegeId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+          </select>
         </label>
-        <label>القسم / التصنيف<input name="category" value="${esc(p.category)}" required placeholder="مثال: أدوات الرسم"></label>
-        <label>الشارة (Tag)<input name="tag" value="${esc(p.tag)}" placeholder="مثال: اختيار جامعتي"></label>
-        <label>السعر الحالي (${CONFIG.CURRENCY})<input type="number" name="price" value="${p.price}" required min="1"></label>
-        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice||0}" min="0"></label>
-        <label>الكمية المتوفرة بالمخزون<input type="number" name="stock" value="${p.stock}" required min="0"></label>
-        <label>أيقونة بديلة (Emoji)<input name="emoji" value="${esc(p.emoji)}" required></label>
-
-        <div class="full-field">
-          <label>الصورة الرئيسية للمنتج (ارفع صورة من جهازك أو ضع رابطًا)</label>
-          <div class="upload-box">
-            <label class="upload-btn">
-              📷 اختر صورة من الجهاز / الكاميرا
-              <input type="file" id="uploadMainImgFile" accept="image/*" style="display:none">
-            </label>
-            <input name="img" id="prodMainImgInput" value="${esc(p.img||'')}" placeholder="أو الصق رابط الصورة المباشر هنا..." style="flex:1;min-width:200px">
-          </div>
-          <div id="mainImgPreviewWrap" style="margin-top:8px">
-            ${p.img?`<img src="${esc(p.img)}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`:''}
-          </div>
-        </div>
-
-        <div class="full-field">
-          <label>صور إضافية للمعرض (Gallery)</label>
-          <div class="upload-box">
-            <label class="upload-btn">
-              🖼️ رفع صور إضافية من الجهاز
-              <input type="file" id="uploadGalImgFiles" accept="image/*" multiple style="display:none">
-            </label>
-            <input id="newGalUrl" placeholder="أو ضع رابط صورة إضافية..." style="flex:1;min-width:160px">
-            <button type="button" class="ghost-btn" data-act="adminAddGalImg">＋ إضافة الرابط</button>
-          </div>
-          <div class="gallery-manager" id="adminGalPreview"></div>
-        </div>
-
-        <label class="full-field">وصف المنتج<textarea name="desc" rows="3" required>${esc(p.desc)}</textarea></label>
+        <label class="full-field">صلاحيات الحساب
+          <select name="perm">
+            <option value="orders_only" ${ca.perm==='orders_only'?'selected':''}>📦 استقبال ومتابعة الطلبات فقط</option>
+            <option value="full" ${ca.perm==='full'?'selected':''}>⚙️ استقبال الطلبات + إضافة وتعديل منتجات الكلية</option>
+          </select>
+        </label>
       </div>
       <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
         <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
-        <button type="submit" class="primary-btn">💾 حفظ ونشر المنتج</button>
-      </div>
-    </form>`;
-  renderAdminGalPreview();
-  window.__modalId=null;
-  $('#modalBack').classList.remove('hidden');
-
-  $('#uploadMainImgFile').addEventListener('change', async (ev) => {
-    const file = ev.target.files?.[0];
-    if (!file) return;
-    toast('⏳ جاري ضغط وتجهيز الصورة...');
-    try {
-      const dataUrl = await compressUploadedImage(file, 420, 0.58);
-      $('#prodMainImgInput').value = dataUrl;
-      $('#mainImgPreviewWrap').innerHTML = `<img src="${dataUrl}" style="height:84px;border-radius:8px;border:1px solid var(--line)" alt="">`;
-      toast('✓ تم ضغط وتجهيز الصورة الرئيسية بنجاح');
-    } catch (err) {
-      toast('حدث خطأ أثناء معالجة الصورة');
-    }
-    ev.target.value = '';
-  });
-
-  $('#uploadGalImgFiles').addEventListener('change', async (ev) => {
-    const files = [...(ev.target.files || [])];
-    if (!files.length) return;
-    toast('⏳ جاري ضغط وإضافة الصور للمعرض...');
-    for (const file of files.slice(0, 3)) {
-      try {
-        const dataUrl = await compressUploadedImage(file, 360, 0.5);
-        if (dataUrl) tempGallery.push(dataUrl);
-      } catch (e) {}
-    }
-    renderAdminGalPreview();
-    toast('✓ تمت إضافة الصور للمعرض');
-    ev.target.value = '';
-  });
-}
-
-function renderAdminGalPreview(){
-  const wrap=$('#adminGalPreview');
-  if(!wrap)return;
-  wrap.innerHTML=tempGallery.map((url,idx)=>`
-    <div class="gal-item">
-      <img src="${esc(url)}" alt="">
-      <button type="button" class="gal-del" data-act="adminDelGalImg" data-idx="${idx}" title="حذف الصورة">×</button>
-    </div>
-  `).join('')||'<small class="muted">لا توجد صور إضافية في المعرض.</small>';
-}
-
-function openAdminCollegeModal(id){
-  const c=id?colleges.find(x=>x.id===id):{id:'',name:'',icon:'🎓',img:'',desc:''};
-  $('#modalContent').innerHTML=`
-    <h2>${id?'تعديل بيانات الكلية':'إضافة كلية / قسم جديد'}</h2>
-    <form id="adminCollegeForm" data-orig-id="${esc(c.id)}" onsubmit="event.preventDefault(); window.saveCollegeFromForm && window.saveCollegeFromForm(this); return false;">
-      <div class="form-grid">
-        <label>اسم الكلية<input name="name" value="${esc(c.name)}" required placeholder="مثال: كلية الفنون التطبيقية"></label>
-        <label>المعرّف بالإنجليزية (ID)<input name="id" value="${esc(c.id)}" ${id?'readonly':''} required placeholder="مثال: applied_arts"></label>
-        <label>أيقونة الكلية (Emoji)<input name="icon" value="${esc(c.icon)}" required></label>
-        <div class="full-field">
-          <label>صورة الكلية (ارفع من جهازك أو ضع رابطًا)</label>
-          <div class="upload-box">
-            <label class="upload-btn">
-              📷 اختر صورة للكلية
-              <input type="file" id="uploadColImgFile" accept="image/*" style="display:none">
-            </label>
-            <input name="img" id="colImgInput" value="${esc(c.img||'')}" placeholder="https://..." style="flex:1">
-          </div>
-        </div>
-        <label class="full-field">وصف مختصر<input name="desc" value="${esc(c.desc)}" required placeholder="مثال: أدوات الرسم والتصميم"></label>
-      </div>
-      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
-        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
-        <button type="button" class="primary-btn" onclick="window.saveCollegeFromForm && window.saveCollegeFromForm(this.closest('form'))">💾 حفظ الكلية</button>
+        <button type="submit" class="primary-btn">${isEdit?'حفظ التعديلات':'إنشاء الحساب'}</button>
       </div>
     </form>`;
   window.__modalId=null;
   $('#modalBack').classList.remove('hidden');
-
-  $('#uploadColImgFile').addEventListener('change', async (ev) => {
-    const file = ev.target.files?.[0];
-    if (!file) return;
-    const dataUrl = await compressUploadedImage(file, 180, 0.65);
-    $('#colImgInput').value = dataUrl;
-    toast('✓ تم تجهيز صورة الكلية');
-    ev.target.value = '';
-  });
 }
 
+/* نافذة إضافة/تعديل باقة مخفضة */
 function openAdminBundleModal(idx){
-  const b=idx>=0?bundles[idx]:{name:'',icon:'🎁',pct:10,items:[]};
+  const isEdit = idx >= 0 && bundles[idx];
+  const b = isEdit ? bundles[idx] : {id:'b'+Date.now(),name:'',icon:'🎁',pct:10,items:[]};
   $('#modalContent').innerHTML=`
-    <h2>${idx>=0?'تعديل الباقة':'إضافة باقة جديدة'}</h2>
+    <h2>${isEdit?'تعديل الباقة المخفضة':'إضافة باقة مخفضة جديدة'}</h2>
     <form id="adminBundleForm" data-idx="${idx}">
       <div class="form-grid">
-        <label>اسم الباقة<input name="name" value="${esc(b.name)}" required placeholder="مثال: باقة أولى طب"></label>
-        <label>أيقونة الباقة<input name="icon" value="${esc(b.icon)}" required></label>
-        <label class="full-field">نسبة الخصم (%)<input type="number" name="pct" value="${b.pct}" min="1" max="70" required></label>
+        <label>اسم الباقة<input name="name" value="${esc(b.name)}" required placeholder="مثال: باقة أولى هندسة"></label>
+        <label>أيقونة الباقة<input name="icon" value="${esc(b.icon)}" required placeholder="🎒"></label>
+        <label class="full-field">نسبة الخصم (%)<input name="pct" type="number" min="1" max="90" value="${b.pct}" required></label>
         <div class="full-field">
-          <label>اختر المنتجات المشمولة في الباقة</label>
-          <div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--prod)">
+          <label style="margin-bottom:6px;display:block">اختر المنتجات المشمولة في الباقة (منتجان على الأقل):</label>
+          <div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--prod);display:grid;gap:6px">
             ${products.map(p=>`
-              <label class="chk">
-                <input type="checkbox" name="bundleItem" value="${p.id}" ${b.items.includes(p.id)?'checked':''}>
-                <span>${esc(p.name)} (${money(p.price)})</span>
+              <label class="chk" style="margin:0;font-size:12px">
+                <input type="checkbox" name="items" value="${p.id}" ${b.items.includes(p.id)?'checked':''}>
+                <span>${esc(p.emoji)} <b>${esc(p.name)}</b> (${esc(cName(p.college))} — ${money(p.price)})</span>
               </label>
             `).join('')}
           </div>
@@ -3234,612 +3566,815 @@ function openAdminBundleModal(idx){
       </div>
       <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
         <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
-        <button type="submit" class="primary-btn">💾 حفظ الباقة</button>
+        <button type="submit" class="primary-btn">${isEdit?'حفظ التعديلات':'إنشاء الباقة'}</button>
       </div>
     </form>`;
   window.__modalId=null;
   $('#modalBack').classList.remove('hidden');
 }
 
-/* ===== السلايدر الرئيسي ===== */
-let slideIdx=0,slideTimer;
+/* نافذة إضافة/تعديل منتج مع رفع وضغط الصور */
+let tempAdminGallery=[];
+function openAdminProductModal(id){
+  const isSuper = S.adminSession && S.adminSession.type === 'super';
+  const sessionColId = S.adminSession ? S.adminSession.collegeId : '';
+  const p=id?byId(id):{id:0,name:'',college:isSuper?(colleges[0]?.id||'engineering'):sessionColId,category:'الأدوات الهندسية',price:100,oldPrice:0,rating:4.8,reviews:10,emoji:'📦',img:'',gallery:[],stock:20,tag:'متوفر',hidden:false,desc:''};
+  if(!p)return;
+  tempAdminGallery=[p.img,...(p.gallery||[])].filter(Boolean);
+
+  $('#modalContent').innerHTML=`
+    <h2>${id?'تعديل المنتج وإدارة صوره':'إضافة منتج جديد للمتجر'}</h2>
+    <form id="adminProductForm" data-id="${p.id}">
+      <div class="form-grid">
+        <label class="full-field">اسم المنتج<input name="name" value="${esc(p.name)}" required placeholder="مثال: طقم أدوات هندسية"></label>
+        <label>الكلية
+          ${isSuper?`
+            <select name="college">
+              ${colleges.map(c=>`<option value="${esc(c.id)}" ${p.college===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+            </select>
+          `:`<input type="hidden" name="college" value="${esc(sessionColId)}"><input value="${esc(cName(sessionColId))}" disabled>`}
+        </label>
+        <label>القسم الفرعي<input name="category" value="${esc(p.category)}" required placeholder="مثال: أدوات الرسم"></label>
+        <label>السعر الحالي (${CONFIG.CURRENCY})<input type="number" name="price" value="${p.price}" required min="1"></label>
+        <label>السعر قبل الخصم (0 = بدون خصم)<input type="number" name="oldPrice" value="${p.oldPrice||0}" min="0"></label>
+        <label>الكمية المتاحة بالمخزون<input type="number" name="stock" value="${p.stock}" required min="0"></label>
+        <label>شارة المنتج<input name="tag" value="${esc(p.tag||'')}" placeholder="الأكثر مبيعًا / اختيار جامعتي"></label>
+        <label>أيقونة احتياطية<input name="emoji" value="${esc(p.emoji||'📦')}"></label>
+        <label>حالة الظهور
+          <select name="hidden">
+            <option value="0" ${!p.hidden?'selected':''}>👁 ظاهر للطلاب بالمتجر</option>
+            <option value="1" ${p.hidden?'selected':''}>🙈 مخفي مؤقتًا</option>
+          </select>
+        </label>
+
+        <div class="full-field">
+          <label>صور المنتج (الصورة الأولى هي الرئيسية — يتم ضغط الصور تلقائيًا لتعمل بكفاءة مع السحابة)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              📷 اختر صور من جهازك
+              <input type="file" id="uploadProductImgs" accept="image/*" multiple style="display:none">
+            </label>
+            <div style="display:flex;gap:6px;flex:1;min-width:200px">
+              <input id="newImgUrl" placeholder="أو الصق رابط صورة مباشر (https://...)" style="flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);color:var(--ink)">
+              <button type="button" class="ghost-btn" data-act="adminAddImgUrl">＋ إضافة رابط</button>
+            </div>
+          </div>
+          <div class="gallery-manager" id="adminGalleryList"></div>
+        </div>
+
+        <label class="full-field">وصف المنتج ومواصفاته<textarea name="desc" rows="3" required>${esc(p.desc)}</textarea></label>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">💾 حفظ المنتج</button>
+      </div>
+    </form>`;
+  window.__modalId=null;
+  renderAdminGalleryPreview();
+  $('#modalBack').classList.remove('hidden');
+
+  $('#uploadProductImgs').addEventListener('change', async (ev) => {
+    const files = [...(ev.target.files || [])];
+    if (!files.length) return;
+    toast('⏳ جاري ضغط وتجهيز الصور...');
+    for (const file of files) {
+      try {
+        const compressed = await compressUploadedImage(file, 340, 0.45);
+        if (compressed) tempAdminGallery.push(compressed);
+      } catch (err) {
+        console.error('Image compression failed:', err);
+      }
+    }
+    renderAdminGalleryPreview();
+    ev.target.value = '';
+    toast('✓ تم تجهيز الصور بنجاح');
+  });
+}
+
+function renderAdminGalleryPreview(){
+  const wrap=$('#adminGalleryList');
+  if(!wrap)return;
+  if(!tempAdminGallery.length){wrap.innerHTML='<small class="muted">لا توجد صور مرفوعة بعد (ستظهر الأيقونة الاحتياطية).</small>';return}
+  wrap.innerHTML=tempAdminGallery.map((u,i)=>`
+    <div class="gal-item" title="${i===0?'الصورة الرئيسية':'صورة إضافية'}">
+      <img src="${esc(u)}" alt="">
+      <button type="button" class="gal-del" data-act="adminRemoveGalImg" data-idx="${i}">×</button>
+    </div>
+  `).join('');
+}
+
+/* نافذة إضافة/تعديل كلية مع رفع صورة */
+let tempAdminCollegeImg='';
+function openAdminCollegeModal(id){
+  const c=id?colleges.find(x=>x.id===id):{id:'',name:'',icon:'🎓',img:'',desc:''};
+  if(!c)return;
+  tempAdminCollegeImg=c.img||'';
+  $('#modalContent').innerHTML=`
+    <h2>${id?'تعديل بيانات الكلية':'إضافة كلية جديدة'}</h2>
+    <form id="adminCollegeForm" data-orig-id="${esc(c.id)}">
+      <div class="form-grid">
+        <label>اسم الكلية<input name="name" value="${esc(c.name)}" required placeholder="مثال: كلية العلوم"></label>
+        <label>المعرّف الإنجليزي (ID)<input name="id" value="${esc(c.id)}" ${id?'readonly':''} required placeholder="science"></label>
+        <label>أيقونة الكلية<input name="icon" value="${esc(c.icon)}" required placeholder="🔬"></label>
+        <label>وصف مختصر<input name="desc" value="${esc(c.desc)}" required placeholder="أدوات المعامل والعلوم"></label>
+        <div class="full-field">
+          <label>صورة شعار الكلية (اختياري)</label>
+          <div class="upload-box">
+            <label class="upload-btn">
+              📷 اختر صورة الكلية
+              <input type="file" id="uploadCollegeImg" accept="image/*" style="display:none">
+            </label>
+            <input name="img" id="collegeImgUrl" value="${esc(c.img||'')}" placeholder="أو ضع رابط صورة مباشر" style="flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);color:var(--ink)">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end">
+        <button type="button" class="ghost-btn" data-act="closeModal">إلغاء</button>
+        <button type="submit" class="primary-btn">💾 حفظ الكلية</button>
+      </div>
+    </form>`;
+  window.__modalId=null;
+  $('#modalBack').classList.remove('hidden');
+
+  $('#uploadCollegeImg').addEventListener('change', async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressUploadedImage(file, 180, 0.45);
+      if (compressed) {
+        $('#collegeImgUrl').value = compressed;
+        toast('✓ تم تجهيز صورة الكلية');
+      }
+    } catch (e) {
+      toast('تعذر قراءة الصورة');
+    }
+  });
+}
+
+/* ===== السلايدر ===== */
+let slideIdx=0,slideTimer=null;
 function renderHeroSlides(){
-  $('#slidesWrap').innerHTML=slides.map((sl,i)=>`
+  const wrap=$('#slidesWrap');
+  if(!wrap)return;
+  wrap.innerHTML=slides.map((sl,i)=>`
     <div class="slide ${esc(sl.cls)} ${i===0?'on':''}">
       ${sl.img?`<img class="slide-bg-img" src="${esc(sl.img)}" alt="" onerror="this.remove()">`:''}
       <div class="hero-copy">
         <span class="eyebrow">${esc(sl.eyebrow)}</span>
         <h1>${esc(sl.title)}</h1>
         <p>${esc(sl.desc)}</p>
-        <button class="primary-btn" data-act="${esc(sl.action)}" data-t="${esc(sl.target)}" data-v="${esc(sl.target)}">${esc(sl.btn)}</button>
+        <button class="primary-btn" data-act="${esc(sl.action||'scroll')}" ${sl.action==='go'?`data-v="${esc(sl.target||'catalog')}"`:`data-t="${esc(sl.target||'collegeSection')}"`}>${esc(sl.btn)}</button>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-circle">${esc(sl.emoji)}</div>
-        <div class="art-items">${esc(sl.items)}</div>
-      </div>
+      <div class="hero-art"><div class="art-circle">${esc(sl.emoji)}</div><div class="art-items">${esc(sl.items)}</div></div>
     </div>
   `).join('');
   slideIdx=0;
 }
-function setSlide(i){const s=$$('.slide');if(!s.length)return;slideIdx=(i+s.length)%s.length;s.forEach((el,k)=>el.classList.toggle('on',k===slideIdx))}
-function initHero(){
- renderHeroSlides();
- const run=()=>{clearInterval(slideTimer);slideTimer=setInterval(()=>setSlide(slideIdx+1),5500)};run();
- $('#hero').addEventListener('mouseenter',()=>clearInterval(slideTimer));$('#hero').addEventListener('mouseleave',run);
- let sx=0;$('#hero').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
- $('#hero').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)setSlide(slideIdx+(dx<0?1:-1))});
-}
+function showSlide(n){const sl=$$('.slide');if(!sl.length)return;slideIdx=(n+sl.length)%sl.length;sl.forEach((s,i)=>s.classList.toggle('on',i===slideIdx))}
+function startSlides(){if(!matchMedia('(prefers-reduced-motion:reduce)').matches){clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide(slideIdx+1),6000)}}
 
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2800)}
+/* ===== التوست ===== */
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 
-/* ===== معالج الأحداث ===== */
-document.addEventListener('click',async e=>{
- const el=e.target.closest('[data-act]');
- if(!el){if(!e.target.closest('.amz-search'))$('#suggest').classList.add('hidden');if(e.target.id==='modalBack'){S.pendingCheckout=false;closeModal();}return}
- const a=el.dataset.act,id=+el.dataset.id;
- switch(a){
-  case 'go':closeDrawer();go(el.dataset.v);break;
-  case 'theme':S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save('g3_theme',S.theme);applyTheme();break;
-  case 'scroll':document.getElementById(el.dataset.t)?.scrollIntoView({behavior:'smooth'});break;
-  case 'slideRel':setSlide(slideIdx+(+el.dataset.d));break;
-  case 'homeTab':S.homeTab=el.dataset.tab;renderFeatured();break;
-  case 'copyCode':copyTextFallback(el.dataset.code);break;
-  case 'studentAuth':S.pendingCheckout=false;openStudentAuthModal('login', '');break;
-  case 'switchStudentAuth':openStudentAuthModal(el.dataset.mode);break;
-  case 'studentLogout':S.currentUser=null;S.pendingCheckout=false;persist();updateAuthHeaderUI();refreshCartUI();closeModal();if($('#ordersView').classList.contains('active'))renderOrders();toast('تم تسجيل الخروج من حساب الطالب');break;
-  case 'closeModalGoOrders':closeModal();go('orders');break;
-  case 'reapplySavedDelivery':{
-    if(S.currentUser){
-      const fullProfile = users.find(u => u.phone === S.currentUser.phone) || S.currentUser;
-      fillCheckoutFromProfile(fullProfile);
-      toast('✓ تم ملء بيانات التوصيل المحفوظة');
+/* ===== مستمع الأحداث الموحد ===== */
+document.addEventListener('click', async e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const a=el.dataset.act,id=Number(el.dataset.id);
+
+ if(a==='go')go(el.dataset.v);
+ else if(a==='studentAuth')openStudentAuthModal('login', '');
+ else if(a==='switchStudentAuth')openStudentAuthModal(el.dataset.mode, null);
+ else if(a==='closeModalGoOrders'){closeModal();go('orders')}
+ else if(a==='studentLogout'){
+  S.currentUser=null;
+  S.pendingCheckout=false;
+  persist();
+  updateAuthHeaderUI();
+  closeModal();
+  toast('تم تسجيل الخروج');
+  if(location.hash==='#checkout') go('cart');
+  if($('#ordersView').classList.contains('active'))renderOrders();
+  if($('#cartView').classList.contains('active'))renderCart();
+ }
+ else if(a==='adminAccess')openAdminLoginModal();
+ else if(a==='adminLogout'){
+  S.adminSession=null;
+  sessionStorage.removeItem('g4_admin_session');
+  updateAuthHeaderUI();
+  toast('تم تسجيل خروج الإدارة');
+  go('home');
+ }
+ else if(a==='reapplySavedDelivery'){
+  if(S.currentUser){
+   const fullProfile = users.find(u => u.phone === S.currentUser.phone) || S.currentUser;
+   fillCheckoutFromProfile(fullProfile);
+   toast('✓ تم إعادة ملء بيانات التوصيل المحفوظة');
+  }
+ }
+ else if(a==='guestTrackSearch'){
+  const idInp = $('#guestTrackOrderId');
+  const phInp = $('#guestTrackPhone');
+  S.guestTrack.id = idInp ? idInp.value.trim() : '';
+  if (phInp) S.guestTrack.phone = phInp.value.trim();
+  renderOrders();
+ }
+ else if(a==='guestTrackClear'){
+  S.guestTrack = {id:'', phone:''};
+  renderOrders();
+ }
+ else if(a==='trackSpecificOrder'){
+  S.guestTrack = { id: el.dataset.id || '', phone: el.dataset.phone || '' };
+  go('orders');
+ }
+ else if(a==='removePastOrderFromHistory'){
+  const targetId = el.dataset.id;
+  if (!targetId) return;
+  openConfirmDialog(`هل تريد حذف الطلب (${targetId}) من سجل طلباتك السابقة؟`, () => {
+    if (!Array.isArray(S.hiddenCartOrderIds)) S.hiddenCartOrderIds = [];
+    if (!S.hiddenCartOrderIds.includes(targetId)) {
+      S.hiddenCartOrderIds.push(targetId);
     }
-    break;
+    persist();
+    renderCartOrders();
+    toast('✓ تم حذف الطلب من السجل');
+  });
+ }
+ else if(a==='clearCartPastOrders'){
+  const visibleIds = getVisibleCartPastOrders().map(o => o.id);
+  if (!visibleIds.length) return;
+  openConfirmDialog('هل أنت متأكد من مسح جميع الطلبات السابقة من السجل؟', () => {
+    if (!Array.isArray(S.hiddenCartOrderIds)) S.hiddenCartOrderIds = [];
+    visibleIds.forEach(oid => {
+      if (!S.hiddenCartOrderIds.includes(oid)) S.hiddenCartOrderIds.push(oid);
+    });
+    persist();
+    renderCartOrders();
+    toast('✓ تم مسح سجل الطلبات السابقة');
+  });
+ }
+ else if(a==='openAdminNotifyModal'){
+  openAdminNotifyOrderModal(el.dataset.otype || 'store', el.dataset.id);
+ }
+ else if(a==='fillNoticeTemplate'){
+  const ta = $('#adminNoticeTextArea');
+  if (ta) {
+    ta.value = el.dataset.tpl || '';
+    ta.focus();
   }
-  case 'reorder':reorderPastOrder(el.dataset.id);break;
-  case 'cancelStudentOrder':await cancelStudentOrder(el.dataset.id);break;
-  case 'guestTrackSearch':{
-    S.guestTrack.id = ($('#guestTrackOrderId')?.value||'').trim();
-    S.guestTrack.phone = ($('#guestTrackPhone')?.value||'').trim();
-    renderOrders();
-    break;
+ }
+ else if(a==='homeTab'){S.homeTab=el.dataset.tab;renderFeatured()}
+ else if(a==='copyCode'){
+  const code=el.dataset.code;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(code).then(()=>toast(`✓ تم نسخ: ${code}`)).catch(()=>copyTextFallback(code));
+  }else{
+   copyTextFallback(code);
   }
-  case 'guestTrackClear':{
-    S.guestTrack = {id:'',phone:''};
-    renderOrders();
-    break;
-  }
-  case 'adminAccess':openAdminLoginModal();break;
-  case 'adminLogout':S.adminSession=null;sessionStorage.removeItem('g4_admin_session');updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();go('home');toast('تم تسجيل الخروج 🔒');break;
-  case 'all':resetFilters();go('catalog');break;
-  case 'dealsOnly':resetFilters();S.f.sale=true;$('#onSale').checked=true;renderFilters();go('catalog');renderProducts();break;
-  case 'doSearch':S.f.q=$('#searchInput').value;S.f.college=$('#headerCollegeSelect').value;remember(S.f.q);$('#suggest').classList.add('hidden');renderFilters();go('catalog');renderProducts();break;
-  case 'college':resetFilters();S.f.college=el.dataset.id;renderFilters();go('catalog');renderProducts();break;
-  case 'cat':S.f.cat=el.dataset.v;renderFilters();renderProducts();break;
-  case 'clear':resetFilters();break;
-  case 'toggleFilters':$('#filters').classList.toggle('open');break;
-  case 'sugg':$('#searchInput').value=el.dataset.v;S.f.q=el.dataset.v;$('#suggest').classList.add('hidden');go('catalog');renderProducts();break;
-  case 'open':$('#suggest').classList.add('hidden');openProduct(id);break;
-  case 'closeModal':S.pendingCheckout=false;closeModal();break;
-  case 'add':addToCart(id,false);break;
-  case 'buyNow':addToCart(id,true);break;
-  case 'wish':toggleWish(id);break;
-  case 'cmp':toggleCmp(id);break;
-  case 'cmpOpen':openCompare();break;
-  case 'cmpClear':S.compare=[];updateCounts();rerenderLists();break;
-  case 'qty':changeQty(id,+el.dataset.d);break;
-  case 'remove':removeItem(id);break;
-  case 'coupon':applyCoupon();break;
-  case 'rmCoupon':S.coupon=null;persist();refreshCartUI();break;
-  case 'drawer':openDrawer();break;
-  case 'closeDrawer':closeDrawer();break;
-  case 'checkout':closeDrawer();if(!S.cart.length)toast('العربة فارغة');else if(requireLoginForCheckout())go('checkout');break;
-  case 'bundle':{const b=bundles.find(x=>x.id===el.dataset.id);b.items.forEach(i=>{if(byId(i)&&byId(i).stock>0&&!S.cart.some(c=>c.id===i))S.cart.push({id:i,qty:1})});if(!S.bundles.includes(b.id))S.bundles.push(b.id);persist();refreshCartUI();toast(`تمت إضافة ${b.name} مع الخصم`);openDrawer();break}
-  case 'gal':$('.amz-pdp .product-image img')?.setAttribute('src',el.dataset.u);$$('.gallery button').forEach(b=>b.classList.toggle('on',b===el));break;
-  case 'star':reviewStars=+el.dataset.n;$$('.star-input button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=reviewStars));break;
-  case 'openServiceRequestModal':
-    openServiceRequestModal(el.dataset.service || '');
-    break;
-  case 'openAddServiceModal':
-    openAdminServiceModal(null);
-    break;
-  case 'openEditServiceModal':
-    openAdminServiceModal(el.dataset.id);
-    break;
-  case 'deleteServiceItem':{
-    if(!confirm('هل تريد حذف هذه الخدمة؟'))break;
-    servicesList = servicesList.filter(s => String(s.id) !== String(el.dataset.id));
+ }
+ else if(a==='scroll'){go('home');setTimeout(()=>$(`#${el.dataset.t}`)?.scrollIntoView({behavior:'smooth'}),80)}
+ else if(a==='college'){S.f.college=el.dataset.id;S.f.cat='all';S.f.sale=false;go('catalog')}
+ else if(a==='all'){resetFilters();go('catalog')}
+ else if(a==='dealsOnly'){resetFilters();S.f.sale=true;$('#onSale').checked=true;go('catalog')}
+ else if(a==='cat'){S.f.cat=el.dataset.v;renderFilters();renderProducts()}
+ else if(a==='clear'){resetFilters()}
+ else if(a==='doSearch'){S.f.college=$('#headerCollegeSelect').value;S.f.q=$('#searchInput').value;remember(S.f.q);$('#suggest').classList.add('hidden');go('catalog')}
+ else if(a==='open')openProduct(id);
+ else if(a==='add')addToCart(id,false);
+ else if(a==='buyNow')addToCart(id,true);
+ else if(a==='wish')toggleWish(id);
+ else if(a==='cmp')toggleCmp(id);
+ else if(a==='cmpOpen')openCompare();
+ else if(a==='cmpClear'){S.compare=[];updateCounts();rerenderLists()}
+ else if(a==='bundle'){const b=bundles.find(x=>x.id===el.dataset.id);if(!b)return;b.items.forEach(i=>{const p=byId(i);if(p&&p.stock>0&&!S.cart.some(c=>c.id===i))S.cart.push({id:i,qty:1})});if(!S.bundles.includes(b.id))S.bundles.push(b.id);persist();updateCounts();refreshCartUI();openDrawer();toast(`تمت إضافة ${b.name} بخصم ${b.pct}%`)}
+ else if(a==='drawer')openDrawer();
+ else if(a==='closeDrawer')closeDrawer();
+ else if(a==='closeModal')closeModal();
+ else if(a==='qty')changeQty(id,Number(el.dataset.d));
+ else if(a==='remove')removeItem(id);
+ else if(a==='coupon')applyCoupon();
+ else if(a==='rmCoupon'){S.coupon=null;persist();refreshCartUI();toast('تمت إزالة الكوبون')}
+ else if(a==='checkout'){
+  closeDrawer();
+  if(requireLoginForCheckout()) go('checkout');
+ }
+ else if(a==='theme'){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';persist();applyTheme()}
+ else if(a==='toggleFilters')$('#filters').classList.toggle('open');
+ else if(a==='slideRel'){showSlide(slideIdx+Number(el.dataset.d));startSlides()}
+ else if(a==='sugg'){$('#searchInput').value=el.dataset.v;S.f.q=el.dataset.v;$('#suggest').classList.add('hidden');go('catalog')}
+ else if(a==='star'){reviewStars=Number(el.dataset.n);$$('.star-input button').forEach(b=>b.classList.toggle('on',Number(b.dataset.n)<=reviewStars))}
+ else if(a==='gal'){$('.modal .product-image img')?.remove();$('.modal .product-image').insertAdjacentHTML('beforeend',`<img src="${esc(el.dataset.u)}" alt="">`);$$('.gallery button').forEach(b=>b.classList.toggle('on',b===el))}
+ else if(a==='reorder')reorderPastOrder(el.dataset.id);
+ else if(a==='cancelStudentOrder')await cancelStudentOrder(el.dataset.id);
+
+ /* إجراءات الخدمات والمشاريع */
+ else if(a==='openServiceRequestModal')openServiceRequestModal(el.dataset.service || '', el.dataset.serviceId || '');
+ else if(a==='openAddServiceModal')openAdminServiceModal(null);
+ else if(a==='openEditServiceModal')openAdminServiceModal(el.dataset.id);
+ else if(a==='deleteServiceItem'){
+  const srvId = el.dataset.id;
+  openConfirmDialog('هل أنت متأكد من حذف هذه الخدمة؟', async () => {
+    servicesList = servicesList.filter(s => String(s.id) !== String(srvId));
     await window.persistServicesData();
     renderServicesGrid();
-    if(S.adminTab === 'services') renderAdmin();
-    toast('تم حذف الخدمة ✓');
-    break;
-  }
-  case 'deleteServiceReq':{
-    if(!confirm('هل تريد حذف طلب الخدمة هذا؟'))break;
-    serviceRequests = serviceRequests.filter(r => String(r.id) !== String(el.dataset.id));
-    await window.persistServicesData();
-    if(S.adminTab === 'services') renderAdmin();
-    toast('تم حذف طلب الخدمة ✓');
-    break;
-  }
-  /* أحداث لوحة الإدارة */
-  case 'adminTab':S.adminTab=el.dataset.tab;renderAdmin();break;
-  case 'adminJumpLowStock':S.adminTab='products';S.adminLowStockOnly=true;renderAdmin();break;
-  case 'adminOrderStatus':S.adminOrderStatusFilter=el.dataset.st;renderAdmin();break;
-  case 'adminClearOrderDate':S.adminOrderDateFilter='';renderAdmin();break;
-  case 'adminPrintOrder':printOrderInvoice(el.dataset.id);break;
-  case 'toggleRevealMgrPass':{
-    const mIdx = +el.dataset.idx;
-    S.revealedAdminPasswords[mIdx] = !S.revealedAdminPasswords[mIdx];
     renderAdmin();
-    break;
+    toast('✓ تم حذف الخدمة');
+  });
+ }
+ else if(a==='deleteServiceReq'){
+  const reqId = el.dataset.id;
+  openConfirmDialog('هل أنت متأكد من حذف طلب الخدمة نهائيًا؟', async () => {
+    serviceRequests = serviceRequests.filter(r => String(r.id) !== String(reqId));
+    await window.persistServicesData();
+    renderAdmin();
+    toast('✓ تم حذف طلب الخدمة');
+  });
+ }
+
+ /* إجراءات لوحة الإدارة */
+ else if(a==='adminTab'){S.adminTab=el.dataset.tab;renderAdmin()}
+ else if(a==='adminOrderStatus'){S.adminOrderStatusFilter=el.dataset.st;renderAdmin()}
+ else if(a==='adminClearOrderDate'){S.adminOrderDateFilter='';renderAdmin()}
+ else if(a==='adminJumpLowStock'){S.adminTab='products';S.adminLowStockOnly=true;renderAdmin()}
+ else if(a==='adminPrintOrder'){printOrderInvoice(el.dataset.id)}
+ else if(a==='adminProductModal')openAdminProductModal(id);
+ else if(a==='adminToggleProductVis'){
+  const p=byId(id);
+  if(p){
+    p.hidden=!p.hidden;
+    saveStoreData(false);
+    await pushProductToCloud(p, true);
+    renderAdmin();
+    toast(p.hidden?'تم إخفاء المنتج عن الطلاب':'تم إظهار المنتج للطلاب');
   }
-  case 'adminProductModal':openAdminProductModal(+el.dataset.id);break;
-  case 'adminToggleProductVis':{
-    const prod=byId(id);
-    if(prod){prod.hidden=!prod.hidden;save('g4_products', products);refreshAllUI();await pushProductToCloud(prod);renderAdmin();toast(prod.hidden?'تم إخفاء المنتج مؤقتًا عن المتجر':'تم إظهار المنتج في المتجر ✓')}
-    break;
-  }
-  case 'adminCollegeManagerModal':openAdminCollegeManagerModal(+el.dataset.idx);break;
-  case 'adminDelCollegeManager':
-    collegeAdmins.splice(+el.dataset.idx,1);
-    S.revealedAdminPasswords={};
-    saveStoreData();renderAdmin();toast('تم حذف حساب مدير الكلية');break;
-  case 'adminExportBackup':{
-    const backup={version:'4.0',date:new Date().toISOString(),config:CONFIG,slides,zones,coupons,colleges,products,bundles,collegeAdmins,servicesList,serviceRequests};
-    const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob);
-    const aLink=document.createElement('a');
-    aLink.href=url;aLink.download=`gamiati_backup_${Date.now()}.json`;aLink.click();
-    URL.revokeObjectURL(url);
-    toast('✓ تم تحميل النسخة الاحتياطية بنجاح');
-    break;
-  }
-  case 'adminBundleModal':openAdminBundleModal(+el.dataset.idx);break;
-  case 'adminDelBundle':bundles.splice(+el.dataset.idx,1);saveStoreData();renderAdmin();toast('تم حذف الباقة');break;
-  case 'adminAddGalImg':{
-    const inp=$('#newGalUrl'),u=inp.value.trim();
-    if(!u){toast('أدخل رابط الصورة أولًا');return}
-    tempGallery.push(u);inp.value='';renderAdminGalPreview();break;
-  }
-  case 'adminDelGalImg':tempGallery.splice(+el.dataset.idx,1);renderAdminGalPreview();break;
-  case 'adminDelProduct':
-    products = products.filter(x => x.id !== id);
-    save('g4_products', products);
-    refreshAllUI();
+ }
+ else if(a==='adminDelProduct'){
+  openConfirmDialog('هل أنت متأكد من حذف هذا المنتج نهائيًا؟', async () => {
+    products=products.filter(p=>p.id!==id);
+    saveStoreData(false);
     await deleteProductFromCloud(id);
     renderAdmin();
     toast('تم حذف المنتج');
-    break;
-  case 'adminCollegeModal':openAdminCollegeModal(el.dataset.id);break;
-  case 'adminDelCollege':
-    if(colleges.length<=1){toast('يجب بقاء كلية واحدة على الأقل');return}
-    colleges=colleges.filter(c=>c.id!==el.dataset.id);
-    saveStoreData();renderAdmin();toast('تم حذف الكلية');break;
-  case 'adminAddSlide':
-    slides.push({id:'sl'+Date.now(),cls:'s1',eyebrow:'عرض جديد',title:'عنوان البنر الجديد',desc:'وصف العرض هنا',btn:'تسوق الآن ←',action:'go',target:'catalog',emoji:'✨',items:'🎓 📚',img:''});
-    saveStoreData();renderAdmin();toast('تمت إضافة بنر جديد');break;
-  case 'adminDelSlide':
-    slides.splice(+el.dataset.idx,1);
-    saveStoreData();renderAdmin();toast('تم حذف البنر');break;
-  case 'adminDelOrder':{
-    const oid=el.dataset.id;
-    S.orders=S.orders.filter(o=>o.id!==oid);
-    persist();
-    await deleteOrderFromCloud(oid);
-    renderAdmin();toast('تم حذف الطلب');break;
-  }
-  case 'adminExportOrders':{
-    const headers=['رقم الطلب','التاريخ','اسم الطالب','الموبايل','الجامعة','الكلية','المنطقة','العنوان','المنتجات','الإجمالي','طريقة الدفع','كود الإحالة','الحالة'];
-    const rows=S.orders.map(o=>[
-      o.id,
-      new Date(o.date).toLocaleString('ar-EG'),
-      o.name,
-      o.phone,
-      o.university,
-      o.college,
-      o.zone,
-      o.address,
-      o.items.map(i=>`${i.name} (${i.qty})`).join(' | '),
-      o.total,
-      o.pay,
-      o.ref||'',
-      steps[o.step]||''
-    ]);
-    const csv='\uFEFF'+[headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-    const url=URL.createObjectURL(blob);
-    const aLink=document.createElement('a');
-    aLink.href=url;aLink.download=`orders_${Date.now()}.csv`;aLink.click();
-    URL.revokeObjectURL(url);
-    toast('✓ تم تصدير ملف الطلبات بنجاح');
-    break;
-  }
-  case 'adminDelUser':{
-    const phone=el.dataset.phone;
-    users.splice(+el.dataset.idx,1);
-    saveStoreData();
+  });
+ }
+ else if(a==='adminAddImgUrl'){
+  const inp=$('#newImgUrl');const u=(inp?.value||'').trim();
+  if(!u){toast('أدخل رابط الصورة أولًا');return}
+  tempAdminGallery.push(u);inp.value='';renderAdminGalleryPreview();
+ }
+ else if(a==='adminRemoveGalImg'){
+  tempAdminGallery.splice(Number(el.dataset.idx),1);renderAdminGalleryPreview();
+ }
+ else if(a==='adminCollegeModal')openAdminCollegeModal(el.dataset.id);
+ else if(a==='adminDelCollege'){
+  const cid=el.dataset.id;
+  if(colleges.length<=1){toast('يجب بقاء كلية واحدة على الأقل');return}
+  openConfirmDialog('حذف هذه الكلية؟', () => {
+    colleges=colleges.filter(c=>c.id!==cid);
+    saveStoreData(true);renderAdmin();toast('تم حذف الكلية');
+  });
+ }
+ else if(a==='adminCollegeManagerModal')openAdminCollegeManagerModal(Number(el.dataset.idx));
+ else if(a==='toggleRevealMgrPass'){
+  const idx = Number(el.dataset.idx);
+  S.revealedAdminPasswords[idx] = !S.revealedAdminPasswords[idx];
+  renderAdmin();
+ }
+ else if(a==='adminDelCollegeManager'){
+  const idx=Number(el.dataset.idx);
+  openConfirmDialog('هل أنت متأكد من حذف حساب مدير الكلية؟', () => {
+    collegeAdmins.splice(idx,1);
+    S.revealedAdminPasswords = {};
+    saveStoreData(true);
+    renderAdmin();
+    toast('تم حذف الحساب');
+  });
+ }
+ else if(a==='adminBundleModal')openAdminBundleModal(Number(el.dataset.idx));
+ else if(a==='adminDelBundle'){
+  const idx=Number(el.dataset.idx);
+  openConfirmDialog('هل أنت متأكد من حذف هذه الباقة؟', () => {
+    bundles.splice(idx,1);
+    saveStoreData(true);
+    renderAdmin();
+    toast('تم حذف الباقة');
+  });
+ }
+ else if(a==='adminDelUser'){
+  const idx=Number(el.dataset.idx);
+  const phone=el.dataset.phone;
+  openConfirmDialog('هل أنت متأكد من حذف حساب هذا الطالب؟', async () => {
+    users.splice(idx,1);
+    saveStoreData(false);
     if(phone) await deleteUserFromCloud(phone);
-    renderAdmin();toast('تم حذف حساب الطالب');break;
-  }
-  case 'adminSaveZones':
-    zones=zones.map((z,i)=>({
-      ...z,
-      name:document.querySelector(`[data-zone-name="${i}"]`).value.trim()||z.name,
-      fee:+document.querySelector(`[data-zone-fee="${i}"]`).value||0
-    }));
-    saveStoreData();toast('تم حفظ أسعار التوصيل ✓');break;
-  case 'adminDelCoupon':
-    delete coupons[el.dataset.code];
-    saveStoreData();renderAdmin();toast('تم حذف الكوبون');break;
-  case 'adminResetAll':
-    CONFIG=structuredClone(DEFAULT_CONFIG);
-    slides=structuredClone(DEFAULT_SLIDES);
-    zones=structuredClone(DEFAULT_ZONES);
-    coupons=structuredClone(DEFAULT_COUPONS);
-    colleges=structuredClone(DEFAULT_COLLEGES);
-    products=structuredClone(DEFAULT_PRODUCTS);
-    bundles=structuredClone(DEFAULT_BUNDLES);
-    saveStoreData();renderAdmin();toast('تمت استعادة الإعدادات الافتراضية');break;
+    renderAdmin();toast('تم حذف حساب الطالب');
+  });
+ }
+ else if(a==='adminAddSlide'){
+  slides.push({id:'sl'+Date.now(),cls:'s1',eyebrow:'عرض خاص للطلاب',title:'عنوان البنر الجديد',desc:'وصف العرض أو القسم المميز هنا.',btn:'تسوق الآن',action:'go',target:'catalog',emoji:'✨',items:'جديد',img:''});
+  saveStoreData(true);renderAdmin();toast('تمت إضافة بنر جديد');
+ }
+ else if(a==='adminDelSlide'){
+  slides.splice(Number(el.dataset.idx),1);saveStoreData(true);renderAdmin();toast('تم حذف البنر');
+ }
+ else if(a==='adminSaveZones'){
+  $$('[data-zone-name]').forEach(inp=>{const i=Number(inp.dataset.zoneName);if(zones[i])zones[i].name=inp.value.trim()||zones[i].name});
+  $$('[data-zone-fee]').forEach(inp=>{const i=Number(inp.dataset.zoneFee);if(zones[i])zones[i].fee=Math.max(0,Number(inp.value)||0)});
+  saveStoreData(true);refreshCartUI();toast('تم تحديث أسعار ومناطق التوصيل ✓');
+ }
+ else if(a==='adminDelCoupon'){
+  delete coupons[el.dataset.code];saveStoreData(true);renderAdmin();toast('تم حذف الكوبون');
+ }
+ else if(a==='adminDelOrder'){
+  const orderId = el.dataset.id;
+  openConfirmDialog('حذف هذا الطلب من السجل؟', async () => {
+    S.orders=S.orders.filter(x=>x.id!==orderId);
+    persist();
+    await deleteOrderFromCloud(orderId);
+    renderAdmin();toast('تم حذف الطلب');
+  });
+ }
+ else if(a==='adminExportOrders'){
+  const scoped = getScopedOrders();
+  const rows=[['رقم الطلب','التاريخ','اسم الطالب','الموبايل','الجامعة','الكلية','المنطقة','العنوان','المنتجات','الإجمالي','طريقة الدفع','كود الإحالة','الحالة']];
+  scoped.forEach(o=>rows.push([o.id,new Date(o.date).toLocaleString('ar-EG'),o.name,o.phone,o.university,o.college,o.zone,o.address,o.items.map(i=>`${i.name}(${i.qty})`).join(' + '),o.total,o.pay,o.ref||'',steps[o.step]]));
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download=`orders_${new Date().toISOString().slice(0,10)}.csv`;link.click();
+  toast('تم تصدير ملف الطلبات ✓');
+ }
+ else if(a==='adminExportBackup'){
+  const backup={
+    exportedAt:new Date().toISOString(),
+    config:CONFIG,
+    slides,
+    zones,
+    coupons,
+    colleges,
+    products,
+    bundles,
+    collegeAdmins,
+    servicesList
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download=`gamiati_backup_${new Date().toISOString().slice(0,10)}.json`;link.click();
+  toast('✓ تم تحميل النسخة الاحتياطية الكاملة');
+ }
+ else if(a==='adminResetAll'){
+  openConfirmDialog('هل أنت متأكد من استعادة كافة الإعدادات والمنتجات الافتراضية؟', async () => {
+    ['g4_config','g4_slides','g4_zones','g4_coupons','g4_colleges','g4_products','g4_bundles','g4_college_admins','g4_services'].forEach(k=>localStorage.removeItem(k));
+    CONFIG=structuredClone(DEFAULT_CONFIG);slides=structuredClone(DEFAULT_SLIDES);zones=structuredClone(DEFAULT_ZONES);
+    coupons=structuredClone(DEFAULT_COUPONS);colleges=structuredClone(DEFAULT_COLLEGES);products=structuredClone(DEFAULT_PRODUCTS);
+    bundles=structuredClone(DEFAULT_BUNDLES);collegeAdmins=[];
+    await syncStoreMetaToCloud(false);
+    for(const p of products){ await pushProductToCloud(p, false); }
+    location.reload();
+  });
  }
 });
 
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){S.pendingCheckout=false;closeModal();closeDrawer();$('#suggest').classList.add('hidden')}
- if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}
-});
+/* معالجة النماذج */
+document.addEventListener('submit', async e=>{
+ if(e.target.id==='checkoutForm'){await submitOrder(e);return}
 
-document.addEventListener('submit',async e=>{
- if(e.target.id==='checkoutForm')await submitOrder(e);
+ if(e.target.id==='adminSendOrderNoticeForm'){
+  e.preventDefault();
+  const oType = e.target.dataset.orderType || 'store';
+  const oId = e.target.dataset.orderId;
+  const txt = ($('#adminNoticeTextArea')?.value || '').trim();
+  if (!txt) {
+    toast('يرجى كتابة نص الإشعار أولًا');
+    return;
+  }
+  await saveAdminNoticeToOrder(oType, oId, txt);
+  closeModal();
+  return;
+ }
+
  if(e.target.id==='adminServiceForm'){
   e.preventDefault();
-  const f=e.target;
-  const d=Object.fromEntries(new FormData(f));
-  const editId=f.dataset.editId;
-  const finalImg=(d.imgUrl || tempAdminServiceImg || '').trim();
-  const itemData={
+  const f = e.target;
+  const editId = f.dataset.editId;
+  const fd = Object.fromEntries(new FormData(f));
+  const finalImg = (fd.imgUrl || tempAdminServiceImg || '').trim();
+  const availableAdmins = getAvailableServiceAdmins();
+  const chosenAdmin = availableAdmins.find(a => a.id === fd.assignedAdminId) || availableAdmins[0];
+
+  const itemData = {
     id: editId || ('srv_' + Date.now()),
-    title: (d.title || '').trim(),
-    priceFrom: Number(d.priceFrom) || 0,
-    emoji: (d.emoji || '🛠️').trim(),
-    desc: (d.desc || '').trim(),
-    img: finalImg
+    title: (fd.title || '').trim(),
+    priceFrom: Number(fd.priceFrom) || 0,
+    emoji: (fd.emoji || '🛠️').trim() || '🛠️',
+    desc: (fd.desc || '').trim(),
+    img: finalImg,
+    assignedAdminId: chosenAdmin.id,
+    assignedAdminName: chosenAdmin.name,
+    assignedAdminPhone: chosenAdmin.phone
   };
-  if(editId){
+
+  if (editId) {
     servicesList = servicesList.map(s => String(s.id) === String(editId) ? itemData : s);
-  }else{
+  } else {
     servicesList.unshift(itemData);
   }
-  tempAdminServiceImg = '';
+
   await window.persistServicesData();
   renderServicesGrid();
-  if(S.adminTab === 'services') renderAdmin();
   closeModal();
-  toast(editId ? 'تم تحديث الخدمة ونشرها ✓' : 'تمت إضافة الخدمة ونشرها للجميع ✓');
+  renderAdmin();
+  toast(editId ? 'تم تحديث الخدمة ✓' : 'تمت إضافة الخدمة ✓');
   return;
  }
 
  if(e.target.id==='serviceRequestForm'){
   e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  const reqItem={
-    id: 'SRV-' + Date.now().toString().slice(-6),
-    date: new Date().toISOString(),
-    name: (d.name || '').trim(),
-    phone: (d.phone || '').trim().replace(/\s+/g,''),
-    address: (d.address || '').trim(),
-    serviceName: (d.serviceName || '').trim(),
-    details: (d.details || '').trim(),
+  const f = e.target;
+  const fd = Object.fromEntries(new FormData(f));
+  const srvId = f.dataset.serviceId || '';
+  const matchedSrv = srvId
+    ? servicesList.find(s => String(s.id) === String(srvId))
+    : servicesList.find(s => s.title === (fd.serviceName || '').trim());
+
+  const newReq = {
+    id: 'SRV-' + Math.floor(100000 + Math.random() * 899999),
+    date: Date.now(),
+    status: 'جديد',
+    name: (fd.name || '').trim(),
+    phone: (fd.phone || '').trim(),
+    address: (fd.address || '').trim(),
+    serviceId: matchedSrv?.id || '',
+    serviceName: (fd.serviceName || '').trim(),
+    assignedAdminId: matchedSrv?.assignedAdminId || 'super_admin',
+    assignedAdminName: matchedSrv?.assignedAdminName || 'الإدارة العامة',
+    assignedAdminPhone: matchedSrv?.assignedAdminPhone || CONFIG.ADMIN_PHONE || '',
+    details: (fd.details || '').trim(),
     img: tempServiceRequestImg || '',
-    status: 'جديد'
+    adminNotes: []
   };
-  serviceRequests.unshift(reqItem);
+
+  serviceRequests.unshift(newReq);
   await window.persistServicesData();
-  tempServiceRequestImg = '';
   closeModal();
-  const mc=document.querySelector('#modalContent'), mb=document.querySelector('#modalBack');
-  if(mc && mb){
-    mc.innerHTML=`
-      <div style="text-align:center;padding:18px 8px">
-        <div class="success-icon">✓</div>
-        <h2 style="margin:10px 0 8px">تم استلام طلبك بنجاح</h2>
-        <p style="font-size:15px;font-weight:700;color:var(--ink)">تم استلام طلبك وسوف يتم التواصل معك.</p>
-        <p class="muted">رقم الطلب: <b>${esc(reqItem.id)}</b> — الخدمة: <b>${esc(reqItem.serviceName)}</b></p>
-        <div class="btn-row" style="margin-top:20px">
-          <button type="button" class="primary-btn" data-act="closeModal">حسنًا</button>
-        </div>
-      </div>`;
-    mb.classList.remove('hidden');
+  toast(`✓ تم إرسال طلبك بنجاح! رقم الطلب: ${newReq.id}`);
+
+  if (S.adminSession && S.adminTab === 'services') {
+    renderAdmin();
   }
   return;
  }
- if(e.target.id==='studentRegisterForm'){
-  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  const phone=d.phone.replace(/\s/g,'');
-  if(!phoneOk(phone)){toast('يرجى إدخال رقم موبايل مصري صحيح');return}
-  if(phone===CONFIG.ADMIN_PHONE || collegeAdmins.some(ca=>ca.phone===phone)){toast('هذا الرقم غير متاح للتسجيل');return}
-  if(users.some(u=>u.phone===phone)){toast('رقم الموبايل مسجل بالفعل، قم بتسجيل الدخول');return}
-  const newUser={name:d.name.trim(),phone,password:d.password,createdAt:Date.now()};
-  users.unshift(newUser);
-  S.currentUser={name:newUser.name,phone:newUser.phone};
-  saveStoreData(false);persist();
-  await pushUserToCloud(newUser);
-  updateAuthHeaderUI();refreshCartUI();
-  const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
-  S.pendingCheckout=false;
-  closeModal();
-  toast(`مرحبًا بك يا ${newUser.name}! تم إنشاء حسابك بنجاح ✓`);
-  if(shouldGoCheckout) go('checkout');
- }
- if(e.target.id==='studentProfileUpdateForm'){
-  e.preventDefault();
-  if(!S.currentUser) return;
-  const d=Object.fromEntries(new FormData(e.target));
-  const uIdx=users.findIndex(u=>u.phone===S.currentUser.phone);
-  const updatedFields={
-    name:d.name.trim()||S.currentUser.name,
-    university:d.university.trim(),
-    college:d.college.trim(),
-    address:d.address.trim()
-  };
-  S.currentUser={...S.currentUser,...updatedFields};
-  if(uIdx>-1){
-    users[uIdx]={...users[uIdx],...updatedFields};
-    await pushUserToCloud(users[uIdx]);
-  }
-  saveStoreData(false);persist();
-  updateAuthHeaderUI();
-  closeModal();
-  toast('✓ تم تحديث بياناتك وعنوان التوصيل المحفوظ');
- }
+
  if(e.target.id==='unifiedLoginForm'){
-  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  const phone=d.phone.trim().replace(/\s/g,'');
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const phone=d.phone.trim();
   const pass=d.password;
-  const shouldGoCheckout=S.pendingCheckout && S.cart.length>0;
+  const superPhone=(CONFIG.ADMIN_PHONE||'01000000000').trim();
 
-  if(phone===CONFIG.ADMIN_PHONE && pass===CONFIG.ADMIN_PASS){
-   S.adminSession={type:'super',name:'الإدارة العامة',phone};
-   sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
-   S.currentUser=null;persist();
-   S.pendingCheckout=false;
-   updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();closeModal();
-   if(shouldGoCheckout){
-    go('checkout');
-    toast('مرحبًا بك! يمكنك إتمام الطلب الآن ✓');
-   }else{
-    S.adminTab='orders';
-    go('admin');
-    toast('تم الدخول إلى لوحة الإدارة العامة 🔓');
-   }
-   return;
-  }
-
-  const colMgr=collegeAdmins.find(ca=>ca.phone.replace(/\s/g,'')===phone && ca.password===pass);
-  if(colMgr){
-   S.adminSession={type:'college',name:colMgr.name,phone:colMgr.phone,collegeId:colMgr.collegeId,perm:colMgr.perm};
-   sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
-   S.currentUser=null;persist();
-   S.pendingCheckout=false;
-   updateAuthHeaderUI();updateAdminOrderBadge();refreshCartUI();closeModal();
-   if(shouldGoCheckout){
-    go('checkout');
-    toast('مرحبًا بك! يمكنك إتمام الطلب الآن ✓');
-   }else{
-    S.adminTab='orders';
-    go('admin');
-    toast(`مرحبًا ${colMgr.name} — لوحة كلية ${cName(colMgr.collegeId)} 🔓`);
-   }
-   return;
-  }
-
-  const u=users.find(x=>x.phone===phone && x.password===pass);
-  if(u){
-   S.currentUser={
-    name:u.name,
-    phone:u.phone,
-    university:u.university||'',
-    college:u.college||'',
-    address:u.address||'',
-    zone:u.zone||''
-   };
-   persist();updateAuthHeaderUI();refreshCartUI();
-   S.pendingCheckout=false;
-   closeModal();
-   toast(`أهلًا بعودتك يا ${u.name} 👋`);
-   if(shouldGoCheckout) go('checkout');
-   else if($('#ordersView').classList.contains('active')) renderOrders();
-   return;
-  }
-
-  toast('⚠️ رقم الهاتف أو كلمة السر غير صحيحة');
- }
- if(e.target.id==='reviewForm'){
-  e.preventDefault();const id=+e.target.dataset.id,d=Object.fromEntries(new FormData(e.target));if(!d.text.trim())return;
-  S.reviews[id]=[{name:(d.name||'طالب جامعي').trim(),stars:reviewStars,text:d.text.trim()},...(S.reviews[id]||[])];save('g3_reviews',S.reviews);openProduct(id,true);toast('تم نشر مراجعتك ✓');
- }
- if(e.target.id==='adminCollegeManagerForm'){
-  e.preventDefault();
-  const idx=+e.target.dataset.idx;
-  const d=Object.fromEntries(new FormData(e.target));
-  const cleanPhone=d.phone.trim().replace(/\s/g,'');
-  if(!phoneOk(cleanPhone)){toast('يرجى إدخال رقم هاتف صحيح');return}
-  if(cleanPhone===CONFIG.ADMIN_PHONE){toast('هذا الرقم مستخدم للإدارة العامة');return}
-  const duplicate=collegeAdmins.some((ca,i)=>i!==idx && ca.phone.replace(/\s/g,'')===cleanPhone);
-  if(duplicate){toast('رقم الهاتف مسجل بالفعل لحساب مسؤول آخر');return}
-
-  const entry={name:d.name.trim(),phone:cleanPhone,password:d.password,collegeId:d.collegeId,perm:d.perm};
-  if(idx>=0) collegeAdmins[idx]=entry;
-  else collegeAdmins.push(entry);
-
-  saveStoreData();closeModal();renderAdmin();
-  toast(idx>=0?'تم تحديث حساب مدير الكلية ✓':'تم إنشاء حساب مدير الكلية بنجاح ✓');
- }
- if(e.target.id==='adminProductForm'){
-  e.preventDefault();
-  const isSuper = S.adminSession?.type === 'super';
-  const sessionPerm = isSuper ? 'full' : (S.adminSession?.perm || 'orders_only');
-  if (!isSuper && sessionPerm !== 'full') { toast('ليس لديك صلاحية تعديل المنتجات'); return; }
-
-  const id=+e.target.dataset.id;
-  const d=Object.fromEntries(new FormData(e.target));
-  const assignedCollege = (!isSuper && S.adminSession?.collegeId) ? S.adminSession.collegeId : d.college;
-  const existing = id ? byId(id) : null;
-
-  const prodObj={
-    id:id||(Math.max(0,...products.map(p=>p.id))+1),
-    name:d.name.trim(),
-    college:assignedCollege,
-    category:d.category.trim(),
-    tag:d.tag.trim(),
-    price:+d.price,
-    oldPrice:+d.oldPrice||0,
-    stock:+d.stock,
-    emoji:d.emoji.trim()||'📦',
-    img:d.img.trim(),
-    gallery:[...tempGallery],
-    desc:d.desc.trim(),
-    hidden: existing ? Boolean(existing.hidden) : false,
-    rating: existing ? existing.rating : 4.8,
-    reviews: existing ? existing.reviews : 12
-  };
-  if(id){const i=products.findIndex(p=>p.id===id);if(i>-1)products[i]=prodObj}
-  else products.unshift(prodObj);
-
-  save('g4_products', products);
-  refreshAllUI();
-  await pushProductToCloud(prodObj);
-  closeModal();
-  renderAdmin();
-  toast(id?'تم تحديث المنتج ونشره في المتجر ✓':'تمت إضافة المنتج ونشره في المتجر ✓');
-}
-
- if(e.target.id==='adminCollegeForm'){
-  e.preventDefault();
-  const orig=e.target.dataset.origId;
-  const d=Object.fromEntries(new FormData(e.target));
-  const cleanId=d.id.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
-  if(!cleanId){toast('يرجى إدخال معرّف صحيح بالإنجليزية');return}
-  const obj={id:cleanId,name:d.name.trim(),icon:d.icon.trim()||'🎓',img:d.img.trim(),desc:d.desc.trim()};
-  if(orig){const i=colleges.findIndex(c=>c.id===orig);if(i>-1)colleges[i]=obj}
-  else{
-    if(colleges.some(c=>c.id===cleanId)){toast('معرّف الكلية موجود مسبقًا');return}
-    colleges.push(obj);
-  }
-  saveStoreData();closeModal();renderAdmin();toast('تم حفظ بيانات الكلية ✓');
- }
- if(e.target.id==='adminBundleForm'){
-  e.preventDefault();
-  const idx=+e.target.dataset.idx;
-  const fd=new FormData(e.target);
-  const selectedItems=fd.getAll('bundleItem').map(Number);
-  if(selectedItems.length<2){toast('اختر منتجين على الأقل للباقة');return}
-  const bObj={id:idx>=0?bundles[idx].id:'b'+Date.now(),name:fd.get('name').trim(),icon:fd.get('icon').trim()||'🎁',pct:+fd.get('pct'),items:selectedItems};
-  if(idx>=0) bundles[idx]=bObj;
-  else bundles.push(bObj);
-  saveStoreData();closeModal();renderAdmin();toast('تم حفظ الباقة بنجاح ✓');
- }
- if(e.target.classList.contains('admin-slide-form')){
-  e.preventDefault();
-  const idx=+e.target.dataset.idx;
-  const d=Object.fromEntries(new FormData(e.target));
-  slides[idx]={...slides[idx],...d};
-  saveStoreData();toast(`تم حفظ البنر #${idx+1} ✓`);
- }
- if(e.target.id==='adminSecurityForm'){
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  const cleanAdminPhone=d.ADMIN_PHONE.trim().replace(/\s/g,'');
-  if(!phoneOk(cleanAdminPhone)){toast('يرجى إدخال رقم هاتف مصري صحيح للإدارة');return}
-  CONFIG.ADMIN_PHONE=cleanAdminPhone;
-  CONFIG.ADMIN_PASS=d.ADMIN_PASS;
-  if(S.adminSession && S.adminSession.type==='super'){
-    S.adminSession.phone=cleanAdminPhone;
+  if((phone===superPhone || phone===CONFIG.ADMIN_USER) && pass===CONFIG.ADMIN_PASS){
+    S.adminSession={type:'super',name:'الإدارة العامة',phone:superPhone};
     sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
-  }
-  saveStoreData();toast('تم تحديث بيانات دخول الإدارة العامة ✓');
- }
- if(e.target.id==='adminSettingsForm'){
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  CONFIG={...CONFIG,...d,FREE_SHIP:+d.FREE_SHIP};
-  saveStoreData();toast('تم حفظ إعدادات المتجر ✓');
- }
- if(e.target.id==='adminCouponForm'){
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  const code=d.code.trim().toUpperCase();
-  const lbl=d.type==='pct'?`خصم ${d.v}%`:(d.type==='flat'?`خصم ${d.v} ${CONFIG.CURRENCY}`:'توصيل مجاني');
-  coupons[code]={type:d.type,v:+d.v,min:+d.min||0,label:lbl+(+d.min>0?` (حد أدنى ${d.min})`:'')};
-  saveStoreData();renderAdmin();toast(`تمت إضافة الكوبون ${code} ✓`);
- }
-});
-
-document.addEventListener('change',async e=>{
- if(e.target.matches('[data-zone]')){S.zone=e.target.value;persist();applyBrandSettings();refreshCartUI()}
- if(e.target.name==='pay')updateWalletPaymentBox();
- if(e.target.id==='headerCollegeSelect'){S.f.college=e.target.value;S.f.cat='all';renderFilters();go('catalog');renderProducts()}
- if(e.target.id==='collegeSelect'){S.f.college=e.target.value;S.f.cat='all';renderFilters();renderProducts()}
- if(e.target.id==='sortSelect'){S.f.sort=e.target.value;renderProducts()}
- if(e.target.id==='ratingSelect'){S.f.rating=+e.target.value;renderProducts()}
- if(e.target.id==='inStock'){S.f.stock=e.target.checked;renderProducts()}
- if(e.target.id==='onSale'){S.f.sale=e.target.checked;renderProducts()}
- if(e.target.matches('[data-admin-order-step]')){
-  const oid=e.target.dataset.adminOrderStep;
-  const newStep=+e.target.value;
-  const o=S.orders.find(x=>x.id===oid);
-  if(o){o.step=newStep;persist();updateAdminOrderBadge();await updateOrderStepInCloud(oid,newStep);toast(`تم تحديث حالة الطلب ${oid} ✓`);renderAdmin()}
- }
-});
-
-$('#priceRange').addEventListener('input',e=>{S.f.max=+e.target.value;$('#priceVal').textContent=money(S.f.max);renderProducts()});
-$('#searchInput').addEventListener('input',()=>{showSuggest();if($('#catalogView').classList.contains('active')){S.f.q=$('#searchInput').value;renderProducts()}});
-$('#searchInput').addEventListener('focus',showSuggest);
-$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-act="doSearch"]').click()}});
-
-/* ===== التشغيل الأولي ===== */
-applyTheme();applyBrandSettings();initHero();renderColleges();renderPromoSplit();renderBundles();renderFeatured();renderFilters();renderProducts();renderServicesGrid();updateCounts();updateAdminOrderBadge();
-showView(location.hash.slice(1)||'home');
-initCloudSync();
-
-window.saveCollegeFromForm = function(formEl) {
-  if (!formEl) return;
-  const orig = formEl.dataset.origId || '';
-  const fd = new FormData(formEl);
-  const name = String(fd.get('name') || '').trim();
-  const rawId = String(fd.get('id') || '').trim().toLowerCase();
-  const cleanId = rawId.replace(/[^a-z0-9_]/g, '') || ('col_' + Date.now());
-  const icon = String(fd.get('icon') || '🎓').trim() || '🎓';
-  const img = String(fd.get('img') || '').trim();
-  const desc = String(fd.get('desc') || '').trim();
-
-  if (!name) {
-    toast('يرجى إدخال اسم الكلية');
+    updateAuthHeaderUI();
+    const goCheckoutAfter=S.pendingCheckout;
+    S.pendingCheckout=false;
+    closeModal();
+    toast('✓ تم تسجيل الدخول إلى الإدارة العامة');
+    if(goCheckoutAfter && S.cart.length) go('checkout');
+    else go('admin');
     return;
   }
 
-  const obj = { id: orig || cleanId, name, icon, img, desc };
-
-  if (orig) {
-    const i = colleges.findIndex(c => c.id === orig);
-    if (i > -1) colleges[i] = obj;
-    else colleges.push(obj);
-  } else {
-    if (colleges.some(c => c.id === cleanId)) {
-      toast('معرّف الكلية موجود مسبقًا');
-      return;
-    }
-    colleges.push(obj);
+  const colMgr=collegeAdmins.find(ca=>ca.phone===phone && ca.password===pass);
+  if(colMgr){
+    S.adminSession={
+      type:'college',
+      name:colMgr.name,
+      phone:colMgr.phone,
+      collegeId:colMgr.collegeId,
+      perm:colMgr.perm||'orders_only'
+    };
+    sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
+    updateAuthHeaderUI();
+    const goCheckoutAfter=S.pendingCheckout;
+    S.pendingCheckout=false;
+    closeModal();
+    toast(`✓ مرحبًا ${colMgr.name} — تم الدخول لإدارة كلية ${cName(colMgr.collegeId)}`);
+    if(goCheckoutAfter && S.cart.length) go('checkout');
+    else go('admin');
+    return;
   }
 
+  const found=users.find(u=>u.phone===phone && u.password===pass);
+  if(!found){toast('رقم الهاتف أو كلمة السر غير صحيحة');return}
+  S.currentUser={
+    name:found.name,
+    phone:found.phone,
+    university:found.university||'',
+    college:found.college||'',
+    address:found.address||'',
+    zone:found.zone||S.zone
+  };
+  persist();updateAuthHeaderUI();
+  const goCheckoutAfter=S.pendingCheckout;
+  S.pendingCheckout=false;
+  closeModal();
+  toast(`✓ مرحبًا بك مجددًا يا ${found.name}`);
+  if(goCheckoutAfter && S.cart.length) go('checkout');
+  else if($('#ordersView').classList.contains('active'))renderOrders();
+  else if($('#cartView').classList.contains('active'))renderCart();
+  return;
+ }
+
+ if(e.target.id==='studentRegisterForm'){
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  if(!d.name.trim()){toast('اكتب اسمك بالكامل');return}
+  if(!phoneOk(d.phone)){toast('أدخل رقم موبايل صحيح (11 رقم)');return}
+  const cleanPhone=d.phone.replace(/\s/g,'');
+  const superPhone=(CONFIG.ADMIN_PHONE||'01000000000').trim();
+  if(cleanPhone===superPhone || collegeAdmins.some(ca=>ca.phone===cleanPhone) || users.some(u=>u.phone===cleanPhone)){
+    toast('هذا الرقم مسجل بالفعل، قم بتسجيل الدخول');return;
+  }
+  const newUser={name:d.name.trim(),phone:cleanPhone,password:d.password,university:'',college:'',address:'',zone:S.zone,createdAt:Date.now()};
+  users.unshift(newUser);
+  S.currentUser={name:newUser.name,phone:newUser.phone,university:'',college:'',address:'',zone:S.zone};
+  saveStoreData(false);
+  await pushUserToCloud(newUser);
+  persist();updateAuthHeaderUI();
+  const goCheckoutAfter=S.pendingCheckout;
+  S.pendingCheckout=false;
+  closeModal();
+  toast('✓ تم إنشاء حسابك وتسجيل الدخول بنجاح');
+  if(goCheckoutAfter && S.cart.length) go('checkout');
+  else if($('#cartView').classList.contains('active'))renderCart();
+  return;
+ }
+
+ if(e.target.id==='reviewForm'){
+  e.preventDefault();const id=Number(e.target.dataset.id),d=Object.fromEntries(new FormData(e.target));if(!d.text.trim())return;
+  S.reviews[id]=[{name:d.name.trim()||'طالب جامعي',stars:reviewStars,text:d.text.trim()},...(S.reviews[id]||[])];
+  save('g3_reviews',S.reviews);openProduct(id,true);toast('شكرًا لمشاركتك تقييمك ✓');return;
+ }
+
+ if(e.target.id==='adminCollegeManagerForm'){
+  e.preventDefault();
+  const idx=Number(e.target.dataset.idx);
+  const d=Object.fromEntries(new FormData(e.target));
+  const cleanPhone=d.phone.replace(/\s/g,'');
+  if(!phoneOk(cleanPhone)){toast('أدخل رقم موبايل صحيح (11 رقم)');return}
+  const superPhone=(CONFIG.ADMIN_PHONE||'01000000000').trim();
+  if(cleanPhone===superPhone){toast('هذا الرقم مستخدم للإدارة العامة');return}
+  const duplicateIdx=collegeAdmins.findIndex((ca,i)=>ca.phone===cleanPhone && i!==idx);
+  if(duplicateIdx>-1){toast('رقم الهاتف مسجل لمدير كلية آخر');return}
+
+  const record={
+    name:d.name.trim(),
+    phone:cleanPhone,
+    password:d.password,
+    collegeId:d.collegeId,
+    perm:d.perm||'orders_only'
+  };
+  if(idx>=0) collegeAdmins[idx]=record;
+  else collegeAdmins.unshift(record);
   saveStoreData(true);
   closeModal();
-  if ($('#adminView') && $('#adminView').classList.contains('active')) {
-    renderAdmin();
+  renderAdmin();
+  toast(idx>=0?'✓ تم تحديث بيانات مدير الكلية':'✓ تم إنشاء حساب مدير الكلية بنجاح');
+  return;
+ }
+
+ if(e.target.id==='adminBundleForm'){
+  e.preventDefault();
+  const idx=Number(e.target.dataset.idx);
+  const fd=new FormData(e.target);
+  const selectedIds=fd.getAll('items').map(Number).filter(Boolean);
+  if(selectedIds.length<2){toast('اختر منتجين على الأقل للباقة');return}
+  const bObj={
+    id:idx>=0&&bundles[idx]?bundles[idx].id:'b'+Date.now(),
+    name:String(fd.get('name')||'').trim(),
+    icon:String(fd.get('icon')||'🎁').trim(),
+    pct:Math.min(90,Math.max(1,Number(fd.get('pct'))||10)),
+    items:selectedIds
+  };
+  if(idx>=0) bundles[idx]=bObj;
+  else bundles.push(bObj);
+  saveStoreData(true);closeModal();renderAdmin();toast('✓ تم حفظ الباقة المخفضة');
+  return;
+ }
+
+ if(e.target.id==='adminProductForm'){
+  e.preventDefault();const id=Number(e.target.dataset.id),d=Object.fromEntries(new FormData(e.target));
+  const isHidden = String(d.hidden) === '1';
+  let savedProd = null;
+  if(id){
+    const p=byId(id);if(!p)return;
+    Object.assign(p,{name:d.name.trim(),college:d.college,category:d.category.trim(),price:Number(d.price),oldPrice:Number(d.oldPrice)||0,stock:Number(d.stock),tag:d.tag.trim(),emoji:d.emoji.trim()||'📦',hidden:isHidden,desc:d.desc.trim(),img:tempAdminGallery[0]||'',gallery:tempAdminGallery.slice(1)});
+    savedProd = p;
+  }else{
+    const newId=Math.max(0,...products.map(x=>x.id))+1;
+    savedProd = {id:newId,name:d.name.trim(),college:d.college,category:d.category.trim(),price:Number(d.price),oldPrice:Number(d.oldPrice)||0,rating:4.8,reviews:1,emoji:d.emoji.trim()||'📦',hidden:isHidden,img:tempAdminGallery[0]||'',gallery:tempAdminGallery.slice(1),stock:Number(d.stock),tag:d.tag.trim()||'جديد',desc:d.desc.trim()};
+    products.unshift(savedProd);
   }
-  toast('تم حفظ بيانات الكلية ✓');
-};
+  saveStoreData(false);
+  await pushProductToCloud(savedProd, true);
+  closeModal();renderAdmin();toast('✓ تم حفظ المنتج ومزامنته مع السحابة');
+ }
+ else if(e.target.id==='adminCollegeForm'){
+  e.preventDefault();const orig=e.target.dataset.origId,d=Object.fromEntries(new FormData(e.target));
+  const cid=d.id.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!cid){toast('أدخل معرف إنجليزي صحيح');return}
+  if(orig){
+    const c=colleges.find(x=>x.id===orig);if(c)Object.assign(c,{name:d.name.trim(),icon:d.icon.trim(),desc:d.desc.trim(),img:d.img.trim()});
+  }else{
+    if(colleges.some(x=>x.id===cid)){toast('هذا المعرف مستخدم بالفعل');return}
+    colleges.push({id:cid,name:d.name.trim(),icon:d.icon.trim()||'🎓',desc:d.desc.trim(),img:d.img.trim()});
+  }
+  saveStoreData(true);closeModal();renderAdmin();toast('✓ تم حفظ بيانات الكلية');
+ }
+ else if(e.target.classList.contains('admin-slide-form')){
+  e.preventDefault();const idx=Number(e.target.dataset.idx),d=Object.fromEntries(new FormData(e.target));
+  const preset = String(d.destPreset || 'scroll:collegeSection');
+  const [actPart, tgtPart] = preset.split(':');
+  Object.assign(slides[idx],{
+    eyebrow:d.eyebrow,
+    title:d.title,
+    desc:d.desc,
+    btn:d.btn,
+    action:actPart||'scroll',
+    target:tgtPart||'',
+    cls:d.cls,
+    emoji:d.emoji,
+    items:d.items,
+    img:d.img.trim()
+  });
+  saveStoreData(true);toast('✓ تم تحديث البنر ومزامنته مع السحابة');
+ }
+ else if(e.target.id==='adminSecurityForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const newPhone=d.ADMIN_PHONE.replace(/\s/g,'');
+  if(!phoneOk(newPhone)){toast('أدخل رقم موبايل صحيح للإدارة العامة');return}
+  CONFIG.ADMIN_PHONE=newPhone;
+  CONFIG.ADMIN_PASS=d.ADMIN_PASS;
+  if(S.adminSession && S.adminSession.type==='super'){
+    S.adminSession.phone=newPhone;
+    sessionStorage.setItem('g4_admin_session',JSON.stringify(S.adminSession));
+  }
+  saveStoreData(true);toast('✓ تم تحديث بيانات الدخول للإدارة العامة');
+ }
+ else if(e.target.id==='adminSettingsForm'){
+  e.preventDefault();const fd=new FormData(e.target);const d=Object.fromEntries(fd);
+  Object.assign(CONFIG,{
+    SITE_NAME:d.SITE_NAME.trim(),
+    SITE_SUB:d.SITE_SUB.trim(),
+    ANNOUNCE_TEXT:(d.ANNOUNCE_TEXT||'').trim(),
+    ANNOUNCE_LINK_SERVICES:fd.has('ANNOUNCE_LINK_SERVICES'),
+    ANNOUNCE_BTN_TEXT:(d.ANNOUNCE_BTN_TEXT||'🛠️ تصفح الخدمات والمشاريع').trim(),
+    LOGO_CHAR:d.LOGO_CHAR.trim()||'ج',
+    LOGO_IMG:d.LOGO_IMG.trim(),
+    WHATSAPP:d.WHATSAPP.trim(),
+    CURRENCY:d.CURRENCY.trim(),
+    VODAFONE_CASH:(d.VODAFONE_CASH||'').trim(),
+    INSTAPAY_HANDLE:(d.INSTAPAY_HANDLE||'').trim(),
+    FREE_SHIP:Math.max(0,Number(d.FREE_SHIP)||0),
+    FOOTER:d.FOOTER.trim()
+  });
+  saveStoreData(true);refreshCartUI();toast('✓ تم حفظ إعدادات المتجر واللوجو والإعلان');
+ }
+ else if(e.target.id==='adminCouponForm'){
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const code=d.code.trim().toUpperCase();if(!code)return;
+  const v=Number(d.v)||0,min=Number(d.min)||0;
+  const label=d.type==='pct'?`خصم ${v}%`:(d.type==='flat'?`خصم ${v} ${CONFIG.CURRENCY}`:'توصيل مجاني');
+  coupons[code]={type:d.type,v,min,label};
+  saveStoreData(true);renderAdmin();toast('✓ تم إضافة الكوبون');
+ }
+});
+
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('[data-zone]')){S.zone=el.value;persist();applyBrandSettings();refreshCartUI()}
+ else if(el.name==='pay')updateWalletPaymentBox();
+ else if(el.id==='headerCollegeSelect'){S.f.college=el.value;S.f.cat='all';if($('#catalogView').classList.contains('active')){renderFilters();renderProducts()}}
+ else if(el.id==='collegeSelect'){S.f.college=el.value;S.f.cat='all';renderFilters();renderProducts()}
+ else if(el.id==='sortSelect'){S.f.sort=el.value;renderProducts()}
+ else if(el.id==='ratingSelect'){S.f.rating=Number(el.value);renderProducts()}
+ else if(el.id==='inStock'){S.f.stock=el.checked;renderProducts()}
+ else if(el.id==='onSale'){S.f.sale=el.checked;renderProducts()}
+});
+$('#priceRange').addEventListener('input',e=>{S.f.max=Number(e.target.value);$('#priceVal').textContent=money(S.f.max);renderProducts()});
+$('#searchInput').addEventListener('input',e=>{showSuggest();S.f.q=e.target.value;if($('#catalogView').classList.contains('active'))renderProducts()});
+$('#searchInput').addEventListener('focus',showSuggest);
+$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-act="doSearch"]').click()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.amz-search'))$('#suggest').classList.add('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer();$('#suggest').classList.add('hidden')}});
+
+/* ===== التشغيل ===== */
+applyTheme();
+refreshAllUI();
+updateCounts();
+renderDrawer();
+startSlides();
+showView(location.hash.slice(1)||'home');
+initCloudSync();
 </script>
 </body>
 </html>
