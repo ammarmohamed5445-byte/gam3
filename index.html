@@ -1191,17 +1191,88 @@ let serviceRequests = (typeof load === 'function')
 
 let tempAdminServiceImg = '';
 let tempServiceRequestImg = '';
+ function getServicesFirestoreDoc() {
+  try {
+    if (typeof db !== 'undefined' && db && typeof db.collection === 'function') {
+      return db.collection('store_config').doc('services_module');
+    }
+    if (typeof firebase !== 'undefined' && firebase.firestore) {
+      return firebase.firestore().collection('store_config').doc('services_module');
+    }
+  } catch (_) {}
+  return null;
+}
 
 function persistServicesData() {
   if (typeof save === 'function') {
-    save('g4_services', servicesList);
-    save('g4_service_requests', serviceRequests);
+    try {
+      save('g4_services', servicesList);
+      save('g4_service_requests', serviceRequests);
+    } catch (_) {}
   }
+
+  const docRef = getServicesFirestoreDoc();
+  if (docRef) {
+    docRef.set({
+      servicesList: Array.isArray(servicesList) ? servicesList : [],
+      serviceRequests: Array.isArray(serviceRequests) ? serviceRequests : [],
+      updatedAt: Date.now()
+    }, { merge: true }).catch(err => {
+      console.warn('Firestore services sync error:', err);
+    });
+  }
+
   if (typeof saveStoreData === 'function') {
     try { saveStoreData(false); } catch (_) {}
   }
 }
 
+let servicesUnsubscribe = null;
+
+function syncServicesFromCloud() {
+  const docRef = getServicesFirestoreDoc();
+  if (!docRef) return;
+
+  if (typeof servicesUnsubscribe === 'function') {
+    servicesUnsubscribe();
+  }
+
+  servicesUnsubscribe = docRef.onSnapshot((snap) => {
+    if (!snap || !snap.exists) return;
+    const data = snap.data() || {};
+
+    if (Array.isArray(data.servicesList)) {
+      servicesList = data.servicesList;
+      if (typeof save === 'function') {
+        try { save('g4_services', servicesList); } catch (_) {}
+      }
+      if (typeof renderServicesGrid === 'function') {
+        renderServicesGrid();
+      }
+    }
+
+    if (Array.isArray(data.serviceRequests)) {
+      serviceRequests = data.serviceRequests;
+      if (typeof save === 'function') {
+        try { save('g4_service_requests', serviceRequests); } catch (_) {}
+      }
+    }
+
+    if (typeof S !== 'undefined' && S.adminSession && S.adminTab === 'services' && typeof renderAdmin === 'function') {
+      renderAdmin();
+    }
+  }, (err) => {
+    console.warn('Firestore services listener error:', err);
+  });
+}
+
+if (typeof syncServicesFromCloud === 'function') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(syncServicesFromCloud, 400));
+  } else {
+    setTimeout(syncServicesFromCloud, 400);
+  }
+}
 function getServiceWhatsAppUrl(req) {
   let phone = String(req?.phone || '').replace(/[^\d]/g, '');
   if (phone.startsWith('01') && phone.length === 11) {
