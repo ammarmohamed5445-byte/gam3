@@ -720,10 +720,67 @@ table.cmp th{background:var(--prod)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
+  
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+  (function patchBrokenImgTextContentHandlers() {
+  function sanitizeImgElement(img) {
+    if (!img || img.tagName !== 'IMG') return;
+    const rawOnerror = img.getAttribute('onerror');
+    if (rawOnerror && rawOnerror.includes('textContent')) {
+      img.removeAttribute('onerror');
+      img.onerror = function () {
+        try {
+          this.style.display = 'none';
+          const fallback = this.parentElement && this.parentElement.querySelector('[data-img-fallback], .product-emoji, .avatar-fallback');
+          if (fallback) {
+            fallback.style.display = '';
+          }
+        } catch (_) {}
+      };
+    }
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === 'childList') {
+        m.addedNodes.forEach((node) => {
+          if (node.nodeType === 1) {
+            if (node.tagName === 'IMG') sanitizeImgElement(node);
+            if (node.querySelectorAll) {
+              node.querySelectorAll('img[onerror]').forEach(sanitizeImgElement);
+            }
+          }
+        });
+      } else if (m.type === 'attributes' && m.attributeName === 'onerror') {
+        sanitizeImgElement(m.target);
+      }
+    }
+  });
+
+  const startObserving = () => {
+    document.querySelectorAll('img[onerror]').forEach(sanitizeImgElement);
+    if (document.body) {
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['onerror']
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startObserving, { once: true });
+  } else {
+    startObserving();
+  }
+})();
+
+
+  
 /* ================= تهيئة المزامنة السحابية الحية ================= */
 let db = null, auth = null, cloudUser = null, cloudReady = false;
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'gamiati-store-v1';
